@@ -3,7 +3,7 @@
 Your Amazon year, told by a cardboard box. Add your Amazon order export (and your Vine report, if you're a
 member) and tap through a funny recap of everything that landed on your doorstep.
 
-**Your files never leave your device.** There is no upload, no account and no tracking. Not affiliated with Amazon.
+**Your files never leave your device.** There is no upload and no account. Not affiliated with Amazon.
 
 **Try it:** [josepharujo.github.io/boxed-up](https://josepharujo.github.io/boxed-up/). Press "Try the demo" to see it with invented numbers.
 
@@ -37,8 +37,12 @@ doesn't know a file, it asks which column is which.
 ## Privacy
 
 - Files are read by your own browser. There is no server that could receive them.
-- The page isn't allowed to connect to anything. A
+- The website counts visits with [GoatCounter](https://www.goatcounter.com/help/privacy): the time, the site somebody came
+  from, their browser and system, and their country and region. There are no cookies, and it never gets anything from a file.
+  The request is made in [src/app/visit.ts](src/app/visit.ts), before a file can be added.
+- The page isn't allowed to connect to anything else. A
   [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/CSP) in the page makes the browser enforce that.
+- GitHub hosts the website and logs IP addresses for security.
 - Addresses, payment methods, gift messages and recipients are dropped while a file is read.
 - Nothing is saved unless you turn on "Remember this in my browser". Then it stays in that browser. "Delete my data"
   removes it.

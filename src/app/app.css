@@ -29,6 +29,16 @@ button { font: inherit; color: inherit; }
 .says:empty { display: none; }
 .start footer { margin-top: 16px; font-size: 13px; text-wrap: balance; }
 
+/* The note about privacy, and the small link that opens it. */
+.link { min-height: 24px; padding: 0 2px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.note { width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 18px; background: #fffefa; color: var(--ink); font-size: 15px; text-wrap: wrap; overflow: auto; }
+.note::backdrop { background: rgb(27 24 32 / .55); }
+.note > div { padding: 24px; }
+.note h2 { margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -.03em; }
+.note p { margin: 12px 0; }
+.note a { color: inherit; font-weight: 700; }
+.note .pill { width: 100%; margin-top: 8px; }
+
 @media (orientation: landscape) {
   .start { display: grid; grid-template: 1fr auto auto 1fr auto / 44vw 1fr; gap: 0 3vw; padding-inline: max(6.500vw, env(safe-area-inset-left)); }
   .start header { grid-area: 2 / 1; }

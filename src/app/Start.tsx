@@ -5,6 +5,7 @@ import { densityFor, type Stage } from '../show/scene/stage.ts'
 import { warmUp } from '../show/warm-up.ts'
 import type { ShowData } from '../show/words/index.ts'
 import type { Own } from './own-files.ts'
+import { Privacy } from './Privacy.tsx'
 
 // The way in.
 
@@ -40,7 +41,7 @@ export function Start({ stage, isCalm, own, year, says, warm, onMine, onDemo, la
         <button type="button" className="pill light" autoFocus={last === 'demo'} onClick={onDemo}>Try the demo</button>
         <p className="says" role="status">{says}</p>
       </div>
-      <footer><b>Your files never leave this device.</b> No upload, no account, no tracking. Not affiliated with Amazon.</footer>
+      <footer><b>Your files never leave this device.</b> No upload and no account. Not affiliated with Amazon. <Privacy /></footer>
     </main>
   )
 }

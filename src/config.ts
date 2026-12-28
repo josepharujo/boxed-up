@@ -8,3 +8,6 @@ export const MAKER = {
   tiktok: { handle: '@joseph', link: 'https://www.tiktok.com/@joseph' },
   site: { name: 'josepharujo.com', link: 'https://josepharujo.com' },
 }
+
+/** The account name at goatcounter.com, which counts visits to the website. Without one, nothing is counted. */
+export const COUNTER: string = 'boxedup'

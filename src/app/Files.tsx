@@ -2,6 +2,7 @@ import { useRef, useState, type ChangeEvent } from 'react'
 import type { ColumnMatch, FileAnswers, UnknownTable } from '../data/index.ts'
 import { OrdersGuide, VineGuide } from './Guide.tsx'
 import { opened, type Added, type Answer } from './own-files.ts'
+import { Privacy } from './Privacy.tsx'
 import { Top } from './Top.tsx'
 
 interface Props {
@@ -39,7 +40,7 @@ export function Files({ answer: { own, says, read: { data } }, add, tell, onNext
       <OrdersGuide />
       <VineGuide year={new Date().getFullYear()} />
       {data.sources.length > 0 && <button type="button" className="pill danger" onClick={onForget}>Delete my data</button>}
-      <p className="promise"><b>Your files are yours.</b> They stay on this device and are never uploaded. This page can't send them anywhere, because it isn't allowed to connect to anything. Addresses, payment methods and gift messages are dropped while a file is read.</p>
+      <div className="promise"><b>Your files are yours.</b> They stay on this device and are never uploaded. Addresses, payment methods and gift messages are dropped while a file is read. <Privacy /></div>
     </main>
   )
 }

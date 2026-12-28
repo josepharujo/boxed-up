@@ -522,7 +522,22 @@ test('zoomed in with two fingers, one finger moves the view and not the show', a
   await app.context.close()
 })
 
-test('the page may not connect to anything, and the browser makes sure of it', async () => {
+test('the privacy note opens, says what is counted, and closes again', async () => {
+  const app = await open(), { page, press } = app, note = page.getByRole('dialog', { name: 'Privacy' })
+  for (const go of [() => {}, () => press('Make mine')]) {
+    await go()
+    assert.equal(await note.count(), 0)
+    await press('Privacy')
+    assert.match(await note.textContent(), /Your order files are never collected\..*Visits are counted\./)
+    await press('Got it')
+    assert.equal(await note.count(), 0)
+  }
+  // Tests and copies on somebody's own computer aren't visits.
+  assert.deepEqual([app.requests.filter((url) => !url.startsWith('http://127.0.0.1:')), app.problems], [[], []])
+  await app.context.close()
+})
+
+test('the page may not connect to anything but the counter, and the browser makes sure of it', async () => {
   const app = await open(), { page, requests, refused } = app, loaded = requests.length
   await page.evaluate(async () => {
     window.blocked = new Set()

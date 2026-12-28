@@ -2,15 +2,15 @@ import { createHash } from 'node:crypto'
 import { copyFileSync, readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { APP_NAME } from './src/config.ts'
+import { APP_NAME, COUNTER } from './src/config.ts'
 
 // `vite build` makes the website. `vite build --mode one` makes a single file that opens with a double click, and puts it
 // right into this folder.
 
-/** What the page may do. It can't send anything to another place, and can't load anything from one either, so nobody's
- * orders leave the device. The last two rules stop it from ever running a text as a program, such as a product name. */
-const rules = (script: string, style: string, font: string) => [
-  "default-src 'none'", `script-src ${script}`, `style-src ${style}`, `font-src ${font}`, 'img-src data:',
+/** What the page may do. It can't send anything to another place, and can't load anything from one either, except for
+ * the small picture that counts a visit (see `src/app/visit.ts`). The last two rules stop it from ever running a text as a program, such as a product name. */
+const rules = (script: string, style: string, font: string, images = 'data:') => [
+  "default-src 'none'", `script-src ${script}`, `style-src ${style}`, `font-src ${font}`, `img-src ${images}`,
   "connect-src 'none'", "worker-src 'none'", "base-uri 'none'", "form-action 'none'", "require-trusted-types-for 'script'", "trusted-types 'none'",
 ].join('; ')
 
@@ -37,7 +37,7 @@ const website: Plugin = {
   transformIndexHtml: {
     order: 'post',
     handler: (_, { bundle = {} }) => [
-      { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: rules("'self'", "'self'", "'self'") }, injectTo: 'head-prepend' },
+      { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: rules("'self'", "'self'", "'self'", COUNTER ? `data: https://${COUNTER}.goatcounter.com/count` : undefined) }, injectTo: 'head-prepend' },
       ...Object.keys(bundle).filter((file) => file.endsWith('.woff2')).map((file) => ({ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: true, href: `./${file}` }, injectTo: 'head' as const })),
     ],
   },
