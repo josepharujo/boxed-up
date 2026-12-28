@@ -1,0 +1,74 @@
+{
+  "about": "Quantities of 0, missing quantities, and orders that were cancelled completely or in part.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-10T15:00:00Z",
+  "cases": [
+    {
+      "title": "the newer layout",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. All times are New York time.",
+        "Order 1 (Feb 4): quantity 0 and no ship date. It was never sent, so it's no item, no order and no package. The file still shows 48.60, but such an amount only counts together with a ship date.",
+        "Order 2 (Mar 11): quantity 0, but with a ship date, a tracking number and 64.80. The money counts. It's still no item, and because nothing else is in the order, no order and no package either.",
+        "Order 3 (May 13): the basket counts. The cups were cancelled, so they don't, although the file still shows 27.00.",
+        "Orders 4 (Jun 17) and 5 (Jul 8) have no quantity: once it's empty, once it says Not Available. Each counts as 1 item.",
+        "Order 6 (Aug 5): 2 lanterns. The hooks have quantity 0, so they aren't an item.",
+        "Order 7 (Oct 21): both lines were cancelled. One of them still shows a price, a ship date and a tracking number, but nothing is left, so it's no order and no package.",
+        "Items: 1 + 1 + 1 + 2 = 5. Orders: 3, 4, 5 and 6 = 4. Packages: boxes 2, 3, 4 and 5 = 4, all with a tracking number. 4 / 365 = 0.0110.",
+        "Busiest month: May, June, July and August have 1 package each. August has 2 items, so it wins.",
+        "Paid: 64.80 (order 2) + 43.20 + 16.20 + 5.40 + 32.40 = 162.00.",
+        "Refunds: 64.80 for order 2 is taken off, because its money was counted. 27.00 for order 3 is exactly the price of the cancelled cups, whose money was never added, so it isn't taken off. 162.00 - 64.80 = 97.20.",
+        "Lines with quantity 0 that weren't cancelled: order 1, order 2 and the hooks in order 6 = 3. The gnome in order 7 has quantity 0 as well, but it was cancelled. Missing quantities: 2.",
+        "Priciest: the basket, 43.20. The terrarium kit in order 2 is no item, so its 64.80 can't win.",
+        "Longest stretch: the days after order 6, August 6 to December 31, 26 + 30 + 31 + 30 + 31 = 148. The cancelled order 7 on October 21 doesn't break it."
+      ],
+      "expect": {
+        "years": [2025],
+        "scope": "regular",
+        "items": 5,
+        "orders": 4,
+        "packages": 4,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0110,
+        "months": [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0],
+        "busiest": 8,
+        "paidBefore": 162.00,
+        "refunds": 64.80,
+        "paid": 97.20,
+        "zeroQuantity": 3,
+        "missingQuantity": 2,
+        "priciest": { "name": "Picnic Basket, Wicker", "price": 43.20 },
+        "gap": { "days": 148, "from": "2025-08-06", "to": "2025-12-31" }
+      }
+    },
+    {
+      "title": "the same orders in the older layout",
+      "add": ["older-orders.csv", "older-refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The older layout calls the columns Quantity and Total Owed instead of Original Quantity and Total Amount. The lines are the same, so every answer is the same."
+      ],
+      "expect": {
+        "years": [2025],
+        "scope": "regular",
+        "items": 5,
+        "orders": 4,
+        "packages": 4,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0110,
+        "months": [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0],
+        "busiest": 8,
+        "paidBefore": 162.00,
+        "refunds": 64.80,
+        "paid": 97.20,
+        "zeroQuantity": 3,
+        "missingQuantity": 2,
+        "priciest": { "name": "Picnic Basket, Wicker", "price": 43.20 },
+        "gap": { "days": 148, "from": "2025-08-06", "to": "2025-12-31" }
+      }
+    }
+  ]
+}

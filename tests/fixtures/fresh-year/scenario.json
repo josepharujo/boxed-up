@@ -1,0 +1,93 @@
+{
+  "about": "Which year the app opens on early in a new year: 20, 59 and 60 covered days, and an account with no earlier year to go back to.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-21T02:00:00Z",
+  "files": {
+    "orders-february-28.csv": { "made": "2026-03-01T03:30:00Z" },
+    "orders-march-1.csv": { "made": "2026-03-02T03:30:00Z" }
+  },
+  "cases": [
+    {
+      "title": "made on January 20",
+      "add": ["orders-january-20.csv", "refunds.csv"],
+      "settings": {},
+      "why": [
+        "2026 has order 4 from Jan 5, so it can be picked. But the files cover only 20 days of it, so the app opens on 2025.",
+        "2025 has order 1 (Wed Mar 12), 2 (Mon Sep 22) and 3 (Fri Nov 28, 2 trains): 4 items, 3 orders, 3 packages. 3 / 365 = 0.0082.",
+        "Paid: 23.00 + 41.00 + 36.00 = 100.00. The refund of 18.00 came on Jan 12, 2026, but it belongs to order 3 from 2025: 82.00.",
+        "Busiest: March, September and November have one package. November has 2 items.",
+        "Longest gap: Mar 13 to Sep 21 = 19 + 30 + 31 + 30 + 31 + 31 + 21 = 193. The days before the very first order don't count.",
+        "Quietest: every month with 0 from April on. January and February were over before the very first order of March 12."
+      ],
+      "expect": {
+        "years": [2026, 2025], "year": 2025, "scope": "regular",
+        "items": 4, "orders": 3, "packages": 3, "about": false, "days": 365, "perDay": 0.0082,
+        "paidBefore": 100.00, "refunds": 18.00, "paid": 82.00,
+        "months": [0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0], "busiest": 11, "quietest": [4, 5, 6, 7, 8, 10, 12],
+        "weekday": { "day": "Friday", "orders": 1 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 193, "from": "2025-03-13", "to": "2025-09-21" }
+      }
+    },
+    {
+      "title": "made on February 28: 59 days",
+      "add": ["orders-february-28.csv", "refunds.csv"],
+      "settings": {},
+      "why": [
+        "The file was made on Sat Feb 28, 2026, at 10:30 pm in New York. In UTC it was already March 1.",
+        "31 + 28 = 59 days, fewer than 60. So the app still opens on 2025, although 2026 has three orders by now.",
+        "The numbers for 2025 are the same as in January.",
+        "Quietest: every month with 0 from April on. January and February were over before the very first order of March 12."
+      ],
+      "expect": {
+        "years": [2026, 2025], "year": 2025, "scope": "regular",
+        "items": 4, "orders": 3, "packages": 3, "about": false, "days": 365, "perDay": 0.0082,
+        "paidBefore": 100.00, "refunds": 18.00, "paid": 82.00,
+        "months": [0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0], "busiest": 11, "quietest": [4, 5, 6, 7, 8, 10, 12],
+        "gap": { "days": 193, "from": "2025-03-13", "to": "2025-09-21" }
+      }
+    },
+    {
+      "title": "made on March 1: 60 days",
+      "add": ["orders-march-1.csv", "refunds.csv"],
+      "settings": {},
+      "why": [
+        "The file was made on Sun Mar 1, 2026, at 10:30 pm in New York. 31 + 28 + 1 = 60 days. That isn't fewer than 60, so the app opens on 2026.",
+        "2026 has order 4 (Mon Jan 5), 5 (Tue Feb 10), 6 (Fri Feb 27) and 7 (Sun Mar 1, still waiting to ship): 4 items, 4 orders, 3 packages. 3 / 60 = 0.05.",
+        "Paid: 13.00 + 9.00 + 17.00 + 28.00 = 67.00. The refund belongs to an order from 2025.",
+        "Packages by month: Jan 1, Feb 2, Mar 0. Only January and February are whole, so January is the quietest.",
+        "Weekdays: Monday, Tuesday, Friday and Sunday have one order with one item each. The first order of the year was on a Monday.",
+        "Longest gap: Jan 6 to Feb 9 = 26 + 9 = 35. The days from Nov 29 on count only from Jan 1, and Jan 1 to 4 are 4 days."
+      ],
+      "expect": {
+        "years": [2026, 2025], "year": 2026, "scope": "regular",
+        "items": 4, "orders": 4, "packages": 3, "about": false, "days": 60, "perDay": 0.05,
+        "paidBefore": 67.00, "refunds": 0.00, "paid": 67.00,
+        "months": [1, 2, 0, null, null, null, null, null, null, null, null, null], "busiest": 2, "quietest": [1],
+        "weekday": { "day": "Monday", "orders": 1 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 35, "from": "2026-01-06", "to": "2026-02-09" }
+      }
+    },
+    {
+      "title": "a new account with nothing earlier",
+      "add": ["new-account.csv"],
+      "settings": {},
+      "why": [
+        "The only line from 2025 (order 11, Dec 29) was cancelled, so 2025 has nothing that counts and isn't a year here.",
+        "The file covers just 20 days of 2026, but there is no earlier year to open on. So it's 2026.",
+        "Order 12 (Sun Jan 11) and order 13 (Wed Jan 14): 2 items, 2 orders, 2 packages. 2 / 20 = 0.1.",
+        "Paid: 29.00 + 16.00 = 45.00. There is no refund file, so nothing is known about refunds.",
+        "January isn't whole and no other month is covered, so there is no quietest month.",
+        "Weekdays: Sunday and Wednesday tie with one order and one item each. Sunday came first.",
+        "Longest gap: Jan 15 to Jan 20 = 6 days. The ten days before the very first order don't count, and the cancelled order doesn't change that."
+      ],
+      "expect": {
+        "years": [2026], "year": 2026, "scope": "regular",
+        "items": 2, "orders": 2, "packages": 2, "about": false, "days": 20, "perDay": 0.1,
+        "paidBefore": 45.00, "refunds": null,
+        "months": [2, null, null, null, null, null, null, null, null, null, null, null], "busiest": 1, "quietest": null,
+        "weekday": { "day": "Sunday", "orders": 1 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 6, "from": "2026-01-15", "to": "2026-01-20" }
+      }
+    }
+  ]
+}

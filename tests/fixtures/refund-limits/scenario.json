@@ -1,0 +1,114 @@
+{
+  "about": "Refunds that are too big, belong to something that never counted, never went through, or have no order.",
+  "timeZone": "America/Denver",
+  "made": "2026-01-05T18:00:00Z",
+  "files": {
+    "vine-2024.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "2025, with last year's Vine report",
+      "add": ["orders.csv", "refunds.csv", "vine-2024.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items: 301 to 306 and 308 have 1 each, 307 has 3. The cancelled lines in 302, 303 and 304 don't count. 7 + 3 = 10 items in 8 orders.",
+        "Packages: one box for each order, all with tracking numbers: 8. 8 / 365 = 0.0219.",
+        "Paid before refunds: 34.56 (301) + 21.60 (302) + 48.60 (303) + 29.16 (304) + 37.80 (305) + 17.28 (306) + 32.40 (307) + 15.12 (308) = 236.52. The cancelled blanket's 21.60 isn't in there.",
+        "Order 301: a refund of 34.57 on an order of 34.56, one cent too much. Only 34.56 comes off, and the order is listed because part of the refund was cut off.",
+        "Order 302: the refund of 21.60 fits the cancelled green blanket and the red one that counts. A counted line fits, so it comes off: 21.60. Nothing was cut off.",
+        "Order 303: the cancelled line shows no amount, so nobody knows if the refund of 12.96 belongs to it. It comes off and the order is listed.",
+        "Order 304: the cancelled line shows 0. The same rule: 9.72 comes off and the order is listed.",
+        "Order 305: Payment Status is Pending, so the refund isn't completed. It doesn't count, and it is listed.",
+        "Order 306: Reversal Status is Cancelled. It doesn't count, and it is listed.",
+        "Order 307: 3 pots for 32.40 are 10.80 each. Two refunds of 10.80 on July 1 and July 9, and three items cost that much, so both count: 21.60. Payment Status Not Applicable and blank are fine.",
+        "Order 308: 10.00 + 5.12 = 15.12, exactly what the order cost. Nothing is cut off, so there is nothing to check.",
+        "Refunds: 34.56 + 21.60 + 12.96 + 9.72 + 21.60 + 15.12 = 115.56. Paid: 236.52 - 115.56 = 120.96.",
+        "Order 399 has a refund of 22.22 but isn't in the files. It takes nothing off.",
+        "The Vine report is for 2024, so 2025 gets no Vine numbers and no total haul."
+      ],
+      "expect": {
+        "items": 10,
+        "orders": 8,
+        "packages": 8,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0219,
+        "paidBefore": 236.52,
+        "refunds": 115.56,
+        "paid": 120.96,
+        "refundsToCheck": ["000-0000301-0000301", "000-0000303-0000303", "000-0000304-0000304", "000-0000305-0000305", "000-0000306-0000306"],
+        "refundsWithoutOrder": ["000-0000399-0000399"],
+        "vineItems": null,
+        "vineValue": null,
+        "vineShare": null,
+        "vineReportTotal": null,
+        "haul": null
+      }
+    },
+    {
+      "title": "2024, with that year's Vine report",
+      "add": ["orders.csv", "refunds.csv", "vine-2024.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "Items: the bowl (311), the notebooks (312), the speaker from Vine (313) and the towels (314): 4 items in 4 orders. The skillet was cancelled, and the pen has quantity 0, so it was never sent.",
+        "Packages: 4 boxes with tracking numbers. 2024 has 366 days: 4 / 366 = 0.0109.",
+        "Paid before refunds: 19.44 (311) + 11.88 (312) + 14.04 (314) = 45.36. The cancelled skillet shows 31.32, but it doesn't count. The pen shows 24.84, but it has no ship date, so its money doesn't count either. The Vine order is left out.",
+        "Order 311: the refund of 31.32 equals the cancelled skillet and no counted line. It isn't taken off.",
+        "Order 312: the refund of 24.84 equals the pen that was never sent and no counted line. It isn't taken off.",
+        "Order 313: Amazon charged 4.32 for a Vine order and paid it back. Vine orders aren't in what you paid, so the refund takes nothing off. The 4.32 is shown on its own.",
+        "Order 314: a partial refund of 5.00.",
+        "Refunds: 5.00. Paid: 45.36 - 5.00 = 40.36.",
+        "Vine: 1 item worth 39.99, 1 / 4 = 25%. The report's total is 39.99 too. Haul: 40.36 + 39.99 = 80.35.",
+        "Order 399 still has a refund without an order. That list isn't about one year."
+      ],
+      "expect": {
+        "items": 4,
+        "orders": 4,
+        "packages": 4,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0109,
+        "paidBefore": 45.36,
+        "refunds": 5.00,
+        "paid": 40.36,
+        "vineItems": 1,
+        "vineValue": 39.99,
+        "vineShare": 25,
+        "vineReportTotal": 39.99,
+        "haul": 80.35,
+        "vineCharges": 4.32,
+        "zeroQuantity": 1,
+        "refundsWithoutOrder": ["000-0000399-0000399"]
+      }
+    },
+    {
+      "title": "2024, without the Vine report",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "4 items, 4 orders, 4 packages and 366 days, as with the report.",
+        "Without the report nobody knows that order 313 is from Vine. It is an ordinary item that cost 4.32.",
+        "Paid before refunds: 19.44 + 11.88 + 4.32 + 14.04 = 49.68.",
+        "Refunds: now the 4.32 of order 313 comes off, with the 5.00 of order 314: 9.32. The refunds for the skillet and the pen still don't.",
+        "Paid: 49.68 - 9.32 = 40.36.",
+        "No report, so no Vine numbers and no haul."
+      ],
+      "expect": {
+        "items": 4,
+        "orders": 4,
+        "packages": 4,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0109,
+        "paidBefore": 49.68,
+        "refunds": 9.32,
+        "paid": 40.36,
+        "vineItems": null,
+        "vineValue": null,
+        "haul": null,
+        "zeroQuantity": 1,
+        "refundsWithoutOrder": ["000-0000399-0000399"]
+      }
+    }
+  ]
+}

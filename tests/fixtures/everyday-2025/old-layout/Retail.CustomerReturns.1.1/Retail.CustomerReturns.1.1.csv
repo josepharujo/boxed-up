@@ -1,0 +1,2 @@
+﻿"OrderId","ContractId","DateOfReturn","ReturnAmount","ReturnAmountCurrency","ReturnReason","Resolution"
+"000-0000007-0000007","FAKECONTRACT1","2025-06-24 10:00:00","108","USD","Neighbours complained","Refund"

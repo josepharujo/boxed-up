@@ -1,0 +1,73 @@
+{
+  "about": "Gift cards by email and in a box, a download, and things that only sound like gift cards.",
+  "timeZone": "America/Denver",
+  "made": "2026-01-12T17:00:00Z",
+  "cases": [
+    {
+      "title": "gift cards count, as usual",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. All times are Denver time.",
+        "Order 1 (May 1) and order 8 (Dec 9) are eGift Cards without a tracking number. They were sent by email 10 and 15 days later. They are items, orders and money, but never packages.",
+        "Order 6 (Oct 14) is a real gift card too. USPS() is no tracking number, so it counts as sent by email: no package.",
+        "Order 2 (Jun 10) is a gift card in a gift box and a set of candles, both in box 1. The next word after \"Gift Card\" is \"in\", so it is a real gift card. It has a tracking number, so box 1 is a package.",
+        "Order 3 is a holder and order 4 a pack of envelopes: things to put a gift card in. Order 7 is a cardigan. All three are ordinary. Orders 3 and 7 have no tracking number, so their ship day makes a package.",
+        "Order 5 (Sep 3) is a Software Download that shipped a day later. It's an item, an order and money, but never a package.",
+        "Items: 1 + 2 + 1 + 1 + 1 + 1 + 1 + 2 = 10 in 8 orders. Order 8 is two cards.",
+        "Packages: June 1 (order 2), July 1 (3), August 1 (4) and November 1 (7) = 4. Orders 3 and 7 needed their ship day, so the count says about. 4 / 365 = 0.0110.",
+        "Paid: 50.00 + 30.40 + 10.80 + 8.10 + 37.80 + 20.00 + 43.20 + 40.00 = 240.30. The candles were sent back for 5.40, so 234.90 is left.",
+        "Gift cards: order 1 (1 for 50.00), 2 (1 for 25.00), 6 (1 for 20.00) and 8 (2 for 40.00) = 5 items, 135.00.",
+        "Longest wait: the envelopes, August 5 to August 8, 3 days. The eGift Cards took longer, but they never came in a package.",
+        "Priciest: the eGift Card for 50.00 in order 1. Most reordered: the eGift Card, orders 1 and 8, 3 cards."
+      ],
+      "expect": {
+        "scope": "regular",
+        "items": 10,
+        "orders": 8,
+        "packages": 4,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0110,
+        "months": [0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0],
+        "paidBefore": 240.30,
+        "refunds": 5.40,
+        "paid": 234.90,
+        "giftCards": { "items": 5, "money": 135.00 },
+        "longestWait": { "name": "Gift Card Envelopes, Kraft, 50 Pack", "days": 3 },
+        "priciest": { "name": "Amazon.com eGift Card", "price": 50.00 },
+        "reordered": { "name": "Amazon.com eGift Card", "orders": 2, "items": 3 }
+      }
+    },
+    {
+      "title": "gift cards left out",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025, "giftCards": false },
+      "why": [
+        "Orders 1, 6 and 8 hold nothing but gift cards, so nothing is left of them. In order 2 only the candles are left.",
+        "Items: the candles, the holder, the envelopes, the download and the cardigan = 5, in orders 2, 3, 4, 5 and 7 = 5.",
+        "Packages: still 4. Box 1 also held the candles, and the cards sent by email never were packages. The download isn't one either.",
+        "Paid: 240.30 - 135.00 = 105.30, which is 5.40 + 10.80 + 8.10 + 37.80 + 43.20. The refund for the candles still counts: 105.30 - 5.40 = 99.90.",
+        "The review screen still shows the gift cards it found: 5 for 135.00.",
+        "Priciest: the cardigan, 43.20. Nothing else was ordered twice, so most reordered is skipped."
+      ],
+      "expect": {
+        "scope": "regular",
+        "items": 5,
+        "orders": 5,
+        "packages": 4,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0110,
+        "months": [0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0],
+        "paidBefore": 105.30,
+        "refunds": 5.40,
+        "paid": 99.90,
+        "giftCards": { "items": 5, "money": 135.00 },
+        "longestWait": { "name": "Gift Card Envelopes, Kraft, 50 Pack", "days": 3 },
+        "priciest": { "name": "Gift Cardigan, Chunky Knit, Size M", "price": 43.20 },
+        "reordered": null
+      }
+    }
+  ]
+}

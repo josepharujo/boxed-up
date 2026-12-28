@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses commits that look like they contain real order data.
+node "$(git rev-parse --show-toplevel)/scripts/check-private.mjs" --staged

@@ -1,0 +1,67 @@
+{
+  "about": "Two orders have their total printed on every line, and two other orders have lines that really cost the same.",
+  "timeZone": "Asia/Tokyo",
+  "made": "2025-08-31T16:00:00Z",
+  "files": {},
+  "cases": [
+    {
+      "title": "only the orders",
+      "add": ["orders.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The file was made at 1:00 am on September 1 in Tokyo, so September 1 is the last day it covers: day 244.",
+        "Items: 901 has 3, 902 has 2, 903 has 2, 904 has 1 + 2 = 3, and 905 and 906 have 1 each: 12 items in 6 orders.",
+        "Packages: 903 came in two boxes, the others in one each, all with tracking numbers: 7. 7 / 244 = 0.0287.",
+        "Order 901: three lines, each says 64.80. Their own parts make 21.60, 27.00 and 16.20. None of them is 64.80, but together they are. The total was repeated, so it counts once: 64.80.",
+        "Order 902: two lines at 18.36, and each line's own parts make 17.00 + 1.36 = 18.36. They really cost that: 36.72.",
+        "Order 903: two lines at 25.00. Each line's parts make 25.30, which doesn't fit. But together they make 50.60, and that isn't 25.00 either. So it isn't a repeated total, both lines count, and the totals win over the parts: 50.00.",
+        "Order 904: two lines, each says 61.31. The hammer makes 30.00 + 2.40 + 5.99 shipping = 38.39. The two tape measures make 2 x (12.00 + 0.96) - 3.00 = 22.92. Together 61.31, so it counts once: 61.31.",
+        "Paid before refunds: 64.80 + 36.72 + 50.00 + 61.31 + 43.20 (905) + 3.24 (906) = 259.27. There is no refund file.",
+        "Months in Tokyo time: January 901, March 902 (00:30 on March 15), April 903 with 2 boxes, June 904 (00:10 on June 1), July 905, August 906. The file covers one day of September: 0. October to December aren't covered.",
+        "Priciest: the hose reel, 43.20. Nothing in 901 or 904 cost 64.80 or 61.31. Even by its parts, no item there cost more than 38.39. Cheapest: the eraser, 3.24."
+      ],
+      "expect": {
+        "items": 12,
+        "orders": 6,
+        "packages": 7,
+        "about": false,
+        "days": 244,
+        "perDay": 0.0287,
+        "paidBefore": 259.27,
+        "refunds": null,
+        "paid": 259.27,
+        "months": [1, 0, 1, 2, 0, 1, 1, 1, 0, null, null, null],
+        "repeatedTotals": ["000-0000901-0000901", "000-0000904-0000904"],
+        "identicalLines": [],
+        "priciest": { "name": "Garden Hose Reel, Wall Mount", "price": 43.20 },
+        "cheapest": { "name": "Eraser, Shaped Like a Taco", "price": 3.24 }
+      }
+    },
+    {
+      "title": "with refunds",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items, orders, packages, days and 259.27 before refunds are the same.",
+        "Order 901: a refund of 70.00. The order adds 64.80 to what you paid, not three times that, so only 64.80 comes off. The order is listed, because part of the refund was cut off.",
+        "Order 902: two refunds of 18.36 on different days, and two lines that cost that much: 36.72.",
+        "Order 903: one refund of 25.00.",
+        "Refunds: 64.80 + 36.72 + 25.00 = 126.52. Paid: 259.27 - 126.52 = 132.75."
+      ],
+      "expect": {
+        "items": 12,
+        "orders": 6,
+        "packages": 7,
+        "about": false,
+        "days": 244,
+        "perDay": 0.0287,
+        "paidBefore": 259.27,
+        "refunds": 126.52,
+        "paid": 132.75,
+        "repeatedTotals": ["000-0000901-0000901", "000-0000904-0000904"],
+        "refundsToCheck": ["000-0000901-0000901"],
+        "refundsWithoutOrder": []
+      }
+    }
+  ]
+}

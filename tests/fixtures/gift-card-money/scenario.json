@@ -1,0 +1,121 @@
+{
+  "about": "Gift cards that were bought count as items and money until the switch leaves them out, and then a refund for one must not lower the money for something else.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-01T02:00:00Z",
+  "files": {},
+  "cases": [
+    {
+      "title": "2025, gift cards counted",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The files were made at 9:00 pm on December 31, 2025 in New York, so all 365 days are covered.",
+        "Items: 1201 has 2 gift cards, 1202 has a card holder, 1204 has a gift card and an album, 1205 has a gift card and a cookie jar, 1206 has a wreath. 2 + 1 + 2 + 2 + 1 = 8 items in 5 orders.",
+        "Order 1203 is a reload of the buyer's own Amazon balance. It counts nowhere, and it isn't a gift card either.",
+        "Packages: the gift cards were sent by email and never came in a box. The holder, the album, the jar and the wreath did: 4. All have tracking numbers. 4 / 365 = 0.0110.",
+        "Paid before refunds: 50.00 (1201) + 9.72 (1202) + 40.00 + 21.60 (1204) + 20.00 + 20.00 (1205) + 37.80 (1206) = 199.12.",
+        "Refunds: 61.60 (1204, all of it) + 20.00 (1205) = 81.60. Paid: 199.12 - 81.60 = 117.52. Neither refund was cut off, so there is nothing to check.",
+        "Gift cards found: 2 + 1 + 1 = 4 for 50.00 + 40.00 + 20.00 = 110.00. A Gift Card Holder isn't a gift card.",
+        "Priciest: the gift card for 40.00. The two in order 1201 cost 25.00 each. Cheapest: the card holder, 9.72."
+      ],
+      "expect": {
+        "items": 8,
+        "orders": 5,
+        "packages": 4,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0110,
+        "paidBefore": 199.12,
+        "refunds": 81.60,
+        "paid": 117.52,
+        "giftCards": { "items": 4, "money": 110.00 },
+        "refundsToCheck": [],
+        "refundsWithoutOrder": [],
+        "priciest": { "name": "Amazon.com eGift Card, Congratulations", "price": 40.00 },
+        "cheapest": { "name": "Gift Card Holder, Linen", "price": 9.72 }
+      }
+    },
+    {
+      "title": "2025, gift cards left out",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025, "giftCards": false },
+      "why": [
+        "Without the gift cards: the card holder (1202), the album (1204), the cookie jar (1205) and the wreath (1206). 4 items, 4 orders, 4 packages. Order 1201 held only gift cards, so it isn't an order now.",
+        "Paid before refunds: 9.72 + 21.60 + 20.00 + 37.80 = 89.12.",
+        "Order 1204: the refund of 61.60 was for the gift card and the album. The order now adds only 21.60, so only 21.60 comes off. Part of the refund was cut off, so the order is listed.",
+        "Order 1205: the refund of 20.00 equals the gift card, but also the cookie jar, which still counts. So it comes off: 20.00.",
+        "Refunds: 21.60 + 20.00 = 41.60. Paid: 89.12 - 41.60 = 47.52.",
+        "The gift cards that were found are the same: 4 for 110.00.",
+        "Priciest: the wreath, 37.80. Cheapest: the card holder, 9.72."
+      ],
+      "expect": {
+        "items": 4,
+        "orders": 4,
+        "packages": 4,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0110,
+        "paidBefore": 89.12,
+        "refunds": 41.60,
+        "paid": 47.52,
+        "giftCards": { "items": 4, "money": 110.00 },
+        "refundsToCheck": ["000-0001204-0001204"],
+        "refundsWithoutOrder": [],
+        "priciest": { "name": "Door Wreath, Eucalyptus", "price": 37.80 },
+        "cheapest": { "name": "Gift Card Holder, Linen", "price": 9.72 }
+      }
+    },
+    {
+      "title": "2024, gift cards counted",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "Items: 1207 has a gift card in a gift box and wrapping paper, 1208 has a gift card by email, 1209 has cookie cutters. 2 + 1 + 1 = 4 items in 3 orders.",
+        "Packages: the gift card in a gift box came by mail in its own box, and the paper in another. The cookie cutters make 3. The one sent by email isn't a package. 3 / 366 = 0.0082.",
+        "Paid before refunds: 25.00 + 16.20 (1207) + 30.00 (1208) + 12.96 (1209) = 84.16.",
+        "Refunds: 25.00 (1207) + 30.00 (1208) = 55.00. Paid: 84.16 - 55.00 = 29.16.",
+        "Gift cards found: 2 for 25.00 + 30.00 = 55.00."
+      ],
+      "expect": {
+        "items": 4,
+        "orders": 3,
+        "packages": 3,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0082,
+        "paidBefore": 84.16,
+        "refunds": 55.00,
+        "paid": 29.16,
+        "giftCards": { "items": 2, "money": 55.00 },
+        "refundsToCheck": [],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "2024, gift cards left out",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2024, "giftCards": false },
+      "why": [
+        "Without the gift cards: the wrapping paper (1207) and the cookie cutters (1209). 2 items, 2 orders, 2 packages. The box with the gift card is gone. 2 / 366 = 0.0055.",
+        "Paid before refunds: 16.20 + 12.96 = 29.16.",
+        "Order 1207: the refund of 25.00 equals the gift card, which is left out, and nothing else in the order. It belongs to the gift card, so it isn't taken off the wrapping paper.",
+        "Order 1208 is left out completely, so its refund takes nothing off.",
+        "Refunds: 0.00. There is a refund file, so this is a real zero. Paid: 29.16, the same as with the gift cards, because both of them were refunded in full.",
+        "The gift cards that were found are the same: 2 for 55.00."
+      ],
+      "expect": {
+        "items": 2,
+        "orders": 2,
+        "packages": 2,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0055,
+        "paidBefore": 29.16,
+        "refunds": 0.00,
+        "paid": 29.16,
+        "giftCards": { "items": 2, "money": 55.00 },
+        "refundsWithoutOrder": []
+      }
+    }
+  ]
+}

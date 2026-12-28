@@ -1,0 +1,129 @@
+{
+  "about": "A browser extension's file that starts on June 5, 2025: alone, next to Amazon's own export of some of the same orders, next to a Vine report, and next to an export that stops before it starts.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-08T17:00:00Z",
+  "files": {
+    "extension.csv": {
+      "match": { "order": "order id", "date": "order date", "name": "description", "item": "ASIN", "quantity": "quantity", "amount": "order total", "amountIs": "order", "currency": "USD" }
+    },
+    "amazon.csv": { "made": "2025-09-21T02:00:00Z" },
+    "refunds.csv": { "made": "2025-09-21T02:00:00Z" },
+    "amazon-march.csv": { "made": "2025-04-01T02:00:00Z" },
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "the extension's file alone",
+      "add": ["extension.csv"],
+      "settings": {},
+      "why": [
+        "Dates as written: order 1 Thu Jun 5, 2 Sat Jul 19, 3 Tue Sep 2, 4 Sat Nov 8, 5 Sat Dec 20, 2025. The order from Oct 10 starts with D00, so it's digital and left out.",
+        "Items: 1 + 3 + 1 + 2 + 1 = 8 in 5 orders. Nothing is known about boxes, so each order is one package: about 5.",
+        "The amount is for the whole order and is repeated on each of its lines: 14.00 + 45.00 + 60.00 + 30.00 + 12.50 = 161.50.",
+        "The days before June 5 aren't covered. So January to May are left out, and June isn't whole.",
+        "Packages by month: Jun 1, Jul 1, Aug 0, Sep 1, Oct 0, Nov 1, Dec 1. July has the most items (3). Quietest: August and October.",
+        "Longest gap: Sep 3 to Nov 7 = 28 + 31 + 7 = 66. The digital order doesn't break it.",
+        "Orders 2 and 4 hold several things, and nobody knows what each one cost. So the desk organizer (60.00) is the priciest and the wrapping paper (12.50) the cheapest.",
+        "The file has no times, ship dates or Vine values, so late nights, the longest wait and the haul are skipped.",
+        "The number of days, and with it packages per day, isn't in the answers: the rules don't say whether the days before June 5 are divided by."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular", "currency": "USD",
+        "items": 8, "orders": 5, "packages": 5, "about": true, "digitalOrders": 1,
+        "paidBefore": 161.50, "refunds": null, "haul": null,
+        "months": [null, null, null, null, null, 1, 1, 0, 1, 0, 1, 1], "busiest": 7, "quietest": [8, 10],
+        "priciest": { "name": "Desk Organizer, Bamboo, 5 Slots", "price": 60.00 },
+        "cheapest": { "name": "Wrapping Paper, Kraft, 100 Feet", "price": 12.50 },
+        "reordered": null,
+        "longestTitle": { "name": "Cooler Bag, Watermelon Print, Holds 24 Cans, with Shoulder Strap", "characters": 64 },
+        "longestWait": null,
+        "weekday": { "day": "Saturday", "orders": 3 }, "lateNight": null, "streak": null,
+        "gap": { "days": 66, "from": "2025-09-03", "to": "2025-11-07" }
+      }
+    },
+    {
+      "title": "with Amazon's own export of some of the same orders",
+      "add": ["extension.csv", "amazon.csv", "refunds.csv"],
+      "settings": {},
+      "why": [
+        "Orders 1, 2 and 3 are in both files. Amazon's export is used for them, although it was made in September and the extension's file in January. Orders 4 and 5 are only in the extension's file. Order 6 (Tue Feb 11, 1 am) is only in Amazon's.",
+        "Items: 1 + 3 + 1 + 2 + 1 + 1 = 9 in 6 orders.",
+        "Packages: order 6 has one box, 1 one, 2 two and 3 one = 5 with tracking numbers. Orders 4 and 5 have none, so it's about 7. 7 / 365 = 0.0192.",
+        "Paid: 20.00 + 15.12 + 16.20 + 32.40 + 64.80 (Amazon) + 30.00 + 12.50 (extension) = 191.02. Refund: 64.80 for order 3. 191.02 - 64.80 = 126.22.",
+        "Amazon's export covers everything up to Sep 20 and the extension's file the rest. So all twelve months are covered.",
+        "Packages by month: Feb 1, Jun 1, Jul 2, Sep 1, Nov 1, Dec 1.",
+        "Longest gap: Feb 12 to Jun 4 = 17 + 31 + 30 + 31 + 4 = 113.",
+        "Late nights: order 6 at 1 am and order 2 (Sat Jul 19) at 2:20 am. Orders 4 and 5 have no known time.",
+        "Priciest: 64.80, Amazon's number for the desk organizer. Cheapest: still the wrapping paper for 12.50.",
+        "Longest title: Amazon calls the cooler bag just Cooler Bag, Watermelon Print (28). So the tent pegs win with 36. The e-book has 39, but it's left out.",
+        "Longest wait: the tent pegs (Jun 5 to 7) and the ice cubes (Jul 19 to 21) both waited 2 days. The tent pegs were ordered first.",
+        "Quietest: every month with 0 except January, which was over before the very first order of February 11."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular", "currency": "USD",
+        "items": 9, "orders": 6, "packages": 7, "about": true, "days": 365, "perDay": 0.0192, "digitalOrders": 1,
+        "paidBefore": 191.02, "refunds": 64.80, "paid": 126.22,
+        "months": [0, 1, 0, 0, 0, 1, 2, 0, 1, 0, 1, 1], "busiest": 7, "quietest": [3, 4, 5, 8, 10],
+        "priciest": { "name": "Desk Organizer, Bamboo, 5 Slots", "price": 64.80 },
+        "cheapest": { "name": "Wrapping Paper, Kraft, 100 Feet", "price": 12.50 },
+        "reordered": null,
+        "longestTitle": { "name": "Tent Pegs, Glow in the Dark, 20 Pack", "characters": 36 },
+        "longestWait": { "name": "Tent Pegs, Glow in the Dark, 20 Pack", "days": 2 },
+        "weekday": { "day": "Saturday", "orders": 3 }, "lateNight": 2, "streak": null,
+        "gap": { "days": 113, "from": "2025-02-12", "to": "2025-06-04" }
+      }
+    },
+    {
+      "title": "with a Vine report for the whole year",
+      "add": ["extension.csv", "vine-2025.csv"],
+      "settings": {},
+      "why": [
+        "The report adds orders 101 (Tue Feb 18) and 102 (Thu Aug 14), both only in the report.",
+        "Items: 8 + 2 = 10. Orders: 5 + 2 = 7. Packages: about 5 + 2 = 7. The report covers the whole year: 7 / 365 = 0.0192.",
+        "Vine value: 22.00 + 16.75 = 38.75. Share: 2 of 10 = 20%. Haul: 161.50 + 38.75 = 200.25.",
+        "Now all months are covered, January to May by the Vine report alone. Feb 1, Jun 1, Jul 1, Aug 1, Sep 1, Nov 1, Dec 1.",
+        "Quietest: only October. January, March, April and May have 0 too, but regular orders from those months would be missing. June isn't whole in the extension's file.",
+        "Longest gap: Sep 3 to Nov 7 = 66. Feb 19 to Jun 4 has more days, but only the Vine report covers them.",
+        "Most unhinged day: Jul 19 with 3 items in 1 order for 45.00.",
+        "Longest wait: only the Vine items have ship dates. Both took one day, and order 101 came first."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "both", "currency": "USD",
+        "items": 10, "orders": 7, "packages": 7, "about": true, "days": 365, "perDay": 0.0192, "digitalOrders": 1,
+        "paidBefore": 161.50, "refunds": null, "vineItems": 2, "vineValue": 38.75, "vineShare": 20, "vineReportTotal": 38.75, "haul": 200.25,
+        "months": [0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1], "busiest": 7, "quietest": [10],
+        "unhinged": { "day": "2025-07-19", "items": 3, "orders": 1, "paid": 45.00, "vine": 0.00 },
+        "vineDay": { "day": "2025-02-18", "items": 1, "value": 22.00 },
+        "topVine": { "name": "Soap Dispenser, Ceramic Frog", "value": 22.00 },
+        "longestWait": { "name": "Soap Dispenser, Ceramic Frog", "days": 1 },
+        "weekday": { "day": "Saturday", "orders": 3 }, "lateNight": null, "streak": null,
+        "gap": { "days": 66, "from": "2025-09-03", "to": "2025-11-07" },
+        "lateDecember": true, "questions": []
+      }
+    },
+    {
+      "title": "with an Amazon export that stops before the extension starts",
+      "add": ["extension.csv", "amazon-march.csv"],
+      "settings": {},
+      "why": [
+        "Amazon's export was made on Mon Mar 31, 2025, at 10 pm in New York. In UTC it was April 1. It has order 6 (Tue Feb 11, 1 am), 8 (Tue Mar 18) and 7 (Mon Mar 31, 9 pm, still waiting to ship).",
+        "Nothing covers April 1 to June 4. So April and May are left out in the middle of the year, and June isn't whole.",
+        "Items: 8 + 3 = 11. Orders: 5 + 3 = 8. Packages: about 5 + 2 = 7, because order 7 hasn't shipped. There is no refund file.",
+        "Paid: 161.50 + 20.00 + 13.50 + 11.00 = 206.00.",
+        "Packages by month: Jan 0, Feb 1, Mar 1, Jun 1, Jul 1, Aug 0, Sep 1, Oct 0, Nov 1, Dec 1. Quietest: August and October. January was over before the very first order of February 11.",
+        "Weekdays: Tuesday has orders 6, 8 and 3 with 3 items, Saturday 2, 4 and 5 with 3 + 2 + 1 = 6 items. More items wins.",
+        "Longest gap: Sep 3 to Nov 7 = 66. From order 7 to June 5 it's 65 days even if all the uncovered days were counted.",
+        "Late night: order 6 at 1 am.",
+        "The number of days isn't in the answers, for the same reason as in the first case."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular", "currency": "USD",
+        "items": 11, "orders": 8, "packages": 7, "about": true, "digitalOrders": 1,
+        "paidBefore": 206.00, "refunds": null, "haul": null,
+        "months": [0, 1, 1, null, null, 1, 1, 0, 1, 0, 1, 1], "busiest": 7, "quietest": [8, 10],
+        "weekday": { "day": "Saturday", "orders": 3 }, "lateNight": 1, "streak": null,
+        "gap": { "days": 66, "from": "2025-09-03", "to": "2025-11-07" }
+      }
+    }
+  ]
+}

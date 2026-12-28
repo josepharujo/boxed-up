@@ -1,0 +1,131 @@
+{
+  "about": "Every regular order of the year cost 0, which is a real amount and not an unknown one, but free things can't win a price.",
+  "timeZone": "America/Los_Angeles",
+  "made": "2026-01-20T18:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "orders, refunds and Vine report",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items: 1001 has 1 + 2, 1002 has 2, 1006 has 1, and 1003, 1004 and 1005 are 3 from Vine. 3 + 2 + 1 + 3 = 9 items in 6 orders.",
+        "Packages: 1004 and 1005 share one tracking number, so 6 orders came in 5 boxes. 5 / 365 = 0.0137.",
+        "Paid before refunds: every line shows 0, which is a known amount: 0.00.",
+        "Order 1001 cost nothing, but it has a refund of 5.00. A refund never takes off more than its order adds, so nothing comes off: 0.00. The order is listed, because the refund was cut off. Paid stays 0.00 and doesn't go below zero.",
+        "Vine: 28.50 (1003) + 28.50 (1004) + 0.00 (1005) = 57.00 for 3 items. 3 / 9 = 33%. The report's total is 57.00.",
+        "Haul: 0.00 + 57.00 = 57.00.",
+        "Priciest and cheapest are about things you paid for. There are none, so both are skipped.",
+        "Most valuable Vine item: the toaster and the label maker tie at 28.50. The toaster was ordered first.",
+        "Biggest Vine day: September 9, 2 items (1004 and 1005) worth 28.50.",
+        "Most unhinged day: April 5 has 3 items (1001). June 14 has 2 stickers (1002) and the toaster (1003), which was ordered at 9:30 pm on June 14 in Los Angeles, although the report says June 15. That is 3 items in 2 orders as well. The money decides: April 5 has 0.00 and June 14 has 28.50 from Vine. June 14 wins, although it is later.",
+        "Categories: Home & Kitchen has the coasters and the toaster, 2 items and 28.50. Office has 2 pencil sets and the label maker, 3 items and 28.50. Toys & Games has 2 sticker sheets. Pets has the brush and the scratching post. All of it is Vine value, nothing was paid.",
+        "Top by money: Home & Kitchen and Office tie at 28.50. Office has more items, 3 against 2, so it wins. It wins by items too."
+      ],
+      "expect": {
+        "scope": "both",
+        "currency": "USD",
+        "items": 9,
+        "orders": 6,
+        "packages": 5,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0137,
+        "paidBefore": 0.00,
+        "refunds": 0.00,
+        "paid": 0.00,
+        "vineItems": 3,
+        "vineValue": 57.00,
+        "vineShare": 33,
+        "vineReportTotal": 57.00,
+        "haul": 57.00,
+        "priciest": null,
+        "cheapest": null,
+        "topVine": { "name": "Toaster, 2 Slice, Mint", "value": 28.50 },
+        "vineDay": { "day": "2025-09-09", "items": 2, "value": 28.50 },
+        "unhinged": { "day": "2025-06-14", "items": 3, "orders": 2, "paid": 0.00, "vine": 28.50 },
+        "categories": {
+          "Home & Kitchen": { "items": 2, "paid": 0.00, "vine": 28.50 },
+          "Office": { "items": 3, "paid": 0.00, "vine": 28.50 },
+          "Toys & Games": { "items": 2, "paid": 0.00, "vine": 0.00 },
+          "Pets": { "items": 2, "paid": 0.00, "vine": 0.00 }
+        },
+        "topByDollars": "Office",
+        "topByItems": "Office",
+        "unknownAmounts": 0,
+        "refundsToCheck": ["000-0001001-0001001"]
+      }
+    },
+    {
+      "title": "orders and refunds only",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Without the report, the Vine orders are ordinary free items. The counts stay: 9 items, 6 orders, 5 packages.",
+        "Paid before refunds: 0.00. The refund of 5.00 can't be taken off an order that cost nothing: 0.00. Paid: 0.00. The order is listed.",
+        "There is no report, so everything about Vine and the total haul is skipped.",
+        "Nothing was paid for, so priciest and cheapest are skipped."
+      ],
+      "expect": {
+        "scope": "regular",
+        "currency": "USD",
+        "items": 9,
+        "orders": 6,
+        "packages": 5,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0137,
+        "paidBefore": 0.00,
+        "refunds": 0.00,
+        "paid": 0.00,
+        "vineItems": null,
+        "vineValue": null,
+        "vineShare": null,
+        "vineReportTotal": null,
+        "haul": null,
+        "priciest": null,
+        "cheapest": null,
+        "topVine": null,
+        "vineDay": null,
+        "topByItems": "Office",
+        "unknownAmounts": 0,
+        "refundsToCheck": ["000-0001001-0001001"]
+      }
+    },
+    {
+      "title": "Vine report only",
+      "add": ["vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "3 items in 3 orders: 1003, 1004 and 1005.",
+        "Packages: the report has no tracking numbers, so each order number and shipped day is one package. Nobody can see that 1004 and 1005 shared a box. About 3. 3 / 365 = 0.0082.",
+        "No regular orders means no money at all. What you paid is skipped here. It was a real 0.00 with the regular orders.",
+        "Vine value: 57.00, the same as the report's total. Vine's share and the total haul need both files, so they are skipped.",
+        "The toaster still wins the tie at 28.50, because it was ordered first (June 15 in the report). Biggest Vine day: September 9."
+      ],
+      "expect": {
+        "scope": "vine",
+        "items": 3,
+        "orders": 3,
+        "packages": 3,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0082,
+        "paidBefore": null,
+        "refunds": null,
+        "paid": null,
+        "vineItems": 3,
+        "vineValue": 57.00,
+        "vineShare": null,
+        "vineReportTotal": 57.00,
+        "haul": null,
+        "priciest": null,
+        "cheapest": null,
+        "topVine": { "name": "Toaster, 2 Slice, Mint", "value": 28.50 },
+        "vineDay": { "day": "2025-09-09", "items": 2, "value": 28.50 }
+      }
+    }
+  ]
+}

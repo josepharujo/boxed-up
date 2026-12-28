@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses commit messages that mention a real order number, tracking number or email.
+node "$(git rev-parse --show-toplevel)/scripts/check-private.mjs" --message "$1"

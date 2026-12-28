@@ -1,0 +1,93 @@
+{
+  "about": "Things bought in December and refunded in January: the refund belongs to the year of the order.",
+  "timeZone": "America/Los_Angeles",
+  "made": "2026-03-01T07:30:00Z",
+  "files": {},
+  "cases": [
+    {
+      "title": "no year picked",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": {},
+      "why": [
+        "The files were made at 11:30 pm on February 28, 2026 in Los Angeles, although UTC already says March 1. So they cover 31 + 28 = 59 days of 2026. That is fewer than 60, and there is an earlier year, so the app opens on 2025.",
+        "Orders of 2025: 504 (April 12), 505 (December 19) and 506 (December 31 at 11:59 pm in Los Angeles, although the file says January 1). 3 items, 3 orders, 3 boxes. 3 / 365 = 0.0082.",
+        "Order 503 was placed at 9:30 pm on December 31, 2024, so it isn't here. Order 507 was placed at midnight on January 1, 2026, so it isn't here either.",
+        "Paid before refunds: 27.00 (504) + 32.40 (505) + 14.04 (506) = 73.44.",
+        "Refunds: 27.00 (504, in April) + 32.40 (505, refunded on January 9, 2026) + 4.00 (506, refunded on January 21, 2026) = 63.40. The refunds paid in January 2025 belong to orders from 2024.",
+        "Paid: 73.44 - 63.40 = 10.04.",
+        "Months: April 1, December 2, and 0 for the others."
+      ],
+      "expect": {
+        "years": [2026, 2025, 2024],
+        "year": 2025,
+        "items": 3,
+        "orders": 3,
+        "packages": 3,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0082,
+        "paidBefore": 73.44,
+        "refunds": 63.40,
+        "paid": 10.04,
+        "months": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2],
+        "refundsToCheck": [],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "2024",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "Orders of 2024: 501 (June 15), 502 (December 20) and 503 (December 31 at 9:30 pm in Los Angeles, although the file says January 1, 2025). 3 items, 3 orders, 3 boxes.",
+        "2024 has 366 days: 3 / 366 = 0.0082.",
+        "Paid before refunds: 21.60 (501) + 43.20 (502) + 10.80 (503) = 75.60.",
+        "Refunds: 43.20 (502, refunded on January 8, 2025) + 10.80 (503, refunded on January 16, 2025) = 54.00.",
+        "Paid: 75.60 - 54.00 = 21.60.",
+        "Months: June 1, December 2, and 0 for the others."
+      ],
+      "expect": {
+        "items": 3,
+        "orders": 3,
+        "packages": 3,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0082,
+        "paidBefore": 75.60,
+        "refunds": 54.00,
+        "paid": 21.60,
+        "months": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2],
+        "refundsToCheck": [],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "2026",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2026 },
+      "why": [
+        "Only order 507 belongs to 2026: it was placed at exactly midnight on January 1 in Los Angeles. 1 item, 1 order, 1 box.",
+        "Days: January has 31 and February 28. The files stop on February 28 at 11:30 pm in Los Angeles: 59. 1 / 59 = 0.0169.",
+        "Paid before refunds: 19.44. Refunds: 19.44, paid back on February 3. Paid: 0.00.",
+        "The refunds of January 9 and January 21, 2026 belong to orders 505 and 506, from 2025.",
+        "Months: January 1, February 0. The files don't cover March to December.",
+        "Midnight itself is late night, so there is 1 late-night order."
+      ],
+      "expect": {
+        "items": 1,
+        "orders": 1,
+        "packages": 1,
+        "about": false,
+        "days": 59,
+        "perDay": 0.0169,
+        "paidBefore": 19.44,
+        "refunds": 19.44,
+        "paid": 0.00,
+        "months": [1, 0, null, null, null, null, null, null, null, null, null, null],
+        "lateNight": 1,
+        "refundsToCheck": [],
+        "refundsWithoutOrder": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "about": "Amazon refunded early, charged the money again when the return didn't arrive, and sometimes refunded it once more.",
+  "timeZone": "America/Chicago",
+  "made": "2025-12-10T16:00:00Z",
+  "files": {},
+  "cases": [
+    {
+      "title": "2025, with Returns Status",
+      "add": ["orders.csv", "refunds.csv", "returns-status.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items: 201 has 1, 202 has 2, 203 has 2, 204 has 1, 205 has 1 and 206 has 2. That is 9 items in 6 orders.",
+        "Packages: 203 came in two boxes, the other five orders in one box each, all with tracking numbers: 7.",
+        "Days: the files were made on December 10, 2025 in Chicago, which is day 344. 7 / 344 = 0.0203.",
+        "Paid before refunds: 54.00 (201) + 25.92 + 18.36 (202) + 30.24 + 14.04 (203) + 23.76 (204) + 19.44 (205) + 27.00 + 16.20 (206) = 228.96.",
+        "Order 201: 4 lines, 2 refunds of 54.00 on March 14 and May 12, each printed for 2 requests. The order has one item at 54.00, so only one refund counts: 54.00. Returns Status says that Amazon charged for it once, and that explains why the refund is there twice: paid, taken back and paid again. Nothing to check.",
+        "Order 202: charged back, with two different refunds. Nobody can tell which one was taken back, so both count: 25.92 + 18.36 = 44.28. The order is listed.",
+        "Order 203: Amazon charged for a replaced clock that wasn't sent back. That says ReplacementOrder, not AdvancedRefund, so no refund was taken back. The refund for the picture frame counts: 14.04. The order is listed, because no file shows how much Amazon charged for the clock.",
+        "Order 204: it says AdvancedRefund, but there was no successful charge. The refund stands: 23.76. Nothing to check.",
+        "Order 206: 3 refunds. The spinner's 27.00 came on September 10 and again on November 14, but only one item cost 27.00, so it counts once. The one charge explains the other. The cups' 16.20 counts. 27.00 + 16.20 = 43.20. Nothing to check.",
+        "Refunds: 54.00 + 44.28 + 14.04 + 23.76 + 43.20 = 179.28.",
+        "Paid: 228.96 - 179.28 = 49.68.",
+        "To check: 202 and 203."
+      ],
+      "expect": {
+        "items": 9,
+        "orders": 6,
+        "packages": 7,
+        "about": false,
+        "days": 344,
+        "perDay": 0.0203,
+        "paidBefore": 228.96,
+        "refunds": 179.28,
+        "paid": 49.68,
+        "refundsToCheck": ["000-0000202-0000202", "000-0000203-0000203"],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "2025, without Returns Status",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items, orders, packages, days and what was paid before refunds are the same as with Returns Status: 9, 6, 7, 344 and 228.96.",
+        "Order 201: two refunds of 54.00, but one item at that price. This rule needs no Returns Status: 54.00, and the order is listed.",
+        "Order 202: nothing says that it was charged back. Two different refunds, both count: 44.28. Nothing to check.",
+        "Order 203: nothing says that Amazon charged for the clock. The refund counts: 14.04. Nothing to check.",
+        "Order 204: 23.76.",
+        "Order 206: two refunds of 27.00 but one item at that price, and 16.20 once: 43.20. The order is listed.",
+        "Refunds: 54.00 + 44.28 + 14.04 + 23.76 + 43.20 = 179.28. Paid: 228.96 - 179.28 = 49.68.",
+        "To check: only 201 and 206."
+      ],
+      "expect": {
+        "items": 9,
+        "orders": 6,
+        "packages": 7,
+        "about": false,
+        "days": 344,
+        "perDay": 0.0203,
+        "paidBefore": 228.96,
+        "refunds": 179.28,
+        "paid": 49.68,
+        "refundsToCheck": ["000-0000201-0000201", "000-0000206-0000206"],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "2024, with Returns Status",
+      "add": ["orders.csv", "refunds.csv", "returns-status.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "Items: 207, 208 and 209 have 1 each: 3 items, 3 orders, 3 boxes with tracking numbers.",
+        "Days: 2024 is covered to its end and was a leap year. 3 / 366 = 0.0082.",
+        "Paid before refunds: 75.60 (207) + 32.40 (208) + 12.96 (209) = 120.96.",
+        "Order 207: charged back, and it has only one refund. It is printed twice for 2 requests, but that is still one refund. It was taken back, so it doesn't count.",
+        "Order 208: an ordinary refund of 32.40. Its line in Returns Status shows no charge.",
+        "Refunds: 32.40. Paid: 120.96 - 32.40 = 88.56."
+      ],
+      "expect": {
+        "items": 3,
+        "orders": 3,
+        "packages": 3,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0082,
+        "paidBefore": 120.96,
+        "refunds": 32.40,
+        "paid": 88.56
+      }
+    },
+    {
+      "title": "2024, without Returns Status",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "3 items, 3 orders, 3 packages, 366 days and 120.96 before refunds, as with Returns Status.",
+        "Order 207: nothing says that its refund was taken back, so it counts once: 75.60.",
+        "Order 208: 32.40.",
+        "Refunds: 75.60 + 32.40 = 108.00. Paid: 120.96 - 108.00 = 12.96.",
+        "Nothing to check: each refund equals the one item in its order."
+      ],
+      "expect": {
+        "items": 3,
+        "orders": 3,
+        "packages": 3,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0082,
+        "paidBefore": 120.96,
+        "refunds": 108.00,
+        "paid": 12.96,
+        "refundsToCheck": [],
+        "refundsWithoutOrder": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "about": "Amazon prints every refund once for each return request, so its 16 lines count as only 8 refunds.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-12T15:00:00Z",
+  "files": {},
+  "cases": [
+    {
+      "title": "orders and refunds",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items: 101 has 1, 102 has 2, 103 has one line of 2, 104 has 2, and 105, 106 and 107 have 1 each. 1 + 2 + 2 + 2 + 1 + 1 + 1 = 10, in 7 orders.",
+        "Packages: every line has a tracking number. 102 came in one box and 104 in two boxes, so 7 orders make 8 packages. No 'about'.",
+        "Days: the files were made on January 12, 2026, so all of 2025 is covered. 8 / 365 = 0.0219.",
+        "Paid before refunds: 43.20 (101) + 27.00 + 37.80 (102) + 21.60 (103) + 16.20 + 16.20 (104) + 28.08 (105) + 17.28 (106) + 23.76 (107) = 231.12.",
+        "Order 101: two lines for one refund of 43.20. Creation Date and Reversal Reason differ, but the refund moment is the same. 16:00:00Z and 16:00:00.000Z are the same second, and 43.2 is 43.20. It counts once: 43.20.",
+        "Order 102: 4 lines, because 2 refunds are printed for 2 requests. Both refunds happened in the same second, but the amounts differ, so both are real: 27.00 + 37.80 = 64.80.",
+        "Order 103: 4 lines, because 2 refunds are printed for 2 requests. Both are 10.80, but they are 7 seconds apart, so they are 2 refunds. The order has 2 items at 10.80 each, so both count: 21.60.",
+        "Order 104: both lines share the refund moment, the amount and the Creation Date too. They may be two real refunds, one for each candle holder, but the rule is to count one and list the order: 16.20.",
+        "Order 105: three lines for one partial refund of 5.00. It counts once: 5.00.",
+        "Order 106: 5.00 in the same second as order 105, but it is another order, so it counts as well: 5.00.",
+        "Refunds: 43.20 + 64.80 + 21.60 + 16.20 + 5.00 + 5.00 = 155.80. All 16 lines together would be 311.60.",
+        "Paid: 231.12 - 155.80 = 75.32.",
+        "To check: only order 104, where the lines share a Creation Date. In 102 and 103 the lines that share a Creation Date differ in amount or time, so they don't match each other.",
+        "Prices are before refunds, so the copper kettle still wins priciest at 43.20 although all of it was refunded. A yo-yo cost 21.60 / 2 = 10.80, the cheapest."
+      ],
+      "expect": {
+        "items": 10,
+        "orders": 7,
+        "packages": 8,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0219,
+        "currency": "USD",
+        "paidBefore": 231.12,
+        "refunds": 155.80,
+        "paid": 75.32,
+        "refundsToCheck": ["000-0000104-0000104"],
+        "refundsWithoutOrder": [],
+        "priciest": { "name": "Copper Kettle, 2 Quart", "price": 43.20 },
+        "cheapest": { "name": "Yo-Yo, Glow in the Dark", "price": 10.80 }
+      }
+    }
+  ]
+}

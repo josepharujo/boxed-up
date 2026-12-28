@@ -1,0 +1,98 @@
+{
+  "about": "The older refund file has a ReversalID for each refund, and an order's refunds come from one file only, whatever its layout.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-06T15:00:00Z",
+  "files": {
+    "refunds-old.csv": { "made": "2025-07-15T15:00:00Z" },
+    "refunds-new.csv": { "made": "2025-11-01T15:00:00Z" },
+    "refunds-old-late.csv": { "made": "2026-01-06T15:00:00Z" }
+  },
+  "cases": [
+    {
+      "title": "only the older layout",
+      "add": ["orders-old.csv", "refunds-old.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items: 401 has 2, and 402 to 407 have 1 each: 8 items in 7 orders. Each order came in one box with a tracking number: 7 packages.",
+        "Days: the orders file was made on January 6, 2026, so all of 2025 is covered. 7 / 365 = 0.0192. The refund file is older, but it doesn't say which days the orders cover.",
+        "Paid before refunds: 21.60 + 21.60 (401) + 35.64 (402) + 26.46 (403) + 48.60 (404) + 16.74 (405) + 22.68 (406) + 57.24 (407) = 250.56.",
+        "Order 401: two refunds of 21.60 in the same second, but with two ReversalIDs, for two bookends at 21.60 each. Both are real: 43.20.",
+        "Order 402: two lines with the same ReversalID are one refund, although the second has another date: 35.64.",
+        "Order 403: two ReversalIDs of 26.46, but only one item cost that much. One counts, 26.46, and the order is listed.",
+        "Order 404: two refunds of 5.00. Nothing in the order cost 5.00, so they are partial refunds and both count: 10.00.",
+        "Order 405: the Status is Cancelled. It doesn't count, and the order is listed.",
+        "Order 407: 20.00.",
+        "Refunds: 43.20 + 35.64 + 26.46 + 10.00 + 20.00 = 135.30. Paid: 250.56 - 135.30 = 115.26."
+      ],
+      "expect": {
+        "items": 8,
+        "orders": 7,
+        "packages": 7,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0192,
+        "paidBefore": 250.56,
+        "refunds": 135.30,
+        "paid": 115.26,
+        "refundsToCheck": ["000-0000403-0000403", "000-0000405-0000405"],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "the older layout, and a later file in the newer layout",
+      "add": ["orders-old.csv", "refunds-old.csv", "refunds-new.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items, orders, packages, days and 250.56 before refunds stay the same.",
+        "The latest refund in refunds-old.csv is from June 20, 2025. In refunds-new.csv it is from October 20, 2025, so refunds-new.csv is the newer file. Each order takes its refunds from the newest file that lists any for it.",
+        "Order 401 is in both files. The newer one has 4 lines: 2 refunds, 6 seconds apart, printed for 2 requests. Two bookends cost 21.60, so both count: 43.20. The older file's two aren't added, although their seconds differ.",
+        "Orders 402, 403, 404 and 405 are only in the older file: 35.64 + 26.46 + 10.00 + 0.00.",
+        "Order 406 is only in the newer file: 22.68.",
+        "Order 407 is in both. The newer file has 20.00 and 10.00: 30.00.",
+        "Refunds: 43.20 + 35.64 + 26.46 + 10.00 + 22.68 + 30.00 = 167.98. Paid: 250.56 - 167.98 = 82.58.",
+        "To check: 403 (refunded twice, one item at that price) and 405 (cancelled refund), as before."
+      ],
+      "expect": {
+        "items": 8,
+        "orders": 7,
+        "packages": 7,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0192,
+        "paidBefore": 250.56,
+        "refunds": 167.98,
+        "paid": 82.58,
+        "refundsToCheck": ["000-0000403-0000403", "000-0000405-0000405"],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "the newer layout, and a later file in the older layout",
+      "add": ["orders-old.csv", "refunds-new.csv", "refunds-old-late.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items, orders, packages, days and 250.56 before refunds stay the same.",
+        "Now the file in the older layout is the newer one: its latest refund is from December 18, 2025, and the other file stops at October 20. The date decides, not the layout.",
+        "Order 401, from refunds-old-late.csv: two ReversalIDs, 43.20.",
+        "Orders 402, 403, 404 and 405, from the same file: 35.64 + 26.46 + 10.00 + 0.00.",
+        "Order 407, from the same file: 20.00 + 10.00 + 27.24 = 57.24. That is exactly what the order cost, so nothing is cut off. The other file only knows 30.00.",
+        "Order 406 is only in refunds-new.csv: 22.68.",
+        "Refunds: 43.20 + 35.64 + 26.46 + 10.00 + 57.24 + 22.68 = 195.22. Paid: 250.56 - 195.22 = 55.34.",
+        "To check: 403 and 405."
+      ],
+      "expect": {
+        "items": 8,
+        "orders": 7,
+        "packages": 7,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0192,
+        "paidBefore": 250.56,
+        "refunds": 195.22,
+        "paid": 55.34,
+        "refundsToCheck": ["000-0000403-0000403", "000-0000405-0000405"],
+        "refundsWithoutOrder": []
+      }
+    }
+  ]
+}

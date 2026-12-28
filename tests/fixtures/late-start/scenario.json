@@ -1,0 +1,87 @@
+{
+  "about": "The very first order is from March 9, 2025, so the days before it don't count as a gap, unless there is an older order from the year before.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-10T15:00:00Z",
+  "files": {},
+  "cases": [
+    {
+      "title": "nothing before March 9",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": {},
+      "why": [
+        "New York times: order 1 Sun Mar 9, 2025, 3:30 am. Order 2 Thu May 15, 10:30 pm (May 16 in UTC). Order 3 Tue Jul 1. Order 4 Fri Aug 22. Order 5 Fri Oct 17. Order 6 Fri Dec 12.",
+        "Items: 1 + 1 + 3 + 1 + 1 + 1 = 8. 6 orders, 6 packages. 6 / 365 = 0.0164.",
+        "Paid: 21.00 + 18.00 + 24.00 + 19.50 + 26.00 + 15.00 = 123.50. Refund: 6.00 for order 5. 123.50 - 6.00 = 117.50.",
+        "Longest gap: Mar 10 to May 14 = 22 + 30 + 14 = 66. The 67 days before the very first order don't count. The clocks changed on Mar 9, so that day has only 23 hours. It's still a day.",
+        "Quietest: April, June, September and November. January and February show 0, because the regular orders cover them. But they were over before the very first order, so they can't be quietest.",
+        "Busiest: six months have one package. July has the most items (3).",
+        "Late night: order 1 at 3:30 am.",
+        "Longest wait: order 2, Thu May 15, 10:30 pm, to Sat May 17 = 2 days. In UTC it would be 1, like all the others."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular",
+        "items": 8, "orders": 6, "packages": 6, "about": false, "days": 365, "perDay": 0.0164,
+        "paidBefore": 123.50, "refunds": 6.00, "paid": 117.50, "haul": null,
+        "months": [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1], "busiest": 7, "quietest": [4, 6, 9, 11],
+        "weekday": { "day": "Friday", "orders": 3 }, "lateNight": 1, "streak": null,
+        "gap": { "days": 66, "from": "2025-03-10", "to": "2025-05-14" },
+        "longestWait": { "name": "Flower Press, Beech Wood", "days": 2 }
+      }
+    },
+    {
+      "title": "with an older order from December 20, 2024",
+      "add": ["orders.csv", "refunds.csv", "older.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Order 7 is from Fri Dec 20, 2024. Now March 9 isn't the very first order any more.",
+        "The gap runs from Dec 21 to Mar 8, but only its days in 2025 count: Jan 1 to Mar 8 = 31 + 28 + 8 = 67. That's one more than 66.",
+        "Everything else about 2025 stays the same."
+      ],
+      "expect": {
+        "years": [2025, 2024], "scope": "regular",
+        "items": 8, "orders": 6, "packages": 6, "about": false, "days": 365, "perDay": 0.0164,
+        "paidBefore": 123.50, "refunds": 6.00, "paid": 117.50,
+        "months": [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1], "busiest": 7, "quietest": [1, 2, 4, 6, 9, 11],
+        "weekday": { "day": "Friday", "orders": 3 }, "lateNight": 1, "streak": null,
+        "gap": { "days": 67, "from": "2025-01-01", "to": "2025-03-08" }
+      }
+    },
+    {
+      "title": "older lines that aren't orders",
+      "add": ["orders.csv", "refunds.csv", "older-nothing.csv"],
+      "settings": {},
+      "why": [
+        "Order 8 from Dec 28, 2024, was cancelled, so it isn't an order. Order 9 from Dec 22, 2024, was bought inside a store (Whole Foods, no tracking number), so nobody ordered it.",
+        "March 9 is still the very first order. So the longest gap is 66 days again, and January and February can't be quietest.",
+        "Nothing in 2024 counts, so it isn't a year that can be picked."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular",
+        "items": 8, "orders": 6, "packages": 6, "about": false, "days": 365, "perDay": 0.0164,
+        "paidBefore": 123.50, "refunds": 6.00, "paid": 117.50,
+        "months": [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1], "busiest": 7, "quietest": [4, 6, 9, 11],
+        "weekday": { "day": "Friday", "orders": 3 }, "lateNight": 1, "streak": null,
+        "gap": { "days": 66, "from": "2025-03-10", "to": "2025-05-14" }
+      }
+    },
+    {
+      "title": "2024, with only the older order",
+      "add": ["orders.csv", "refunds.csv", "older.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "Order 7 from Fri Dec 20, 2024: 1 item, 1 order, 1 package. 2024 is a leap year: 1 / 366 = 0.0027.",
+        "Paid 55.00. The refund is for an order from 2025, so nothing is taken off.",
+        "The days before the very first order don't count. Dec 21 to Dec 31 = 11 days, and the days in 2025 don't count either.",
+        "Quietest: only December wasn't over before the very first order, and it takes two months to compare. So it's skipped."
+      ],
+      "expect": {
+        "years": [2025, 2024], "scope": "regular",
+        "items": 1, "orders": 1, "packages": 1, "about": false, "days": 366, "perDay": 0.0027,
+        "paidBefore": 55.00, "refunds": 0.00, "paid": 55.00,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "busiest": 12, "quietest": null,
+        "weekday": { "day": "Friday", "orders": 1 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 11, "from": "2024-12-21", "to": "2024-12-31" }
+      }
+    }
+  ]
+}

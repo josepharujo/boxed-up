@@ -1,0 +1,3 @@
+﻿ASIN,"Base Currency Code","Billing Address","Component Type","Digital Order Item ID",Marketplace,"Order Date","Order ID","Order Status","Original Quantity","Paid by Other Customer","Payment Information",Price,"Price Currency Code","Price Tax","Product Name","Quantity Ordered","Shipping Address","Transaction Amount"
+B0FAKED001,USD,DECOY PERSON 1 Nowhere Lane,Price Amount,fakedigitalitem0001,www.amazon.com,2025-04-20T19:00:00Z,D00-0000001-0000001,SUCCESS,1,No,DECOY CARD,9.99,USD,9.99,The Lighthouse Keeper’s Cat (Ebook),1,DECOY,9.99
+B0FAKED001,USD,DECOY PERSON 1 Nowhere Lane,Tax,fakedigitalitem0001,www.amazon.com,2025-04-20T19:00:00Z,D00-0000001-0000001,SUCCESS,1,No,DECOY CARD,9.99,USD,9.99,The Lighthouse Keeper’s Cat (Ebook),1,DECOY,0.8

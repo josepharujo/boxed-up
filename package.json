@@ -1,0 +1,47 @@
+{
+  "name": "boxed-up",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A funny, private, in-browser year in review for Amazon and Amazon Vine orders. Not affiliated with Amazon.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || exit 0",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "one-file": "vite build --mode one",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:browser": "vite build && vite build --mode one && node --test \"tests/browser/*.test.mjs\"",
+    "types": "tsc --noEmit -p .",
+    "my-totals": "node scripts/my-totals.mjs",
+    "format-check": "node scripts/format-check.mjs",
+    "check-private": "node scripts/check-private.mjs",
+    "check-private:history": "node scripts/check-private.mjs --history"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.0",
+    "@fontsource/dm-mono": "5.3.1",
+    "fflate": "0.8.4",
+    "motion": "15.0.3",
+    "papaparse": "5.7.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "read-excel-file": "9.3.32",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.64.1",
+    "@types/node": "24.19.5",
+    "@types/papaparse": "5.5.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

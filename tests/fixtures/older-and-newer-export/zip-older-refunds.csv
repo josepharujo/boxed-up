@@ -1,0 +1,3 @@
+﻿OrderID,ReversalID,RefundCompletionDate,Currency,AmountRefunded,Status,DisbursementType
+000-0000012-0000012,FAKEREVERSAL121,2025-08-20T16:00:00Z,USD,15,Completed,Refund
+000-0000011-0000011,FAKEREVERSAL111,2025-02-20T16:00:00Z,USD,4,Completed,Refund

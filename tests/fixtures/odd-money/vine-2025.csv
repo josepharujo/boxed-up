@@ -1,0 +1,13 @@
+Amazon Vine Itemized Report for 2025,,,,,,,
+,,,,,,,
+Order Number,ASIN,Product Name,Order Type,Order Date,Shipped Date,Cancelled Date,Estimated Tax Value
+000-0000811-0000811,B0FAKEV811,"Robot Lawn Mower, Quiet",ORDER,06/10/2025,06/12/2025,,"$1,099"
+000-0000812-0000812,B0FAKEV812,"Folding Stool, Bamboo",ORDER,03/04/2025,,,45.00
+000-0000812-0000812,B0FAKEV812,"Folding Stool, Bamboo",ORDER,03/04/2025,,,45.00-
+000-0000813-0000813,B0FAKEV813,"Tabletop Fan, Retro",ORDER,05/20/2025,,,$32.50
+000-0000813-0000813,B0FAKEV813,"Tabletop Fan, Retro",CANCELLATION,05/20/2025,,05/21/2025,($32.50)
+000-0000814-0000814,B0FAKEV814,"Bookshelf Lamp, Clip On",ORDER,09/02/2025,09/04/2025,,Not Available
+000-0000815-0000815,B0FAKEV815,"Key Hook Rail, Brass",CANCELLATION,12/20/2024,,01/06/2025,(4.50)
+,,,,,,,
+Important:,,,,,,,
+All amounts are in US dollars unless stated otherwise. These lines are invented.,,,,,,,

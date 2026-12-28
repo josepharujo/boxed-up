@@ -1,0 +1,99 @@
+{
+  "about": "Boxes that hold two orders, orders that need two boxes, and lines that list several tracking numbers at once.",
+  "timeZone": "America/New_York",
+  "made": "2025-07-01T02:00:00Z",
+  "cases": [
+    {
+      "title": "opens on 2025, seen from New York",
+      "add": ["orders.csv", "refunds.csv"],
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. Box 1 means tracking number TBA000000000001. All times are New York time.",
+        "The files were made on June 30, 2025, at 10:00 pm, so 2025 has 31 + 28 + 31 + 30 + 31 + 30 = 181 days so far. July to December aren't covered.",
+        "The app opens on 2025, because 181 days is more than 60.",
+        "Orders of 2025: 2 (Jan 2), 3 (Jan 31, 11:59 pm), 4 (Feb 1), 5 (Mar 10), 6 (Apr 14), 7 (Apr 30), 8 (May 1) and 9 (Jun 20). That is 8. Order 1 is from December 30, 2024.",
+        "Items: 1 + 1 + 1 + 3 + 1 + 3 + 2 + 1 = 13. Order 7 is one hose and two nozzles, order 8 is two watering cans.",
+        "Box 1 holds orders 1 and 2. The first of them in 2025 is order 2, so in 2025 the box counts in January.",
+        "Box 2 holds orders 3 and 4. It counts once, in January, because order 3 was placed on January 31. So February has no package at all.",
+        "Order 5 came in boxes 3 and 4. Two of its three lines were in box 3. March has 2.",
+        "Order 6 is one line in two parcels, boxes 5 and 6. Both lines of order 7 repeat the same list, boxes 7 and 8. That makes two packages, not four and not one. April has 4.",
+        "Order 8 came in boxes 8 and 9. Box 8 already counts in April with order 7, so May only gets box 9. June has box 10.",
+        "Packages: 2 + 0 + 2 + 4 + 1 + 1 = 10. Every one has a tracking number, so the count doesn't say about. 10 / 181 = 0.0552.",
+        "Paid: 16.20 + 27.00 + 9.00 + 56.70 + 129.60 + 59.40 + 27.00 + 10.80 = 335.70. Order 2 was sent back for 16.20, so 319.50 is left. Its item and its box still count.",
+        "Longest wait: order 9, June 20 to June 25, is 5 days. Order 6 first shipped after 1 day, although its second parcel took 28 days. Order 7 first shipped on May 1, after 1 day, although May 3 is written first.",
+        "Late night: none. Order 3 was placed one minute before midnight."
+      ],
+      "expect": {
+        "years": [2025, 2024],
+        "year": 2025,
+        "scope": "regular",
+        "items": 13,
+        "orders": 8,
+        "packages": 10,
+        "about": false,
+        "days": 181,
+        "perDay": 0.0552,
+        "months": [2, 0, 2, 4, 1, 1, null, null, null, null, null, null],
+        "busiest": 4,
+        "quietest": [2],
+        "paidBefore": 335.70,
+        "refunds": 16.20,
+        "paid": 319.50,
+        "longestWait": { "name": "Citronella Candle, 3 Wicks", "days": 5 },
+        "lateNight": 0
+      }
+    },
+    {
+      "title": "2024, which shares a box with 2025",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "Only order 1 was placed in 2024, on December 30. It has 1 item for 12.96.",
+        "Its box shipped on January 3, 2025, together with order 2. In 2024, order 1 is the first order in that box, so the box counts in December 2024 too.",
+        "Regular orders cover every day up to the day the file was made, so January to November show 0 packages. But they were over before the very first order, so there is no quietest month.",
+        "2024 is a leap year: 1 / 366 = 0.0027.",
+        "The only refund belongs to order 2, which is from 2025."
+      ],
+      "expect": {
+        "items": 1,
+        "orders": 1,
+        "packages": 1,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0027,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        "busiest": 12,
+        "quietest": null,
+        "paidBefore": 12.96,
+        "refunds": 0.00,
+        "paid": 12.96
+      }
+    },
+    {
+      "title": "the same files on a phone in London",
+      "timeZone": "Europe/London",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "In London the files were made on July 1 at 3:00 am. That day is covered too: 181 + 1 = 182 days. 10 / 182 = 0.0549.",
+        "Order 3 was placed on February 1 at 4:59 am in London. So box 2, with orders 3 and 4, now counts in February, and order 3 is a late-night order.",
+        "No other order changes its month or its year: January has box 1, February box 2, March 2 boxes, April 4, May 1 and June 1.",
+        "January, February, May and June tie for the quietest month. July isn't covered to its end, so it can't win.",
+        "The same 8 orders, 13 items, 10 packages and amounts as in New York."
+      ],
+      "expect": {
+        "items": 13,
+        "orders": 8,
+        "packages": 10,
+        "about": false,
+        "days": 182,
+        "perDay": 0.0549,
+        "busiest": 4,
+        "quietest": [1, 2, 5, 6],
+        "paidBefore": 335.70,
+        "refunds": 16.20,
+        "paid": 319.50,
+        "lateNight": 1
+      }
+    }
+  ]
+}

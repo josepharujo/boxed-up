@@ -1,0 +1,92 @@
+{
+  "about": "Digital orders are left out, in Amazon's own file and in a browser extension's, and a shopping cart that is named like the order history is no order file.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-10T15:00:00Z",
+  "files": {
+    "extension.csv": { "match": { "order": "order id", "date": "order date", "name": "description", "item": "ASIN", "quantity": "quantity", "amount": "total price", "amountIs": "line", "currency": "USD" } }
+  },
+  "cases": [
+    {
+      "title": "Amazon's own files, and a cart with the wrong name",
+      "add": ["orders.csv", "refunds.csv", "digital.csv", "Retail.OrderHistory.1.csv"],
+      "why": [
+        "Order 1 means 000-0000001-0000001, and D1 means D00-0000001-0000001. All times are New York time.",
+        "Orders 1 (Jan 20), 2 (Mar 4) and 3 (Jun 12) have 1 item and 1 tracked box each: 3 items, 3 orders, 3 packages. 3 / 365 = 0.0082.",
+        "Retail.OrderHistory.1.csv has the columns of a shopping cart. A file is recognized by its columns and not by its name, so the piano and the 12 disco balls were never bought.",
+        "The digital file has 6 lines, but only 3 orders, because every order has a line for its tax. D1 (Feb 2) and D2 (May 5) are from 2025. D3 (Dec 12) is from 2024, and it doesn't make 2024 a year that can be picked.",
+        "Paid: 16.20 + 27.00 + 13.50 = 56.70. 5.00 was paid back for order 2, so 51.70 is left."
+      ],
+      "expect": {
+        "years": [2025],
+        "year": 2025,
+        "scope": "regular",
+        "items": 3,
+        "orders": 3,
+        "packages": 3,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0082,
+        "months": [1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+        "paidBefore": 56.70,
+        "refunds": 5.00,
+        "paid": 51.70,
+        "digitalOrders": 2
+      }
+    },
+    {
+      "title": "only a browser extension's file and the refunds",
+      "add": ["extension.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "An order number that starts with D and two digits is a digital order in any file. D2 (May 5) and D4 (Jul 21) are left out of 2025, D3 of 2024.",
+        "Orders 2 (Mar 4), 3 (Jun 12) and 4 (Sep 9) are left: 1 + 1 + 2 = 4 items in 3 orders. The last line has no order number, so it isn't an order.",
+        "The file knows no ship dates and no tracking numbers, so every order number makes 1 package: 3. The count says about. 3 / 365 = 0.0082.",
+        "The first order in the file is order 5, from December 10, 2024. So all of 2025 is covered, and 2024 can be picked.",
+        "Paid: 25.00 + 12.50 + 21.60 = 59.10, from the extension's own prices. 21.60 is the price of the whole line, so it isn't doubled. 5.00 was paid back for order 2: 54.10.",
+        "The dates have no times, so the late-night slide is skipped."
+      ],
+      "expect": {
+        "years": [2025, 2024],
+        "scope": "regular",
+        "items": 4,
+        "orders": 3,
+        "packages": 3,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0082,
+        "months": [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+        "paidBefore": 59.10,
+        "refunds": 5.00,
+        "paid": 54.10,
+        "lateNight": null,
+        "digitalOrders": 2
+      }
+    },
+    {
+      "title": "all files together",
+      "add": ["orders.csv", "refunds.csv", "digital.csv", "Retail.OrderHistory.1.csv", "extension.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Amazon's own file goes first: orders 1, 2 and 3 come from orders.csv with their exact prices. Only order 4 comes from the extension.",
+        "Items: 3 + 2 = 5 in 4 orders. Packages: boxes 1 to 3, and order 4 by its number alone = 4, so the count says about. 4 / 365 = 0.0110.",
+        "Paid: 56.70 + 21.60 = 78.30. 78.30 - 5.00 = 73.30.",
+        "Digital orders of 2025: D1 and D2 in the digital file, D2 and D4 in the extension's file. D2 is one order, so that makes 3."
+      ],
+      "expect": {
+        "years": [2025, 2024],
+        "scope": "regular",
+        "items": 5,
+        "orders": 4,
+        "packages": 4,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0110,
+        "months": [1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+        "paidBefore": 78.30,
+        "refunds": 5.00,
+        "paid": 73.30,
+        "digitalOrders": 3
+      }
+    }
+  ]
+}

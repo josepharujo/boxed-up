@@ -1,0 +1,18 @@
+Amazon Vine Itemized Report for 2025,,,,,,,
+,,,,,,,
+Order Number,ASIN,Product Name,Order Type,Order Date,Shipped Date,Cancelled Date,Estimated Tax Value
+000-0000201-0000201,B0FAKEV201,"Garden Gnome, Astronaut",ORDER,02/03/2025,,,60.00
+000-0000201-0000201,B0FAKEV201,"Garden Gnome, Astronaut",CANCELLATION,02/03/2025,,02/04/2025,-60.00
+000-0000202-0000202,B0FAKEV202,"Karaoke Microphone, Rose Gold",ORDER,03/17/2025,03/17/2025,,45.00
+000-0000202-0000202,B0FAKEV202,"Karaoke Microphone, Rose Gold",CANCELLATION,03/14/2025,,03/25/2025,-45.00
+000-0000207-0000207,B0FAKEV208,"Rain Gauge, Frog Design",ORDER,03/14/2025,03/15/2025,,50.00
+000-0000203-0000203,B0FAKEV203,"Bird Feeder, Window Mount",ORDER,04/08/2025,04/09/2025,,22.00
+000-0000204-0000204,B0FAKEV204,"Measuring Cups, Set of 8",ORDER,05/06/2025,05/07/2025,,15.00
+000-0000204-0000204,B0FAKEV205,"Cookie Cutters, Dinosaurs, 12 Pieces",ORDER,05/06/2025,05/07/2025,,35.00
+000-0000204-0000204,B0FAKEV205,"Cookie Cutters, Dinosaurs, 12 Pieces",Cancellation,05/06/2025,,05/20/2025,-35.00
+000-0000205-0000205,B0FAKEV206,"Travel Pillow, Avocado Shape",ORDER,07/15/2025,07/16/2025,,28.00
+000-0000205-0000205,B0FAKEV206,"Travel Pillow, Avocado Shape",ORDER,07/15/2025,,,-28.00
+000-0000206-0000206,B0FAKEV207,"Crêpe Pan, 10 Inch",ORDER,09/16/2025,09/17/2025,09/20/2025,33.00
+,,,,,,,
+Important:,,,,,,,
+All amounts are in US dollars unless stated otherwise. These lines are invented.,,,,,,,

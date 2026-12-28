@@ -1,0 +1,126 @@
+{
+  "about": "A whole year with exactly one order that counts, as a regular order and as a Vine order: which slides are skipped and which aren't.",
+  "timeZone": "America/Denver",
+  "made": "2026-01-10T18:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" },
+    "vine-2026.csv": { "as": "xlsx", "made": "2026-03-01T18:00:00Z" }
+  },
+  "cases": [
+    {
+      "title": "one regular order",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": {},
+      "why": [
+        "Order 1, the bookshelf from Feb 3, was cancelled. It never counts, although the file still shows 64.80.",
+        "Order 3 from Nov 20 is a top-up of the shopper's own balance (Amazon Reload). It counts nowhere, not even as a day with an order.",
+        "So only order 2 is left: Sat Oct 18, 2025, 8 pm in Denver. In UTC it's Sunday the 19th.",
+        "1 item, 1 order, 1 package. 1 / 365 = 0.0027. Paid 39.00, and 4.00 came back: 35.00.",
+        "Quietest: November and December with 0. January to September show 0 too, but they were over before the very first order.",
+        "Longest gap: Oct 19 to Dec 31 = 13 + 30 + 31 = 74. The 290 days before the very first order don't count, and neither the cancelled order nor the top-up breaks or starts a gap.",
+        "One item is the priciest and the cheapest at once. Nothing was ordered twice, and one day isn't a streak, so those two are skipped.",
+        "Longest wait: Oct 18 to Oct 21 = 3 days.",
+        "Receipt: half of 1 item, rounded up, is 1, so it has a name and nothing is left over.",
+        "No Vine report: everything about Vine and the total haul is skipped.",
+        "Department Kitchen goes to Home & Kitchen."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular",
+        "items": 1, "orders": 1, "packages": 1, "about": false, "days": 365, "perDay": 0.0027,
+        "paidBefore": 39.00, "refunds": 4.00, "paid": 35.00,
+        "vineItems": null, "vineValue": null, "vineShare": null, "vineReportTotal": null, "haul": null, "vineDay": null, "topVine": null,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "busiest": 10, "quietest": [11, 12],
+        "priciest": { "name": "Waffle Maker, Tiny Castle Shape", "price": 39.00 },
+        "cheapest": { "name": "Waffle Maker, Tiny Castle Shape", "price": 39.00 },
+        "reordered": null,
+        "longestTitle": { "name": "Waffle Maker, Tiny Castle Shape", "characters": 31 },
+        "longestWait": { "name": "Waffle Maker, Tiny Castle Shape", "days": 3 },
+        "weekday": { "day": "Saturday", "orders": 1 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 74, "from": "2025-10-19", "to": "2025-12-31" },
+        "topByDollars": "Home & Kitchen", "topByItems": "Home & Kitchen",
+        "receipt": { "names": ["Waffle Maker, Tiny Castle Shape"], "others": 0 },
+        "privateItems": 0, "shortFile": null
+      }
+    },
+    {
+      "title": "the one order is a Vine order, with both files",
+      "add": ["orders-vine.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": {},
+      "why": [
+        "Order 101 is in both files. The exact time counts: Sat Oct 18, 8 pm in Denver. The report says 10/19/2025, because it uses the UTC day.",
+        "1 item, 1 order, 1 package with a tracking number. 1 / 365 = 0.0027.",
+        "Nothing was paid: 0.00. The refund of 4.00 is for order 2, which isn't in these files, so nothing is taken off.",
+        "Vine value 89.00, also the report's total. Haul: 0.00 + 89.00 = 89.00. Share: 1 of 1 = 100%.",
+        "No item was paid for, so priciest and cheapest are skipped.",
+        "Longest wait: Oct 18 to Oct 21 = 3 days.",
+        "Longest gap: Oct 19 to Dec 31 = 13 + 30 + 31 = 74.",
+        "Quietest: November and December. December can be one of them, because the regular orders cover it.",
+        "There is no 2026 report, so a few late-December orders may be missing."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "both",
+        "items": 1, "orders": 1, "packages": 1, "about": false, "days": 365, "perDay": 0.0027,
+        "paidBefore": 0.00, "refunds": 0.00, "paid": 0.00, "refundsWithoutOrder": ["000-0000002-0000002"],
+        "vineItems": 1, "vineValue": 89.00, "vineShare": 100, "vineReportTotal": 89.00, "haul": 89.00,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "busiest": 10, "quietest": [11, 12],
+        "unhinged": { "day": "2025-10-18", "items": 1, "orders": 1, "paid": 0.00, "vine": 89.00 },
+        "vineDay": { "day": "2025-10-18", "items": 1, "value": 89.00 },
+        "priciest": null, "cheapest": null, "reordered": null,
+        "topVine": { "name": "Popcorn Machine, Red Cart Style", "value": 89.00 },
+        "longestWait": { "name": "Popcorn Machine, Red Cart Style", "days": 3 },
+        "weekday": { "day": "Saturday", "orders": 1 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 74, "from": "2025-10-19", "to": "2025-12-31" },
+        "categories": { "Home & Kitchen": { "items": 1, "paid": 0.00, "vine": 89.00 } },
+        "receipt": { "names": ["Popcorn Machine, Red Cart Style"], "others": 0 },
+        "shortFile": null, "lateDecember": true, "questions": []
+      }
+    },
+    {
+      "title": "the Vine report alone",
+      "add": ["vine-2025.csv"],
+      "settings": {},
+      "why": [
+        "The report has dates only, and they are used as written: Sun Oct 19, 2025.",
+        "1 item, 1 order, 1 package without a tracking number, so about 1. 1 / 365 = 0.0027.",
+        "No money and no times: what you paid, the haul, the share, priciest, cheapest and late nights are skipped.",
+        "Quietest: November, but not December. Late-December orders tend to be in the next report, and it isn't here. January to September were over before the very first order.",
+        "Longest gap: Oct 20 to Nov 30 = 12 + 30 = 42. December doesn't count, for the same reason.",
+        "Longest wait: 10/19 to 10/21 = 2 days."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "vine",
+        "items": 1, "orders": 1, "packages": 1, "about": true, "days": 365, "perDay": 0.0027,
+        "paidBefore": null, "refunds": null, "paid": null, "haul": null,
+        "vineItems": 1, "vineValue": 89.00, "vineShare": null, "vineReportTotal": 89.00,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "busiest": 10, "quietest": [11],
+        "vineDay": { "day": "2025-10-19", "items": 1, "value": 89.00 },
+        "priciest": null, "cheapest": null, "reordered": null,
+        "topVine": { "name": "Popcorn Machine, Red Cart Style", "value": 89.00 },
+        "longestWait": { "name": "Popcorn Machine, Red Cart Style", "days": 2 },
+        "weekday": { "day": "Sunday", "orders": 1 }, "lateNight": null, "streak": null,
+        "gap": { "days": 42, "from": "2025-10-20", "to": "2025-11-30" },
+        "lateDecember": true, "questions": []
+      }
+    },
+    {
+      "title": "the Vine report alone, with the next year's report",
+      "add": ["vine-2025.csv", "vine-2026.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The 2026 report adds order 102 from Jan 15, 2026. It isn't part of 2025, so 2025 still has one order.",
+        "Now a late-December order would be in one of the two reports. So December can be a quietest month too, and the app has nothing to warn about.",
+        "Longest gap: December counts now, so it's Oct 20 to Dec 31 = 12 + 30 + 31 = 73. The days in January 2026 are outside the year."
+      ],
+      "expect": {
+        "years": [2026, 2025], "scope": "vine",
+        "items": 1, "orders": 1, "packages": 1, "about": true, "days": 365, "perDay": 0.0027,
+        "paidBefore": null, "refunds": null, "paid": null, "haul": null,
+        "vineItems": 1, "vineValue": 89.00, "vineShare": null, "vineReportTotal": 89.00,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "busiest": 10, "quietest": [11, 12],
+        "weekday": { "day": "Sunday", "orders": 1 }, "lateNight": null, "streak": null,
+        "gap": { "days": 73, "from": "2025-10-20", "to": "2025-12-31" },
+        "lateDecember": false, "questions": []
+      }
+    }
+  ]
+}

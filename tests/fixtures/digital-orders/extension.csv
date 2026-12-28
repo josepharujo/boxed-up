@@ -1,0 +1,9 @@
+﻿order id,order date,description,ASIN,quantity,total price
+000-0000005-0000005,2024-12-10,"Advent Candle, Beeswax",B0FAKE0005,1,10.80
+D00-0000003-0000003,2024-12-12,"Snowed In, a Novel (Ebook)",B0FAKED003,1,4.99
+000-0000002-0000002,2025-03-04,"Bookends, Brass Owls",B0FAKE0002,1,25.00
+D00-0000002-0000002,2025-05-05,"Penguins on Parade, the Movie",B0FAKED002,1,3.99
+000-0000003-0000003,2025-06-12,"Tote Bag, Library Cats",B0FAKE0003,1,12.50
+D00-0000004-0000004,2025-07-21,"Thunderstorm Sounds, the App",B0FAKED004,1,1.99
+000-0000004-0000004,2025-09-09,"Pencil Case, Canvas, Foxes",B0FAKE0004,2,21.60
+,,All orders together,,,80.87

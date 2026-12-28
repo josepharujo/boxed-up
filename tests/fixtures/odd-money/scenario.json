@@ -1,0 +1,114 @@
+{
+  "about": "Amounts written in odd ways, amounts that nobody knows, and a file saved with semicolons and decimal commas.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-10T15:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "the ordinary file",
+      "add": ["orders.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items: 801, 802 and 805 have 1 each, 803, 804 and 806 have 2 each, and 807 has 1 because the bird feeder was cancelled. 3 + 6 + 1 = 10 items in 7 orders. Each order has one box with a tracking number: 7. 7 / 365 = 0.0192.",
+        "Order 801: $1,234.56 is 1234.56.",
+        "Order 802: the parts make 20.00 + 1.60 - 5.50 = 16.10, but the total says 18.75. The total wins: 18.75.",
+        "Order 803: both lines say 39.50. The brushes alone make 25.00 - 5.50 = 19.50 (the discount is written '-5.5', with apostrophes) and the paper alone 20.00. Neither fits, but together they make 39.50. So the file repeats the order's total, and it counts once: 39.50.",
+        "Order 804: both lines say 33.50. The sifter alone makes 16.00 - 4.50 = 11.50 (the discount is written (4.50)) and the rolling pin alone 22.00. Together 33.50, so it counts once: 33.50.",
+        "Order 805: the total is blank. The kneeler counts as an item, but its amount is unknown. It isn't 0, and it isn't worked out from the unit price.",
+        "Order 806: the night light says Not Available, so it is unknown too. The extension cord cost 11.88.",
+        "Order 807: the bird feeder was cancelled, so it doesn't count at all, not even as unknown. The magnet cost 4.25.",
+        "Paid before refunds: 1234.56 + 18.75 + 39.50 + 33.50 + 11.88 + 4.25 = 1342.44. There is no refund file.",
+        "Unknown amounts: the kneeler and the night light, 2.",
+        "Priciest: the telescope. Cheapest: the magnet, 4.25. An unknown amount can't win."
+      ],
+      "expect": {
+        "items": 10,
+        "orders": 7,
+        "packages": 7,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0192,
+        "paidBefore": 1342.44,
+        "refunds": null,
+        "paid": 1342.44,
+        "unknownAmounts": 2,
+        "repeatedTotals": ["000-0000803-0000803", "000-0000804-0000804"],
+        "priciest": { "name": "Telescope, 8 Inch, with Tripod", "price": 1234.56 },
+        "cheapest": { "name": "Refrigerator Magnet, Pineapple", "price": 4.25 }
+      }
+    },
+    {
+      "title": "with a Vine report",
+      "add": ["orders.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The regular orders are the same: 10 items, 7 orders, 7 boxes, 1342.44, 2 unknown amounts.",
+        "Order 811: in $1,099 the comma is followed by exactly three digits, so it separates thousands: 1099.00.",
+        "Order 812: the second line says ORDER and has no cancelled date, but 45.00- is a negative value. So it is a cancellation, and neither line counts.",
+        "Order 813: 32.50 and its cancellation of ($32.50). Neither counts.",
+        "Order 814: it shipped, so it counts as an item, but its value is unknown.",
+        "Order 815: only the cancellation of an order from December 2024. It isn't an item.",
+        "Vine items: 811 and 814, 2. Vine value: 1099.00, because one value is unknown.",
+        "Items: 10 + 2 = 12. Orders: 7 + 2 = 9. Vine's share: 2 / 12 = 16.7%, so 17%.",
+        "Packages: 811 and 814 are only in the Vine report. They have a shipped date but no tracking number, so they are two more packages and the count says 'about'. About 9. 9 / 365 = 0.0247.",
+        "The report's total adds up every value it has: 1099.00 + 45.00 - 45.00 + 32.50 - 32.50 - 4.50 = 1094.50.",
+        "Haul: 1342.44 + 1099.00 = 2441.44.",
+        "Unknown amounts: the kneeler, the night light and the lamp from Vine, 3."
+      ],
+      "expect": {
+        "items": 12,
+        "orders": 9,
+        "packages": 9,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0247,
+        "paidBefore": 1342.44,
+        "refunds": null,
+        "paid": 1342.44,
+        "vineItems": 2,
+        "vineValue": 1099.00,
+        "vineShare": 17,
+        "vineReportTotal": 1094.50,
+        "haul": 2441.44,
+        "topVine": { "name": "Robot Lawn Mower, Quiet", "value": 1099.00 },
+        "unknownAmounts": 3,
+        "repeatedTotals": ["000-0000803-0000803", "000-0000804-0000804"]
+      }
+    },
+    {
+      "title": "the file with semicolons",
+      "add": ["orders-semicolon.csv"],
+      "timeZone": "Europe/Berlin",
+      "settings": { "year": 2025 },
+      "why": [
+        "The separator is a semicolon. The commas in the names and in the amounts are ordinary text, and the notebook's name has a semicolon inside quotation marks.",
+        "Order 821: 1.234,56 has both a dot and a comma, so the last one is the decimal: 1234.56.",
+        "Order 822: 12,5 ends in a comma and one digit, so it is 12.50.",
+        "Order 823: 15,98 is 15.98 for 2 notebooks, 7.99 each.",
+        "Paid: 1234.56 + 12.50 + 15.98 = 1263.04 euros. There is no refund file.",
+        "Items: 1 + 1 + 2 = 4, in 3 orders and 3 boxes with tracking numbers. 3 / 365 = 0.0082.",
+        "This case is in Berlin time. 821 was placed at 00:30 on March 1 and 822 at 00:15 on July 1, so the months are March, July and November, and both are late-night orders.",
+        "Priciest: the café table. Cheapest: one notebook, 7.99."
+      ],
+      "expect": {
+        "currency": "EUR",
+        "items": 4,
+        "orders": 3,
+        "packages": 3,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0082,
+        "paidBefore": 1263.04,
+        "refunds": null,
+        "paid": 1263.04,
+        "months": [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+        "lateNight": 2,
+        "unknownAmounts": 0,
+        "priciest": { "name": "Café Table, Round, Oak", "price": 1234.56 },
+        "cheapest": { "name": "Notebook; Dotted, A5", "price": 7.99 }
+      }
+    }
+  ]
+}

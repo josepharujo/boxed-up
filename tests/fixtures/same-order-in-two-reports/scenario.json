@@ -1,0 +1,150 @@
+{
+  "about": "Late-December orders that both the 2025 and the 2026 Vine report list, with different values.",
+  "timeZone": "America/Denver",
+  "made": "2026-07-01T03:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx", "made": "2026-01-12T17:00:00Z" },
+    "vine-2026.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "2025, with everything",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv", "vine-2026.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "402, 403 and 404 are in both reports. The same order line counts once, with the later report's value: 59.50 for 402 (not 64.00), 0.00 for 403 (not 20.00) and 18.00 for 404 (not 15.00).",
+        "404 is two of the same plant pot. The 2025 report has one line for it and the 2026 report has two. The highest count in one report is 2, so it is 2 items: not 1, and not 3. The regular orders also show 2, in two boxes.",
+        "Items: 401, 402, 403, 2 of 404, and the umbrella 406 = 6, in 5 orders.",
+        "Packages: boxes 401, 402, 403, 404, 414 and 406 = 6, all with tracking numbers. 6 / 365 = 0.0164.",
+        "Paid: 16.20 - 3.00 refunded = 13.20.",
+        "Vine value: 21.00 + 59.50 + 0.00 + 18.00 + 18.00 = 116.50. Share: 5 of 6 is 83.3, so 83%. Haul: 13.20 + 116.50 = 129.70.",
+        "The 2025 report's total uses its own values: 21.00 + 64.00 + 20.00 + 15.00 = 120.00.",
+        "Months: Oct 2 (401, 406), Dec 4 (402, 403 and the two boxes of 404).",
+        "Biggest Vine day: Dec 21 with the 2 pots, 18.00 + 18.00 = 36.00.",
+        "Quietest: November. January to September were over before the very first order of October 7."
+      ],
+      "expect": {
+        "scope": "both",
+        "years": [2026, 2025],
+        "items": 6,
+        "orders": 5,
+        "packages": 6,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0164,
+        "paidBefore": 16.20,
+        "refunds": 3.00,
+        "paid": 13.20,
+        "vineItems": 5,
+        "vineValue": 116.50,
+        "vineShare": 83,
+        "vineReportTotal": 120.00,
+        "haul": 129.70,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 4],
+        "busiest": 12,
+        "quietest": [11],
+        "vineDay": { "day": "2025-12-21", "items": 2, "value": 36.00 },
+        "topVine": { "name": "Record Player, Suitcase Style", "value": 59.50 },
+        "lateDecember": false
+      }
+    },
+    {
+      "title": "2026, with everything",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv", "vine-2026.csv"],
+      "settings": { "year": 2026 },
+      "why": [
+        "2026 has the puzzle mat 405 from Vine and the index cards 407. The other lines of the 2026 report were ordered in 2025 and count there.",
+        "The regular orders and the 2026 report were made on Jun 30 at 9 pm in Denver, when it was already July in UTC. They cover 31 + 28 + 31 + 30 + 31 + 30 = 181 days: 2 / 181 = 0.0110. July to December aren't covered.",
+        "Vine value: 33.00. The 2026 report's total has every line: 59.50 + 0.00 + 18.00 + 18.00 + 33.00 = 128.50.",
+        "Paid: 9.72. The only refund belongs to an order from 2025. Share: 1 of 2 is 50%. Haul: 9.72 + 33.00 = 42.72.",
+        "Months: Mar 1, Apr 1. January, February, May and June are fully covered and tie at 0."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 2,
+        "orders": 2,
+        "packages": 2,
+        "about": false,
+        "days": 181,
+        "perDay": 0.0110,
+        "paidBefore": 9.72,
+        "refunds": 0.00,
+        "paid": 9.72,
+        "vineItems": 1,
+        "vineValue": 33.00,
+        "vineShare": 50,
+        "vineReportTotal": 128.50,
+        "haul": 42.72,
+        "months": [0, 0, 1, 1, 0, 0, null, null, null, null, null, null],
+        "quietest": [1, 2, 5, 6],
+        "topVine": { "name": "Puzzle Mat, Roll-Up, 1500 Pieces", "value": 33.00 }
+      }
+    },
+    {
+      "title": "2025, with only the 2025 report",
+      "add": ["vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Only one report is there, so its own values count: 21.00 + 64.00 + 20.00 + 15.00 = 120.00, the same as its total.",
+        "404 has one line here, so it is 1 item. 4 items, 4 orders and 4 packages, and the count says about. 4 / 365 = 0.0110.",
+        "Months: Oct 1, Dec 3.",
+        "Without the 2026 report the app has to say that a few late-December orders may be missing."
+      ],
+      "expect": {
+        "scope": "vine",
+        "years": [2025],
+        "items": 4,
+        "orders": 4,
+        "packages": 4,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0110,
+        "paidBefore": null,
+        "refunds": null,
+        "paid": null,
+        "vineItems": 4,
+        "vineValue": 120.00,
+        "vineShare": null,
+        "vineReportTotal": 120.00,
+        "haul": null,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3],
+        "topVine": { "name": "Record Player, Suitcase Style", "value": 64.00 },
+        "lateDecember": true
+      }
+    },
+    {
+      "title": "2025, with both reports and no regular orders",
+      "add": ["vine-2025.csv", "vine-2026.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The same Vine items as with everything: 401, 402, 403 and 2 of 404 = 5 items in 4 orders.",
+        "404 shipped on Dec 30 and on Jan 2. One order number with two ship days is 2 packages, so 1 + 1 + 1 + 2 = 5, and the count says about. 5 / 365 = 0.0137.",
+        "Vine value: 21.00 + 59.50 + 0.00 + 18.00 + 18.00 = 116.50. The 2025 report's total: 120.00.",
+        "Months count by the date of the order: Oct 1, Dec 4.",
+        "The 2026 report is there, so no late-December orders are missing."
+      ],
+      "expect": {
+        "scope": "vine",
+        "years": [2026, 2025],
+        "items": 5,
+        "orders": 4,
+        "packages": 5,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0137,
+        "paidBefore": null,
+        "refunds": null,
+        "paid": null,
+        "vineItems": 5,
+        "vineValue": 116.50,
+        "vineShare": null,
+        "vineReportTotal": 120.00,
+        "haul": null,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 4],
+        "vineDay": { "day": "2025-12-21", "items": 2, "value": 36.00 },
+        "topVine": { "name": "Record Player, Suitcase Style", "value": 59.50 },
+        "lateDecember": false
+      }
+    }
+  ]
+}

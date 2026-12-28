@@ -1,0 +1,105 @@
+/* One size rules everything: --big, the size of the headline. */
+.show {
+  --vh: 1vh;
+  --side: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: max(24px, env(safe-area-inset-bottom));
+  --big: clamp(34px, min(11.8vw, 6.300 * var(--vh)), 92px);
+  --room: calc(100vw - var(--side) * 2);
+  /* A layer of its own: the orange line goes behind its word, but not behind the picture. */
+  overflow: hidden; isolation: isolate;
+  touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+/* To a phone, vh also counts what its own bars take. */
+@supports (height: 1dvh) { .show { --vh: 1dvh; } }
+.copy { display: contents; }
+.words { position: absolute; top: calc(var(--top) + 86px); left: var(--side); width: var(--room); pointer-events: none; }
+.words p { margin: 0; }
+.big { font-size: min(var(--big), calc(var(--room) / var(--wide, 1))); font-weight: 900; letter-spacing: -.04em; word-spacing: .07em; line-height: .98; text-wrap: balance; }
+.big.aside { font-size: calc(var(--big) * .9); }
+.giant { display: block; width: max-content; font-size: min(calc(var(--big) * 1.620), calc(var(--room) / var(--long))); line-height: 1.040; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.line { font-size: clamp(16px, calc(var(--big) * .38), 32px); font-weight: 600; letter-spacing: -.012em; line-height: 1.240; text-wrap: balance; }
+.words .line:last-child { margin-top: .75em; }
+.words .after { margin-top: .1em; }
+.words .first { margin-bottom: .3em; }
+.stack { display: grid; }
+.while { grid-area: 1 / 1; }
+.pop { display: inline-block; will-change: transform; }
+/* A period never stands on a line of its own. */
+.big .pop { white-space: nowrap; }
+.mark { position: relative; display: inline-block; white-space: nowrap; }
+.mark svg { position: absolute; left: -.02em; bottom: -.15em; width: 100%; height: .25em; fill: var(--orange); z-index: -1; overflow: visible; }
+
+.small { position: absolute; left: var(--side); bottom: calc(var(--bottom) + 2px); width: calc(var(--room) - 92px); font-size: 13px; font-weight: 500; line-height: 1.400; text-wrap: pretty; pointer-events: none; }
+/* Never over the edge of the screen, and never under the round button. 100% is the tag's own size here. */
+.tag { position: absolute; left: var(--x); top: var(--y); transform: translate(min(0px, calc(100vw - 12px - var(--x) - 100%)), min(-50%, calc(var(--clear) - var(--y) - 100%))); padding: 6px 10px 7px; border-radius: 5px; background: #fffefa; box-shadow: 0 3px 7px rgb(120 70 0 / .2); font-size: 13px; font-weight: 600; line-height: 1.200; white-space: nowrap; pointer-events: none; }
+.tag.vine { rotate: -4deg; }
+.tag.paid { rotate: 3deg; }
+.tag b { display: block; font-size: 1.250em; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+
+/* A list on a slide: small paper labels, like the ones in the pictures. */
+.big.less + .line { margin-top: .5em; }
+.big.less { font-size: min(calc(var(--big) * .84), calc(var(--room) / var(--wide, 1))); }
+.facts { display: grid; gap: 7px; margin-top: 14px; justify-items: start; }
+.facts .pop { display: block; max-width: 100%; padding: 6px 12px 8px; border-radius: 6px; background: #fffefa; box-shadow: 0 3px 7px rgb(60 40 0 / .16); rotate: -.5deg; }
+.facts .pop:nth-child(even) { rotate: .6deg; }
+.label { display: block; font-size: 13px; font-weight: 600; line-height: 1.250; }
+.value { display: flex; flex-wrap: wrap; column-gap: 10px; align-items: baseline; font-size: clamp(16px, calc(var(--big) * .4), 26px); line-height: 1.200; letter-spacing: -.015em; }
+.name { font-weight: 800; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.name.long { -webkit-line-clamp: 5; font-size: .88em; }
+.amount { font-weight: 600; font-variant-numeric: tabular-nums; }
+.asks { position: absolute; z-index: 1; left: var(--side); width: var(--room); bottom: calc(var(--bottom) + 78px); display: flex; flex-wrap: wrap; gap: 8px; }
+.asks button { min-height: 48px; max-width: 100%; padding: 8px 18px; border: 0; border-radius: 24px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.200; text-align: left; cursor: pointer; touch-action: manipulation; }
+.asks button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.guess { position: absolute; top: calc(var(--top) + 36px); left: 74px; right: 128px; font-size: 14px; font-weight: 700; line-height: 1.200; text-align: center; pointer-events: none; }
+
+.bars { position: absolute; top: calc(var(--top) + 12px); left: 16px; right: 16px; display: flex; gap: 6px; pointer-events: none; }
+.bars.many { gap: 3px; }
+.bars i { flex: 1; height: 4px; border-radius: 2px; background: rgb(27 24 32 / .2); overflow: hidden; }
+.bars b { display: block; height: 100%; border-radius: 2px; background: var(--ink); transform-origin: 0 50%; }
+.buttons { position: absolute; top: calc(var(--top) + 26px); left: 16px; right: 16px; display: flex; gap: 8px; pointer-events: none; }
+.buttons button { pointer-events: auto; }
+.buttons > :first-child { margin-right: auto; }
+.round { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; padding: 0; color: var(--ink); cursor: pointer; touch-action: manipulation; transition: transform .15s; }
+.round.light { background: rgb(255 255 255 / .42); }
+.round:active { transform: scale(.92); }
+.round:disabled { visibility: hidden; }
+.round.next { position: absolute; right: 16px; bottom: var(--bottom); width: 62px; height: 62px; background: var(--ink); color: #fff; }
+.icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.600; stroke-linecap: round; stroke-linejoin: round; }
+.icon.play { fill: currentColor; }
+.next .icon { width: 28px; height: 28px; }
+/* Invisible, but there for a screen reader. */
+.spoken { position: absolute; inset: 78px 0 104px; margin: 0; overflow: hidden; opacity: 0; }
+.wipe { position: absolute; inset: 0; pointer-events: none; }
+.copies { visibility: hidden; pointer-events: none; }
+
+/* Wide screens: the words on the left, the picture on the right. */
+@media (orientation: landscape) {
+  .show { --big: clamp(30px, min(5.900vw, 10.600 * var(--vh)), 124px); --side: max(6.500vw, env(safe-area-inset-left)); --room: 41vw; --bottom: max(5 * var(--vh), env(safe-area-inset-bottom)); }
+  .words { top: 50%; transform: translateY(-50%); }
+  .small { width: 36vw; font-size: clamp(12px, 1.050vw, 17px); }
+  .tag { font-size: clamp(12px, 1vw, 17px); }
+  .bars { left: var(--side); right: var(--side); }
+  .asks { bottom: calc(var(--bottom) + 62px); }
+  .guess { left: calc(var(--side) + 60px); right: calc(var(--side) + 120px); }
+  .buttons { left: var(--side); right: var(--side); }
+  .round.next { right: var(--side); }
+}
+/* Phones on their side have little height. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .words { top: 45%; }
+  .small { width: 43vw; }
+}
+/* Where only the words have room: one below the other, next to the round button. They can be scrolled. That cuts off what
+   sticks out, so there's a little more room than they need: small letters are wider than they should be. */
+.low .copy { --room: calc(100vw - var(--side) * 2 - 72px); display: block; position: absolute; inset: 78px calc(var(--side) + 64px) 0 var(--side); padding-bottom: 20px; overflow-y: auto; }
+.low .copy > * { position: static; transform: none !important; width: auto; }
+.low .small, .low .asks { margin-top: 14px; }
+.low .guess { display: none; }
+/* In a narrow window, they need all of its width, and the round button gets its place under them. */
+@media (orientation: portrait) {
+  .low .copy { --big: 11vw; --room: calc(100vw - var(--side) * 2); right: calc(var(--side) - 8px); bottom: calc(var(--bottom) + 68px); }
+}
+.low .spoken { pointer-events: none; }
+@media (hover: hover) { .round:hover { transform: scale(1.060); } .asks button:hover { box-shadow: 0 0 0 2px var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .round { transition: none; } }

@@ -1,0 +1,97 @@
+{
+  "about": "Packages without a tracking number, counted by the day they shipped or by the order number alone.",
+  "timeZone": "America/Los_Angeles",
+  "made": "2026-01-10T18:00:00Z",
+  "cases": [
+    {
+      "title": "2025 in Los Angeles",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. All times are Los Angeles time. USPS() is a carrier without a number, so it is no tracking number.",
+        "Order 1 (Jan 14): a tracked box from January 15, and a USPS() line from the same day. The order already has a tracked box from that day, so this is 1 package.",
+        "Order 2 (Feb 3): a tracked box from February 4, and a line without a number from February 6. Another day, so 2 packages.",
+        "Order 3 (Mar 4): only USPS(), shipped on March 5. 1 package. It isn't the same package as another USPS() line.",
+        "Order 4 (Apr 7): two USPS() lines, shipped on April 8 at 9:00 am and at 5:30 pm. One day, so 1 package.",
+        "Order 5 (May 12): closed, with no ship date and no number on both of its lines. Nothing else is known, so the order number alone makes 1 package.",
+        "Order 6 (Jun 3): one tracked box. The other line has no date and no number, but something is known about the order, so it stays 1 package.",
+        "Order 7 (Aug 11): two USPS() lines, shipped on August 12 at 7:30 pm and on August 13 at noon. Two days, so 2 packages.",
+        "Order 8 (Sep 8): a tracked box from September 9 at 6:00 pm, and a line without a number from September 9 at 10:00 am. The same day, so 1 package.",
+        "Packages: 1 + 2 + 1 + 1 + 1 + 1 + 2 + 1 = 10. Some of them needed the day or the order number, so the count says about. 10 / 365 = 0.0274.",
+        "Items: 2 + 2 + 1 + 2 + 2 + 2 + 2 + 2 = 15, in 8 orders.",
+        "Busiest month: February and August both have 2 packages and 2 items, so the earlier one wins. July, October, November and December have none.",
+        "Paid: 54.00 + 43.20 + 12.96 + 18.90 + 27.00 + 70.20 + 24.30 + 35.10 = 285.66. The refund for order 3 is 12.96, so 272.70 is left.",
+        "Longest wait: the yoga blocks in order 2, February 3 to February 6, 3 days."
+      ],
+      "expect": {
+        "years": [2025, 2024],
+        "items": 15,
+        "orders": 8,
+        "packages": 10,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0274,
+        "months": [1, 2, 1, 1, 1, 1, 0, 2, 1, 0, 0, 0],
+        "busiest": 2,
+        "quietest": [7, 10, 11, 12],
+        "paidBefore": 285.66,
+        "refunds": 12.96,
+        "paid": 272.70,
+        "longestWait": { "name": "Yoga Blocks, 2 Pack", "days": 3 }
+      }
+    },
+    {
+      "title": "2025 on a laptop in Paris",
+      "timeZone": "Europe/Paris",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Ship dates are exact times too, so they change to Paris time before the days are compared. Orders 1, 2, 3, 5 and 6 stay as they were in Los Angeles: 1 + 2 + 1 + 1 + 1 = 6 packages.",
+        "Order 4: the two lines shipped on April 8 at 6:00 pm and on April 9 at 2:30 am. Now that is 2 packages.",
+        "Order 7: the two lines shipped on August 13 at 4:30 am and at 9:00 pm. Now that is 1 package.",
+        "Order 8: the tracked box shipped on September 10 at 3:00 am, and the other line on September 9 at 7:00 pm. Now that is 2 packages.",
+        "Packages: 6 + 2 + 1 + 2 = 11. 11 / 365 = 0.0301.",
+        "Every order was placed between 6:00 pm and 8:00 pm in Paris, on the same day as in Los Angeles. So the months only change by those packages: April 2, August 1, September 2.",
+        "Busiest month: February, April and September tie with 2 packages and 2 items each. The earliest wins.",
+        "Items, orders and money don't depend on the time zone."
+      ],
+      "expect": {
+        "items": 15,
+        "orders": 8,
+        "packages": 11,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0301,
+        "months": [1, 2, 1, 2, 1, 1, 0, 1, 2, 0, 0, 0],
+        "busiest": 2,
+        "quietest": [7, 10, 11, 12],
+        "paidBefore": 285.66,
+        "refunds": 12.96,
+        "paid": 272.70
+      }
+    },
+    {
+      "title": "2024 in Los Angeles, where nothing has to be guessed",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "Order 9 (Oct 1, 2024) is the only one: a tracked box from October 2 at 1:00 pm, and a USPS() line from the same day at 3:00 pm. That is 1 package.",
+        "No package needed the ship day or the order number, so the count doesn't say about, although one line has no tracking number.",
+        "2 items for 16.20 + 10.80 = 27.00. The refund belongs to 2025.",
+        "2024 is a leap year: 1 / 366 = 0.0027."
+      ],
+      "expect": {
+        "items": 2,
+        "orders": 1,
+        "packages": 1,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0027,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+        "paidBefore": 27.00,
+        "refunds": 0.00,
+        "paid": 27.00
+      }
+    }
+  ]
+}

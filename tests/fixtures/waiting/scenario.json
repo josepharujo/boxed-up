@@ -1,0 +1,106 @@
+{
+  "about": "Orders that haven't shipped yet: they already count as items and money, but not as packages.",
+  "timeZone": "America/Chicago",
+  "made": "2025-12-20T16:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" },
+    "vine-with-one-waiting.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "only the regular orders",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. All times are Chicago time.",
+        "The files were made on December 20, 2025. That is day 334 + 20 = 354 of the year.",
+        "Orders 7 and 9 (New) and order 8 (Authorized) have no ship date and no tracking number, so they are waiting. They count as items, orders and money, but not as packages.",
+        "Order 4 (Dec 10): the sled shipped in box 2, the cushion is still waiting. 2 items, 1 package.",
+        "Order 5 (Dec 12) is still called New, but it has a ship date, so it has shipped. It has no tracking number, so its order number and day make 1 package.",
+        "Order 6 (Dec 15) is Authorized and has no ship date, but it has a tracking number. Only a line without both is waiting, so box 3 is a package.",
+        "Order 2 (Dec 1) is Closed with no ship date and no number. It isn't waiting, so its order number alone makes 1 package.",
+        "Packages: order 1, 2, 3, 4, 5 and 6 with 1 each = 6. Orders 2 and 5 have no tracking number, so the count says about. 6 / 354 = 0.0169.",
+        "Items: 9 orders with 1 item each, and one more in order 4 = 10.",
+        "Free orders that are still waiting: 7 and 9. Order 3 is free too, but it has shipped. Order 8 is waiting, but it costs money.",
+        "Paid: 64.80 + 10.80 + 0.00 + 62.64 + 19.44 + 15.12 + 0.00 + 32.40 + 0.00 = 205.20. The refund for order 2 is 10.80, so 194.40 is left.",
+        "Without a Vine report there is no Vine value and no total haul."
+      ],
+      "expect": {
+        "scope": "regular",
+        "items": 10,
+        "orders": 9,
+        "packages": 6,
+        "about": true,
+        "days": 354,
+        "perDay": 0.0169,
+        "paidBefore": 205.20,
+        "refunds": 10.80,
+        "paid": 194.40,
+        "haul": null,
+        "freeWaiting": 2
+      }
+    },
+    {
+      "title": "with a Vine report that knows more",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The Vine report holds order 3 (22.00) and order 7 (18.50). Both are in the regular orders too, so they count once: still 10 items in 9 orders.",
+        "The regular orders say that order 7 is waiting, but the Vine report shows that it shipped on December 19. So it has shipped, and its order number and day make 1 more package: 6 + 1 = 7. 7 / 354 = 0.0198.",
+        "Free orders that are still waiting: only order 9. It isn't in the report, so it is an ordinary free item.",
+        "Vine: 2 items, 22.00 + 18.50 = 40.50. The report's own total is the same. 2 of 10 items is 20%.",
+        "Vine orders cost 0, so what you paid doesn't change: 205.20 - 10.80 = 194.40. Total haul: 194.40 + 40.50 = 234.90.",
+        "Longest wait: the desk fan in order 7, December 17 to December 19, 2 days. Everything else shipped after 1 day or hasn't shipped."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 10,
+        "orders": 9,
+        "packages": 7,
+        "about": true,
+        "days": 354,
+        "perDay": 0.0198,
+        "paidBefore": 205.20,
+        "refunds": 10.80,
+        "paid": 194.40,
+        "vineItems": 2,
+        "vineValue": 40.50,
+        "vineShare": 20,
+        "vineReportTotal": 40.50,
+        "haul": 234.90,
+        "freeWaiting": 1,
+        "longestWait": { "name": "Desk Fan, Clip-On, Mint", "days": 2 }
+      }
+    },
+    {
+      "title": "only a Vine report, with one order that has no shipped date",
+      "add": ["vine-with-one-waiting.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The report holds orders 3, 7 and 10. Order 10 (Dec 18) has no shipped date, so it is still waiting: an item and an order with its value, but not a package.",
+        "Items 3, orders 3, packages 2. A Vine report has no tracking numbers, so the count says about.",
+        "The report was made on December 20 as well: 354 days. 2 / 354 = 0.0056.",
+        "Vine value: 22.00 + 18.50 + 30.00 = 70.50, which is the report's own total too.",
+        "There are no regular orders, so there is nothing to say about money, Vine's share or the total haul."
+      ],
+      "expect": {
+        "scope": "vine",
+        "items": 3,
+        "orders": 3,
+        "packages": 2,
+        "about": true,
+        "days": 354,
+        "perDay": 0.0056,
+        "paidBefore": null,
+        "refunds": null,
+        "paid": null,
+        "vineItems": 3,
+        "vineValue": 70.50,
+        "vineShare": null,
+        "vineReportTotal": 70.50,
+        "haul": null,
+        "longestWait": { "name": "Desk Fan, Clip-On, Mint", "days": 2 }
+      }
+    }
+  ]
+}

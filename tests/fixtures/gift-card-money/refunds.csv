@@ -1,0 +1,5 @@
+﻿Creation Date,Currency,Direct Debit Refund Amount,Disbursement Type,Order ID,Payment Status,Quantity,Refund Amount,Refund Date,Reversal Amount State,Reversal Reason,Reversal Status,Website
+2025-10-30T17:00:00Z,USD,0,Refund,000-0001204-0001204,Completed,1,61.6,2025-11-04T17:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-12-08T17:00:00Z,USD,0,Refund,000-0001205-0001205,Completed,1,20,2025-12-12T17:00:00Z,Final,Customer Return,Completed,Amazon.com
+2024-05-06T17:00:00Z,USD,0,Refund,000-0001207-0001207,Completed,1,25,2024-05-10T17:00:00Z,Final,Customer Return,Completed,Amazon.com
+2024-08-25T16:00:00Z,USD,0,Refund,000-0001208-0001208,Completed,1,30,2024-08-25T17:00:00Z,Final,Customer Return,Completed,Amazon.com

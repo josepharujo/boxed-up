@@ -1,0 +1,110 @@
+{
+  "about": "Streaks, late nights, favorite weekdays and superlatives that are decided by a tie, a boundary or a changed name.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-10T15:00:00Z",
+  "files": {},
+  "cases": [
+    {
+      "title": "streaks and late nights",
+      "add": ["days.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "New York days with an order: Dec 30 and 31, 2024, Jan 1 and 2, 2025, Apr 7, 8 and 9, Aug 18, 19 and 20. Order 11 from Aug 21 was cancelled.",
+        "Streaks: Dec 30 to Jan 2 are four days in a row, but only Jan 1 and 2 are in 2025. April and August have 3 days each, and the earlier one wins. The cancelled order doesn't make August 4 days.",
+        "Late nights: order 6 at exactly midnight (Apr 8) and order 7 at 4:59:59 am (Apr 9). Order 8 at 5:00:00 am isn't one, and neither is order 9 at 11:59:59 pm.",
+        "2025 has orders 3 to 10: 8 items, 8 orders, 8 packages. 8 / 365 = 0.0219.",
+        "Paid: 21.00 + 9.25 + 6.40 + 12.00 + 11.00 + 14.30 + 13.00 + 10.00 = 96.95. Refund: 14.30 for order 8. 96.95 - 14.30 = 82.65.",
+        "The refunds for orders 23, 31 and 47 have no order in this file, so they take nothing off.",
+        "Packages by month: Jan 2, Apr 3, Aug 3. April and August also tie by items, so April wins.",
+        "Weekdays: Wednesday has orders 3 (Jan 1), 7 (Apr 9) and 10 (Aug 20). Monday and Tuesday have 2.",
+        "Longest gap: Aug 21 to Dec 31 = 11 + 30 + 31 + 30 + 31 = 133. Apr 10 to Aug 17 is 130."
+      ],
+      "expect": {
+        "years": [2025, 2024], "scope": "regular",
+        "items": 8, "orders": 8, "packages": 8, "about": false, "days": 365, "perDay": 0.0219,
+        "paidBefore": 96.95, "refunds": 14.30, "paid": 82.65,
+        "refundsWithoutOrder": ["000-0000023-0000023", "000-0000031-0000031", "000-0000047-0000047"],
+        "months": [2, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 0], "busiest": 4, "quietest": [2, 3, 5, 6, 7, 9, 10, 11, 12],
+        "weekday": { "day": "Wednesday", "orders": 3 }, "lateNight": 2,
+        "streak": { "days": 3, "from": "2025-04-07", "to": "2025-04-09" },
+        "gap": { "days": 133, "from": "2025-08-21", "to": "2025-12-31" }
+      }
+    },
+    {
+      "title": "favorite weekday, decided by items",
+      "add": ["weekdays.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "New York days: order 27 Tue Feb 4. Order 28 Sat Mar 15. Order 29 Tue Jun 17. Order 30 Sat Sep 6, 9 pm (Sunday in UTC), with 4 items. Order 31 Sun Oct 12, with 9 items.",
+        "Tuesday and Saturday have 2 orders each. Saturday has 1 + 4 = 5 items, Tuesday 1 + 1 = 2. Sunday has more items, but only 1 order.",
+        "Items: 1 + 1 + 1 + 4 + 9 = 16. 5 orders, 5 packages. 5 / 365 = 0.0137.",
+        "Paid: 8.00 + 7.00 + 5.00 + 32.00 + 36.00 = 88.00. Refund: 4.00 for order 31. 88.00 - 4.00 = 84.00.",
+        "Order 23 is in the file, but in 2024. So only the refunds for orders 8 and 47 have no order.",
+        "Packages by month: Feb, Mar, Jun, Sep and Oct have 1 each. October has the most items (9).",
+        "Longest gap: Mar 16 to Jun 16 = 16 + 30 + 31 + 16 = 93."
+      ],
+      "expect": {
+        "years": [2025, 2024], "scope": "regular",
+        "items": 16, "orders": 5, "packages": 5, "about": false, "days": 365, "perDay": 0.0137,
+        "paidBefore": 88.00, "refunds": 4.00, "paid": 84.00,
+        "refundsWithoutOrder": ["000-0000008-0000008", "000-0000047-0000047"],
+        "months": [0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0], "busiest": 10, "quietest": [1, 4, 5, 7, 8, 11, 12],
+        "weekday": { "day": "Saturday", "orders": 2 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 93, "from": "2025-03-16", "to": "2025-06-16" }
+      }
+    },
+    {
+      "title": "favorite weekday, decided by the first order",
+      "add": ["weekdays.csv", "refunds.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "New York days: order 22 Thu Jan 18. Order 23 Mon Feb 12. Order 24 Mon May 6. Order 25 Thu Aug 22, 10:15 pm (Friday in UTC). Order 26 Wed Nov 13, with 3 items. Order 21 from Mon Jan 8 was cancelled.",
+        "Monday and Thursday have 2 orders with 2 items each. The first of these orders in 2024 was on a Thursday. The cancelled Monday doesn't count.",
+        "Items: 1 + 1 + 1 + 1 + 3 = 7. 5 orders, 5 packages. 5 / 366 = 0.0137.",
+        "Paid: 10.00 + 12.00 + 9.00 + 6.00 + 54.00 = 91.00. Refund: 12.00 for order 23. 91.00 - 12.00 = 79.00.",
+        "Packages by month: Jan, Feb, May, Aug and Nov have 1 each. November has the most items (3).",
+        "Longest gap: May 7 to Aug 21 = 25 + 30 + 31 + 21 = 107."
+      ],
+      "expect": {
+        "years": [2025, 2024], "scope": "regular",
+        "items": 7, "orders": 5, "packages": 5, "about": false, "days": 366, "perDay": 0.0137,
+        "paidBefore": 91.00, "refunds": 12.00, "paid": 79.00,
+        "refundsWithoutOrder": ["000-0000008-0000008", "000-0000047-0000047"],
+        "months": [1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], "busiest": 11, "quietest": [3, 4, 6, 7, 9, 10, 12],
+        "weekday": { "day": "Thursday", "orders": 2 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 107, "from": "2024-05-07", "to": "2024-08-21" }
+      }
+    },
+    {
+      "title": "reordered, waited for, long names and ties",
+      "add": ["things.csv", "refunds.csv"],
+      "settings": {},
+      "why": [
+        "Most reordered: item code 0041 is in orders 41, 43 and 46 = 3 orders with 1 + 2 + 1 = 4 items. In order 43 it has a new name, but it's the same code. The pencils are in only 2 orders (42 and 46), although 10 + 1 = 11 were bought.",
+        "Priciest: one café chair costs 160.00 / 2 = 80.00, the same as the lamp. The chairs were ordered first (Jun 3, the lamp Oct 14).",
+        "Cheapest: the duck and the magnet both cost 3.25 and are in the same order, 48. The first in the alphabet is Magnet.",
+        "Longest wait: the lamp was ordered on Tue Oct 14 at 11 pm in New York and shipped on Tue Oct 21 = 7 days. The globe waited from May 5 to May 11, 9 pm = 6 days. In UTC it would be 6 and 7. The chairs came in two parcels, and the first one shipped after 2 days.",
+        "Longest title: the globe has 53 characters. The crème brûlée dishes have 52, although their accents take more bytes.",
+        "Items: 1 + 10 + 2 + 1 + 1 + 2 + 1 + 1 + 1 + 1 + 1 = 22 in 8 orders. Packages: 41, 42, 43, 44, 45, 49, 46, 47, 48 = 9. 9 / 365 = 0.0247.",
+        "Paid: 4.50 + 60.00 + 9.00 + 48.00 + 45.00 + 160.00 + 4.50 + 6.00 + 80.00 + 3.25 + 3.25 = 423.50. Refund: 80.00 for order 47. 423.50 - 80.00 = 343.50.",
+        "Packages by month: Jan 1, Feb 1, Apr 1, May 1, Jun 2, Sep 1, Oct 1, Nov 1.",
+        "Weekdays: Tuesday has orders 41 (Jan 14), 45 (Jun 3), 46 (Sep 9) and 47 (Oct 14).",
+        "Longest gap: Jun 4 to Sep 8 = 27 + 31 + 31 + 8 = 97."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular",
+        "items": 22, "orders": 8, "packages": 9, "about": false, "days": 365, "perDay": 0.0247,
+        "paidBefore": 423.50, "refunds": 80.00, "paid": 343.50,
+        "refundsWithoutOrder": ["000-0000008-0000008", "000-0000023-0000023", "000-0000031-0000031"],
+        "months": [1, 1, 0, 1, 1, 2, 0, 0, 1, 1, 1, 0], "busiest": 6, "quietest": [3, 7, 8, 12],
+        "reordered": { "name": "Sticky Notes, Avocado Shape", "orders": 3, "items": 4 },
+        "priciest": { "name": "Folding Café Chair, Mint", "price": 80.00 },
+        "cheapest": { "name": "Magnet, Tiny Pizza", "price": 3.25 },
+        "longestTitle": { "name": "Globe, Raised Mountains, 12 Inch, with a Walnut Stand", "characters": 53 },
+        "longestWait": { "name": "Desk Lamp, Brushed Copper", "days": 7 },
+        "weekday": { "day": "Tuesday", "orders": 4 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 97, "from": "2025-06-04", "to": "2025-09-08" }
+      }
+    }
+  ]
+}

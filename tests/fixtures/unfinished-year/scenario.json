@@ -1,0 +1,99 @@
+{
+  "about": "The files were made on August 15, 2026, at 9:30 pm in Los Angeles, when it was already August 16 in UTC. The year isn't over, and the last covered day can be moved.",
+  "timeZone": "America/Los_Angeles",
+  "made": "2026-08-16T04:30:00Z",
+  "files": {},
+  "cases": [
+    {
+      "title": "up to the evening of August 15",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": {},
+      "why": [
+        "Los Angeles times: order 1 Dec 18, 2025. Order 2 Tue Jan 13, 2026. Order 3 Wed Feb 11, 8:30 pm. Order 4 Sat Feb 28, 5 pm. Order 5 Tue Mar 3. Order 6 Tue Apr 7. Order 7 Tue May 5. Order 8 Sat Jun 6. Order 9 Fri Jun 26, 6:30 pm.",
+        "Days: January to July have 31 + 28 + 31 + 30 + 31 + 30 + 31 = 212. With 15 days of August it's 227. In UTC it would be 228.",
+        "227 days are more than 60, so the app opens on 2026.",
+        "Items: 2 + 1 + 1 + 1 + 1 + 2 + 1 + 2 = 11 in 8 orders.",
+        "Packages: orders 2 and 7 came in two boxes each, the other six in one: 4 + 6 = 10. 10 / 227 = 0.0441.",
+        "Paid: 27.00 + 9.00 + 16.20 + 35.00 + 6.50 + 22.00 + 28.00 + 19.00 + 18.00 + 62.00 = 242.70. Refund: 19.00 for the pitcher in order 7. 242.70 - 19.00 = 223.70.",
+        "Packages by month: Jan 2, Feb 2, Mar 1, Apr 1, May 2, Jun 2, Jul 0, Aug 0. September to December aren't covered.",
+        "Order 4 is in February. In UTC it would be March 1.",
+        "Paid by month: Jan 27.00 + 9.00 = 36.00, Feb 16.20 + 35.00 = 51.20, Mar 6.50, Apr 22.00, May 28.00 + 19.00 = 47.00, Jun 18.00 + 62.00 = 80.00. Together that's 242.70.",
+        "Busiest: January, February, May and June tie at 2 packages. June has the most items (3).",
+        "Quietest: July. August has none either, but it isn't a whole month.",
+        "Longest gap: Jun 27 to Aug 15 = 4 + 31 + 15 = 50, up to the last covered day.",
+        "Weekdays: Tuesday has orders 2, 5, 6 and 7."
+      ],
+      "expect": {
+        "years": [2026, 2025], "year": 2026, "scope": "regular",
+        "items": 11, "orders": 8, "packages": 10, "about": false, "days": 227, "perDay": 0.0441,
+        "paidBefore": 242.70, "refunds": 19.00, "paid": 223.70, "paidMonths": [36, 51.2, 6.5, 22, 47, 80, 0, 0, null, null, null, null],
+        "months": [2, 2, 1, 1, 2, 2, 0, 0, null, null, null, null], "busiest": 6, "quietest": [7],
+        "weekday": { "day": "Tuesday", "orders": 4 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 50, "from": "2026-06-27", "to": "2026-08-15" },
+        "priciest": { "name": "Rain Boots, Cherry Red", "price": 35.00 },
+        "cheapest": { "name": "Flower Pots, Terracotta, 3 Pack", "price": 6.50 },
+        "longestTitle": { "name": "Jigsaw Puzzle, Foggy Harbor, 1000 Pieces", "characters": 40 },
+        "longestWait": { "name": "Garden Hose, 50 Feet", "days": 3 },
+        "shortFile": null
+      }
+    },
+    {
+      "title": "set to July 30, one day short of a whole July",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2026, "until": { "regular": "2026-07-30" } },
+      "why": [
+        "Nothing was ordered after June 26, so items, orders, packages and money stay the same.",
+        "Days: 181 up to the end of June + 30 = 211. 10 / 211 = 0.0474.",
+        "August isn't covered any more. July is covered up to the 30th, so it keeps its 0 but can't win quietest month.",
+        "Quietest: of January to June, March and April have 1 package each.",
+        "Longest gap: Jun 27 to Jul 30 = 4 + 30 = 34. Mar 4 to Apr 6 = 28 + 6 = 34 as well. The earlier one wins a tie."
+      ],
+      "expect": {
+        "items": 11, "orders": 8, "packages": 10, "about": false, "days": 211, "perDay": 0.0474,
+        "paidBefore": 242.70, "refunds": 19.00, "paid": 223.70, "paidMonths": [36, 51.2, 6.5, 22, 47, 80, 0, null, null, null, null, null],
+        "months": [2, 2, 1, 1, 2, 2, 0, null, null, null, null, null], "busiest": 6, "quietest": [3, 4],
+        "weekday": { "day": "Tuesday", "orders": 4 }, "streak": null,
+        "gap": { "days": 34, "from": "2026-03-04", "to": "2026-04-06" }
+      }
+    },
+    {
+      "title": "set to June 26, the day of the last order",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2026, "until": { "regular": "2026-06-26" } },
+      "why": [
+        "Order 9 was placed on Jun 26 at 6:30 pm in Los Angeles. Its own day is allowed. In UTC it was already June 27.",
+        "Days: 151 up to the end of May + 26 = 177. 10 / 177 = 0.0565. Order 9 still counts.",
+        "June isn't whole any more. July and August aren't covered.",
+        "Quietest: of January to May, March and April have 1 package each.",
+        "No days are left after the last order. The longest gap is Mar 4 to Apr 6 = 28 + 6 = 34. May 6 to Jun 5 is 31."
+      ],
+      "expect": {
+        "items": 11, "orders": 8, "packages": 10, "about": false, "days": 177, "perDay": 0.0565,
+        "paidBefore": 242.70, "refunds": 19.00, "paid": 223.70,
+        "months": [2, 2, 1, 1, 2, 2, null, null, null, null, null, null], "busiest": 6, "quietest": [3, 4],
+        "weekday": { "day": "Tuesday", "orders": 4 }, "streak": null,
+        "gap": { "days": 34, "from": "2026-03-04", "to": "2026-04-06" }
+      }
+    },
+    {
+      "title": "set to July 10, before the last order of August 15",
+      "add": ["orders.csv", "orders-2.csv", "refunds.csv"],
+      "settings": { "year": 2026, "until": { "regular": "2026-07-10" } },
+      "why": [
+        "The second file adds order 10 from Sat Aug 15, 8:45 pm, the day both files were made. It's still waiting to ship.",
+        "The last day can't be before the last order. The last order is from August 15 and the files were made on August 15, so August 15 it stays: 227 days.",
+        "Items: 11 + 1 = 12. Orders: 8 + 1 = 9. Packages stay at 10, because order 10 hasn't shipped. 10 / 227 = 0.0441.",
+        "Paid: 242.70 + 17.00 = 259.70. 259.70 - 19.00 = 240.70.",
+        "Quietest: July. August has 0 packages too, but it isn't whole.",
+        "Longest gap: Jun 27 to Aug 14 = 4 + 31 + 14 = 49, up to the day before order 10."
+      ],
+      "expect": {
+        "items": 12, "orders": 9, "packages": 10, "about": false, "days": 227, "perDay": 0.0441,
+        "paidBefore": 259.70, "refunds": 19.00, "paid": 240.70,
+        "months": [2, 2, 1, 1, 2, 2, 0, 0, null, null, null, null], "busiest": 6, "quietest": [7],
+        "weekday": { "day": "Tuesday", "orders": 4 }, "streak": null,
+        "gap": { "days": 49, "from": "2026-06-27", "to": "2026-08-14" }
+      }
+    }
+  ]
+}

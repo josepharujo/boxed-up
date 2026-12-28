@@ -1,0 +1,127 @@
+{
+  "about": "Without a refund file the app knows nothing about refunds, which isn't the same as knowing that there were none.",
+  "timeZone": "America/Phoenix",
+  "made": "2025-10-01T05:30:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "2025, orders and Vine report",
+      "add": ["orders.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The files were made at 10:30 pm on September 30 in Phoenix, although UTC already says October 1. So 273 days are covered, and October to December aren't.",
+        "Items: 602 has 1, 603 has 2, 604 and 606 have 1 each, and there are 2 from Vine (605 and 607): 7 items in 6 orders.",
+        "Packages: 602, 603, 605 and 607 have tracking numbers. 604 has only a ship date, so the count says 'about'. 606 was placed at 9:45 pm on September 30 and hasn't shipped, so it isn't a package yet. About 5. 5 / 273 = 0.0183.",
+        "Months: January 602, March 603 (7 pm on March 3), May 604, August 605 (8:30 pm on August 8) and September 607, one each.",
+        "Paid before refunds: 37.80 (602) + 25.92 (603) + 9.72 (604) + 14.04 (606) = 87.48. The money of 606 already counts.",
+        "There is no refund file, so refunds are unknown: null, not 0. What you paid stays 87.48, and the total says 'before refunds'.",
+        "Vine: 24.99 + 41.50 = 66.49 for 2 items. 2 / 7 = 28.6%, so 29%. The report's total is the same.",
+        "Haul: 87.48 + 66.49 = 153.97.",
+        "Without refunds there is nothing to check."
+      ],
+      "expect": {
+        "items": 7,
+        "orders": 6,
+        "packages": 5,
+        "about": true,
+        "days": 273,
+        "perDay": 0.0183,
+        "paidBefore": 87.48,
+        "refunds": null,
+        "paid": 87.48,
+        "vineItems": 2,
+        "vineValue": 66.49,
+        "vineShare": 29,
+        "vineReportTotal": 66.49,
+        "haul": 153.97,
+        "months": [1, 0, 1, 0, 1, 0, 0, 1, 1, null, null, null],
+        "refundsToCheck": [],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "2025, with Returns Status as well",
+      "add": ["orders.csv", "vine-2025.csv", "returns-status.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Returns Status lists returns of 37.80 (602) and 12.96 (603). It isn't a refund file, and its amounts are never used. So refunds are still unknown.",
+        "Everything else is the same as without it: 7 items, 6 orders, about 5 packages, 87.48 paid, 66.49 from Vine and a haul of 153.97."
+      ],
+      "expect": {
+        "items": 7,
+        "orders": 6,
+        "packages": 5,
+        "about": true,
+        "days": 273,
+        "perDay": 0.0183,
+        "paidBefore": 87.48,
+        "refunds": null,
+        "paid": 87.48,
+        "vineItems": 2,
+        "vineValue": 66.49,
+        "vineShare": 29,
+        "vineReportTotal": 66.49,
+        "haul": 153.97,
+        "refundsToCheck": [],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "2025, with a refund file",
+      "add": ["orders.csv", "vine-2025.csv", "refunds-2024.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Now there is a refund file. Its only refund is for order 601, from November 2024. So for 2025 the app knows that nothing was refunded: 0.00, not null.",
+        "Paid: 87.48 - 0.00 = 87.48. Haul: 87.48 + 66.49 = 153.97. The rest is the same."
+      ],
+      "expect": {
+        "items": 7,
+        "orders": 6,
+        "packages": 5,
+        "about": true,
+        "days": 273,
+        "perDay": 0.0183,
+        "paidBefore": 87.48,
+        "refunds": 0.00,
+        "paid": 87.48,
+        "vineItems": 2,
+        "vineValue": 66.49,
+        "vineShare": 29,
+        "vineReportTotal": 66.49,
+        "haul": 153.97,
+        "refundsToCheck": [],
+        "refundsWithoutOrder": []
+      }
+    },
+    {
+      "title": "2024, with a refund file",
+      "add": ["orders.csv", "vine-2025.csv", "refunds-2024.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "Only order 601, from November 20, 2024: 1 item, 1 order, 1 box with a tracking number. 1 / 366 = 0.0027.",
+        "Paid before refunds: 32.40. Refunds: 32.40. Paid: 0.00, which is a real zero and not a missing number.",
+        "The Vine report is for 2025, so 2024 has no Vine numbers and no haul."
+      ],
+      "expect": {
+        "items": 1,
+        "orders": 1,
+        "packages": 1,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0027,
+        "paidBefore": 32.40,
+        "refunds": 32.40,
+        "paid": 0.00,
+        "vineItems": null,
+        "vineValue": null,
+        "vineShare": null,
+        "vineReportTotal": null,
+        "haul": null,
+        "refundsToCheck": [],
+        "refundsWithoutOrder": []
+      }
+    }
+  ]
+}

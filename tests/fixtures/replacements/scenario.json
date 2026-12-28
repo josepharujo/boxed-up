@@ -1,0 +1,97 @@
+{
+  "about": "Free replacements are packages and nothing else, but only if the ZIP says which orders were replacements.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-10T15:00:00Z",
+  "cases": [
+    {
+      "title": "with the list of replacements",
+      "add": ["orders.csv", "refunds.csv", "replacements.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. All times are New York time.",
+        "The list says: order 2 replaced order 1, order 4 replaced order 3, order 6 replaced order 5 and order 9 replaced order 8. Order 7 has No Replacement Order ID.",
+        "Orders 2 (Jan 6), 4 (Mar 10) and 9 (Oct 1) are replacements that cost nothing. Each is a package, but no item and no order. That is 3.",
+        "Order 6 (Apr 14) is a replacement that cost 5.40, so it counts like any other order.",
+        "Order 7 (May 20) is free, but it isn't a replacement. It's an ordinary free item in an order.",
+        "Items: orders 3, 5, 6, 7 and 8 with 1 each = 5 in 5 orders. Order 1 is from December 29, 2024.",
+        "Packages: orders 2 to 9 = 8, all with a tracking number. January 1, March 2, April 2, May 1, July 1, October 1. 8 / 365 = 0.0219.",
+        "Paid: 32.40 + 43.20 + 5.40 + 0.00 + 54.00 = 135.00. 10.00 was paid back for order 8, so 125.00 is left.",
+        "Most reordered: the desk lamp, orders 5 and 6. The teapot and the toaster were each ordered only once, because their second order is a free replacement.",
+        "Priciest: the toaster, 54.00. Cheapest: the lamp in order 6, 5.40. The free tea can't win.",
+        "Longest wait: the toaster in order 8, July 15 to July 18, 3 days.",
+        "Longest stretch: the days after order 8, July 16 to December 31, 16 + 31 + 30 + 31 + 30 + 31 = 169. The replacement on October 1 isn't an order, so it doesn't break it."
+      ],
+      "expect": {
+        "years": [2025, 2024],
+        "scope": "regular",
+        "items": 5,
+        "orders": 5,
+        "packages": 8,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0219,
+        "months": [1, 0, 2, 2, 1, 0, 1, 0, 0, 1, 0, 0],
+        "paidBefore": 135.00,
+        "refunds": 10.00,
+        "paid": 125.00,
+        "replacements": 3,
+        "reordered": { "name": "Desk Lamp, Arc, Brass", "orders": 2, "items": 2 },
+        "priciest": { "name": "Toaster, 4 Slices, Mint", "price": 54.00 },
+        "cheapest": { "name": "Desk Lamp, Arc, Brass", "price": 5.40 },
+        "longestWait": { "name": "Toaster, 4 Slices, Mint", "days": 3 },
+        "gap": { "days": 169, "from": "2025-07-16", "to": "2025-12-31" }
+      }
+    },
+    {
+      "title": "the same year without that list",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Nothing says that orders 2, 4 and 9 are replacements, so they are ordinary free items: 5 + 3 = 8 items in 8 orders. The 8 packages stay.",
+        "Paid stays at 135.00 - 10.00 = 125.00, because the three cost nothing.",
+        "Most reordered: the teapot (3 and 4), the lamp (5 and 6) and the toaster (8 and 9) are all in 2 orders. The teapot was ordered first, on March 3. The snow shovel is only in 1 order of 2025.",
+        "Longest stretch: the days after order 9, October 2 to December 31, 30 + 30 + 31 = 91. July 16 to September 30 is 77."
+      ],
+      "expect": {
+        "years": [2025, 2024],
+        "scope": "regular",
+        "items": 8,
+        "orders": 8,
+        "packages": 8,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0219,
+        "months": [1, 0, 2, 2, 1, 0, 1, 0, 0, 1, 0, 0],
+        "paidBefore": 135.00,
+        "refunds": 10.00,
+        "paid": 125.00,
+        "replacements": 0,
+        "reordered": { "name": "Teapot, Hand-Painted, Blue", "orders": 2, "items": 2 },
+        "gap": { "days": 91, "from": "2025-10-02", "to": "2025-12-31" }
+      }
+    },
+    {
+      "title": "2024, whose only order was replaced in 2025",
+      "add": ["orders.csv", "refunds.csv", "replacements.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "Order 1 (Dec 29, 2024): 1 item, 1 order and 1 package for 27.00. Being replaced later changes nothing about it.",
+        "Its replacement, order 2, was placed on January 6, 2025, so its package belongs to 2025.",
+        "2024 is a leap year: 1 / 366 = 0.0027. The only refund belongs to 2025."
+      ],
+      "expect": {
+        "items": 1,
+        "orders": 1,
+        "packages": 1,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0027,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        "paidBefore": 27.00,
+        "refunds": 0.00,
+        "paid": 27.00,
+        "replacements": 0
+      }
+    }
+  ]
+}

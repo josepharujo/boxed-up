@@ -1,0 +1,125 @@
+{
+  "about": "Six ways a Vine item can turn out to be cancelled, and which file has to be there to know it.",
+  "timeZone": "America/Chicago",
+  "made": "2026-01-20T16:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "both files",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "201 is cancelled in both files. 202 is cancelled only in the report, after it shipped. 203 is cancelled only in the regular orders. In 204 the cookie cutters are cancelled and the measuring cups stay. 205 is cancelled only by its minus sign, and 206 only by its cancelled date. One file is enough, so both copies are left out.",
+        "What is left: the measuring cups of 204 (1), 207 (1) and 3 bottles of dish soap in 208: 5 items in 3 orders.",
+        "Packages: boxes 204, 207 and 208, all with tracking numbers. 3 / 365 = 0.0082.",
+        "Paid: 12.96. One bottle was refunded: 12.96 - 4.32 = 8.64.",
+        "Vine value: 15.00 + 50.00 = 65.00. Share: 2 of 5 is 40%. Haul: 8.64 + 65.00 = 73.64.",
+        "The report's total adds up every value in it: 60 - 60 + 45 - 45 + 50 + 22 + 15 + 35 - 35 + 28 - 28 + 33 = 120.00. 203 and 206 have no line with a minus sign, so their 22.00 and 33.00 stay in it.",
+        "Months: Mar 1 (207), May 1 (204), Jul 1 (208). They tie at 1 package, and July has the most items.",
+        "Jul 15 has the 3 bottles of 208. The cancelled 205 was ordered that day too, but it is no order and no item.",
+        "Biggest Vine day: Mar 14 and May 6 have 1 Vine item each, and 50.00 beats 15.00. The cancelled 202 was also ordered on Mar 14 and doesn't count.",
+        "Most valuable: 207 with 50.00. The cancelled 201 had 60.00.",
+        "Longest gap: Jul 16 to Dec 31 = 16 + 31 + 30 + 31 + 30 + 31 = 169 days. The cancelled 206 of Sep 16 doesn't break it up.",
+        "Quietest: every month with 0 from April on. The order of February 3 was cancelled, so the very first one is from March 14."
+      ],
+      "expect": {
+        "scope": "both",
+        "years": [2025],
+        "items": 5,
+        "orders": 3,
+        "packages": 3,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0082,
+        "paidBefore": 12.96,
+        "refunds": 4.32,
+        "paid": 8.64,
+        "vineItems": 2,
+        "vineValue": 65.00,
+        "vineShare": 40,
+        "vineReportTotal": 120.00,
+        "haul": 73.64,
+        "months": [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+        "busiest": 7,
+        "quietest": [4, 6, 8, 9, 10, 11, 12],
+        "unhinged": { "day": "2025-07-15", "items": 3, "orders": 1, "paid": 12.96, "vine": 0.00 },
+        "vineDay": { "day": "2025-03-14", "items": 1, "value": 50.00 },
+        "topVine": { "name": "Rain Gauge, Frog Design", "value": 50.00 },
+        "gap": { "days": 169, "from": "2025-07-16", "to": "2025-12-31" }
+      }
+    },
+    {
+      "title": "only the Vine report",
+      "add": ["vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The report doesn't know that 203 was cancelled, so 203 counts here. 201, 202, the cookie cutters of 204, 205 and 206 are cancelled in the report itself.",
+        "The two lines of 202 have different order dates, Mar 17 and Mar 14, but the same order number and item, so they belong together.",
+        "What is left: 203, the measuring cups of 204, and 207: 3 items in 3 orders. Each has a shipped date, so 3 packages, and the count says about. 3 / 365 = 0.0082.",
+        "Vine value: 22.00 + 15.00 + 50.00 = 87.00. The report's total is still 120.00.",
+        "Months: Mar 1 (207), Apr 1 (203), May 1 (204). They tie in packages and in items, so the earliest wins: March.",
+        "Quietest: June to November with 0. The very first order is from March 14, and December can't win without the 2026 report.",
+        "Longest gap: May 7 to Nov 30 = 25 + 30 + 31 + 31 + 30 + 31 + 30 = 208 days. December doesn't count without the 2026 report."
+      ],
+      "expect": {
+        "scope": "vine",
+        "items": 3,
+        "orders": 3,
+        "packages": 3,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0082,
+        "paidBefore": null,
+        "refunds": null,
+        "paid": null,
+        "vineItems": 3,
+        "vineValue": 87.00,
+        "vineShare": null,
+        "vineReportTotal": 120.00,
+        "haul": null,
+        "months": [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        "busiest": 3,
+        "quietest": [6, 7, 8, 9, 10, 11],
+        "topVine": { "name": "Rain Gauge, Frog Design", "value": 50.00 },
+        "gap": { "days": 208, "from": "2025-05-07", "to": "2025-11-30" },
+        "lateDecember": true
+      }
+    },
+    {
+      "title": "only the regular orders",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Only 201 and 203 are marked as cancelled here. Without the report nobody knows about 202, the cookie cutters of 204, 205 and 206. They look like ordinary free items that shipped, and so does the rest of the Vine items.",
+        "Items: 202 (1) + 204 (2) + 205 (1) + 206 (1) + 207 (1) + 208 (3) = 9, in 6 orders and 6 boxes with tracking numbers. 6 / 365 = 0.0164.",
+        "Paid: 12.96 - 4.32 = 8.64. Without a report there are no Vine numbers and no total haul.",
+        "Months: Mar 2 (202, 207), May 1, Jul 2 (205, 208), Sep 1. March and July tie at 2 packages. March has 2 items and July has 4, so July wins.",
+        "Cheapest: the dish soap, 12.96 / 3 = 4.32 a bottle. Free items can't win.",
+        "Quietest: every month with 0 from April on. The order of February 3 was cancelled, so the very first one is from March 14."
+      ],
+      "expect": {
+        "scope": "regular",
+        "items": 9,
+        "orders": 6,
+        "packages": 6,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0164,
+        "paidBefore": 12.96,
+        "refunds": 4.32,
+        "paid": 8.64,
+        "vineItems": null,
+        "vineValue": null,
+        "vineShare": null,
+        "vineReportTotal": null,
+        "haul": null,
+        "months": [0, 0, 2, 0, 1, 0, 2, 0, 1, 0, 0, 0],
+        "busiest": 7,
+        "quietest": [4, 6, 8, 10, 11, 12],
+        "cheapest": { "name": "Dish Soap, Lemon Zest", "price": 4.32 }
+      }
+    }
+  ]
+}

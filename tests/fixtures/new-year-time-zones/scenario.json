@@ -1,0 +1,132 @@
+{
+  "about": "The same files counted in Los Angeles, New York and Tokyo: orders around New Year change years, and a Vine order with only a date stays where it is until the regular orders give it an exact time.",
+  "timeZone": "America/Los_Angeles",
+  "made": "2026-01-20T12:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "counted in Los Angeles",
+      "timeZone": "America/Los_Angeles",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Los Angeles times: orders 1, 101, 2 and 3 are all from Dec 31, 2024 (11:45 am, 7 pm, 8:30 pm, 10:30 pm), so they belong to 2024.",
+        "2025 has order 7 (Sun Mar 9, 1:30 am), 4 (Fri Jul 4, 10:30 pm), 102 (Tue Sep 9, 7 pm), and on Wed Dec 31 orders 5 (8:30 am), 103 (3:30 pm) and 6 (9:30 pm). Nothing is left for 2026.",
+        "6 items, 6 orders. Packages: orders 5 and 6 share a box, so 5. 5 / 365 = 0.0137.",
+        "Paid: 17.00 + 14.00 + 15.50 + 16.00 = 62.50. The refund of 12.50 is for order 2, which is from 2024 here.",
+        "Vine: orders 102 and 103 = 35.00 + 50.00 = 85.00, 2 of 6 items = 33%. The report's total is about the whole report: 20.00 + 35.00 + 50.00 = 105.00. Haul: 62.50 + 85.00 = 147.50.",
+        "Packages by month: Mar 1, Jul 1, Sep 1, Dec 2.",
+        "Dec 31: 3 items in 3 orders, 15.50 + 16.00 = 31.50 paid and 50.00 in Vine value.",
+        "Longest gap: Mar 10 to Jul 3 = 22 + 30 + 31 + 30 + 3 = 116. Jan 1 to Mar 8 is 67, because there are older orders.",
+        "Late night: order 7 at 1:30 am. The clocks go forward half an hour later.",
+        "Longest wait: order 4, Jul 4 to Jul 8 (8 pm) = 4 days."
+      ],
+      "expect": {
+        "years": [2025, 2024], "scope": "both",
+        "items": 6, "orders": 6, "packages": 5, "about": false, "days": 365, "perDay": 0.0137,
+        "paidBefore": 62.50, "refunds": 0.00, "paid": 62.50,
+        "vineItems": 2, "vineValue": 85.00, "vineShare": 33, "vineReportTotal": 105.00, "haul": 147.50,
+        "months": [0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 2], "busiest": 12, "quietest": [1, 2, 4, 5, 6, 8, 10, 11],
+        "unhinged": { "day": "2025-12-31", "items": 3, "orders": 3, "paid": 31.50, "vine": 50.00 },
+        "vineDay": { "day": "2025-12-31", "items": 1, "value": 50.00 },
+        "weekday": { "day": "Wednesday", "orders": 3 }, "lateNight": 1, "streak": null,
+        "gap": { "days": 116, "from": "2025-03-10", "to": "2025-07-03" },
+        "longestWait": { "name": "Star Garland, Red and Blue", "days": 4 },
+        "shortFile": null, "lateDecember": true, "questions": []
+      }
+    },
+    {
+      "title": "counted in New York",
+      "timeZone": "America/New_York",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "New York times: orders 1, 101 and 2 are from Dec 31, 2024 (2:45 pm, 10 pm, 11:30 pm). Order 6 is from Jan 1, 2026, 12:30 am.",
+        "2025 has order 3 (Wed Jan 1, 1:30 am), 7 (Sun Mar 9, 5:30 am), 4 (Sat Jul 5, 1:30 am), 102 (Tue Sep 9, 10 pm), and on Wed Dec 31 orders 5 (11:30 am) and 103 (6:30 pm).",
+        "6 items, 6 orders. Packages: the box that orders 5 and 6 share counts for order 5, so 6. 6 / 365 = 0.0164.",
+        "Paid: 13.00 + 17.00 + 14.00 + 15.50 = 59.50. The refund is for order 2, which is from 2024 here.",
+        "Vine: orders 102 and 103 = 85.00, 2 of 6 items = 33%. The report's total stays 105.00. Haul: 59.50 + 85.00 = 144.50.",
+        "Packages by month: Jan 1, Mar 1, Jul 1, Sep 1, Dec 2.",
+        "Dec 31: 2 items in 2 orders, 15.50 paid and 50.00 in Vine value.",
+        "Longest gap: Mar 10 to Jul 4 = 22 + 30 + 31 + 30 + 4 = 117.",
+        "Late nights: orders 3 and 4. Order 7 is at 5:30 am, because the clocks had gone forward 2 and a half hours earlier. Order 6 is at 12:30 am, but in 2026.",
+        "Dec 31 and Jan 1 are next to each other, but in different years, so there's no streak in 2025.",
+        "Longest wait: order 4, Jul 5 to Jul 8 (11 pm) = 3 days."
+      ],
+      "expect": {
+        "years": [2026, 2025, 2024], "scope": "both",
+        "items": 6, "orders": 6, "packages": 6, "about": false, "days": 365, "perDay": 0.0164,
+        "paidBefore": 59.50, "refunds": 0.00, "paid": 59.50,
+        "vineItems": 2, "vineValue": 85.00, "vineShare": 33, "vineReportTotal": 105.00, "haul": 144.50,
+        "months": [1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 2], "busiest": 12, "quietest": [2, 4, 5, 6, 8, 10, 11],
+        "unhinged": { "day": "2025-12-31", "items": 2, "orders": 2, "paid": 15.50, "vine": 50.00 },
+        "vineDay": { "day": "2025-12-31", "items": 1, "value": 50.00 },
+        "weekday": { "day": "Wednesday", "orders": 3 }, "lateNight": 2, "streak": null,
+        "gap": { "days": 117, "from": "2025-03-10", "to": "2025-07-04" },
+        "longestWait": { "name": "Star Garland, Red and Blue", "days": 3 },
+        "shortFile": null, "lateDecember": true, "questions": []
+      }
+    },
+    {
+      "title": "counted in Tokyo",
+      "timeZone": "Asia/Tokyo",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Tokyo times: orders 1 (4:45 am), 101 (noon), 2 (1:30 pm) and 3 (3:30 pm) are all from Wed Jan 1, 2025. Orders 5, 103 and 6 are from Jan 1, 2026.",
+        "2025 also has order 7 (Sun Mar 9, 6:30 pm), 4 (Sat Jul 5, 2:30 pm) and 102 (Wed Sep 10, 11 am). There is no order in 2024.",
+        "7 items, 7 orders, 7 packages. 7 / 365 = 0.0192.",
+        "Paid: 11.00 + 12.50 + 13.00 + 17.00 + 14.00 = 67.50. Order 2 is from 2025 here, so its refund counts: 67.50 - 12.50 = 55.00.",
+        "Vine: orders 101 and 102 = 20.00 + 35.00 = 55.00, 2 of 7 items = 29%. Order 103 is in the 2025 report and in its total of 105.00, but it was placed in 2026 here. Haul: 55.00 + 55.00 = 110.00.",
+        "Packages by month: Jan 4, Mar 1, Jul 1, Sep 1.",
+        "Jan 1: 4 items in 4 orders, 11.00 + 12.50 + 13.00 = 36.50 paid and 20.00 in Vine value.",
+        "Longest gap: Mar 10 to Jul 4 = 22 + 30 + 31 + 30 + 4 = 117. Sep 11 to Dec 31 is 112.",
+        "Late night: order 1 at 4:45 am. Order 5 at 1:30 am is in 2026.",
+        "Wednesdays: four orders on Jan 1 and one on Sep 10.",
+        "Longest wait: order 4, Jul 5 to Jul 9 (noon) = 4 days."
+      ],
+      "expect": {
+        "years": [2026, 2025], "scope": "both",
+        "items": 7, "orders": 7, "packages": 7, "about": false, "days": 365, "perDay": 0.0192,
+        "paidBefore": 67.50, "refunds": 12.50, "paid": 55.00,
+        "vineItems": 2, "vineValue": 55.00, "vineShare": 29, "vineReportTotal": 105.00, "haul": 110.00,
+        "months": [4, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0], "busiest": 1, "quietest": [2, 4, 5, 6, 8, 10, 11, 12],
+        "unhinged": { "day": "2025-01-01", "items": 4, "orders": 4, "paid": 36.50, "vine": 20.00 },
+        "vineDay": { "day": "2025-09-10", "items": 1, "value": 35.00 },
+        "weekday": { "day": "Wednesday", "orders": 5 }, "lateNight": 1, "streak": null,
+        "gap": { "days": 117, "from": "2025-03-10", "to": "2025-07-04" },
+        "longestWait": { "name": "Star Garland, Red and Blue", "days": 4 },
+        "shortFile": null, "lateDecember": true, "questions": []
+      }
+    },
+    {
+      "title": "the Vine report alone, in Los Angeles",
+      "timeZone": "America/Los_Angeles",
+      "add": ["vine-2025.csv"],
+      "settings": {},
+      "why": [
+        "The report has dates only. They are used as written, whatever the time zone: Wed Jan 1, Wed Sep 10 and Wed Dec 31, 2025. Nothing moves to 2024.",
+        "3 items, 3 orders, 3 packages without tracking numbers. 3 / 365 = 0.0082.",
+        "Vine value: 20.00 + 35.00 + 50.00 = 105.00.",
+        "January, September and December have one package with one item each, so the earliest is the busiest.",
+        "Quietest: the nine other months.",
+        "Longest gap: Jan 2 to Sep 9 = 30 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 9 = 251.",
+        "Longest wait: order 101, one day. Order 102 looks as if it shipped the day before it was ordered, which counts as 0 days."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "vine",
+        "items": 3, "orders": 3, "packages": 3, "about": true, "days": 365, "perDay": 0.0082,
+        "paidBefore": null, "refunds": null, "paid": null, "haul": null,
+        "vineItems": 3, "vineValue": 105.00, "vineShare": null, "vineReportTotal": 105.00,
+        "months": [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1], "busiest": 1, "quietest": [2, 3, 4, 5, 6, 7, 8, 10, 11],
+        "vineDay": { "day": "2025-12-31", "items": 1, "value": 50.00 },
+        "weekday": { "day": "Wednesday", "orders": 3 }, "lateNight": null, "streak": null,
+        "gap": { "days": 251, "from": "2025-01-02", "to": "2025-09-09" },
+        "longestWait": { "name": "Punch Bowl Set, 12 Cups", "days": 1 },
+        "lateDecember": true, "questions": []
+      }
+    }
+  ]
+}

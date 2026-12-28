@@ -1,0 +1,130 @@
+{
+  "about": "Pounds and dollars in one year with a US Vine report: things are counted in every currency, money only in the one that is picked.",
+  "timeZone": "Europe/London",
+  "made": "2026-01-08T12:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "2025, no currency picked",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Currency: 4 orders used pounds (701, 702, 703, 704). Only 2 used dollars (711, 712), or 3 with the Vine order (713). So the app starts with pounds, although the dollar orders hold more items (8 against 7) and add up to a higher number, and although 2024 was all dollars.",
+        "Items in every currency: 701 has 1, 702 has 1 + 3, 703 has 1, 704 has 1, 711 has 1 + 3, 712 has 3 + 1, and 713 has 1 from Vine. 1 + 4 + 1 + 1 + 4 + 4 + 1 = 16 items in 7 orders and 7 boxes. 7 / 365 = 0.0192.",
+        "Paid before refunds, in pounds: 18.50 (701) + 34.00 + 13.50 (702) + 9.50 (703) + 27.00 (704) = 102.50.",
+        "Refunds in pounds: 27.00 (704). The dollar refund for order 712 isn't mixed in. Paid: 102.50 - 27.00 = 75.50.",
+        "Vine: 1 of 16 items is 6.25%, so 6%. The report is in US dollars, so there is no total haul in pounds.",
+        "Priciest: the dog bed, 34.00. Cheapest: one pack of dog biscuits, 13.50 / 3 = 4.50. The mug cost 9.50.",
+        "Most unhinged day: March 15 has 702 (4 items) and 703 (1 item, placed at 11:59 pm). July 6 has 711 (4 items, placed at 00:30 on July 6 in London) and 713 (1 item from Vine). Both have 5 items in 2 orders. In pounds March 15 has 47.50 + 9.50 = 57.00 and July 6 has nothing, because dollars and a Vine value in dollars don't count here. March 15 wins.",
+        "Categories in pounds: Pets 34.00 + 13.50 = 47.50 for 4 items, Home & Kitchen 18.50 + 9.50 = 28.00 for 2, Books 27.00 for 1. Tools (4 items) and Toys & Games (3 items) were paid in dollars, so 0.",
+        "Top by money: Pets, 47.50. By items, Pets and Tools tie at 4. The money decides: Pets has 47.50 and Tools 0.",
+        "The report is in dollars and the picked currency is pounds, so no day has a Vine value here."
+      ],
+      "expect": {
+        "currency": "GBP",
+        "items": 16,
+        "orders": 7,
+        "packages": 7,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0192,
+        "paidBefore": 102.50,
+        "refunds": 27.00,
+        "paid": 75.50,
+        "vineItems": 1,
+        "vineShare": 6,
+        "haul": null,
+        "priciest": { "name": "Dog Bed, Tartan, Large", "price": 34.00 },
+        "cheapest": { "name": "Dog Biscuits, Cheddar", "price": 4.50 },
+        "unhinged": { "day": "2025-03-15", "items": 5, "orders": 2, "paid": 57.00, "vine": null },
+        "categories": {
+          "Pets": { "items": 4, "paid": 47.50, "vine": 0.00 },
+          "Home & Kitchen": { "items": 2, "paid": 28.00, "vine": 0.00 },
+          "Books": { "items": 1, "paid": 27.00, "vine": 0.00 },
+          "Tools": { "items": 4, "paid": 0.00, "vine": 0.00 },
+          "Toys & Games": { "items": 3, "paid": 0.00, "vine": 0.00 }
+        },
+        "topByDollars": "Pets",
+        "topByItems": "Pets"
+      }
+    },
+    {
+      "title": "2025, US dollars picked",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025, "currency": "USD" },
+      "why": [
+        "The counts don't depend on the currency: 16 items, 7 orders, 7 packages.",
+        "Paid before refunds, in dollars: 41.04 + 21.06 (711) + 48.60 + 5.40 (712) = 116.10. The Vine order cost 0 and is left out anyway.",
+        "Refunds in dollars: 16.20 for one of the three puzzles in order 712. Paid: 116.10 - 16.20 = 99.90.",
+        "Vine: 1 item worth 64.99, 6% of 16. The report's total is 64.99. Haul: 99.90 + 64.99 = 164.89.",
+        "Priciest: the screwdriver, 41.04. One puzzle cost only 48.60 / 3 = 16.20. Cheapest: the index cards, 5.40. One pack of screws cost 21.06 / 3 = 7.02.",
+        "Most unhinged day: March 15 and July 6 tie at 5 items in 2 orders. In dollars July 6 has 62.10 paid and 64.99 from Vine, and March 15 has nothing. July 6 wins, although it is later.",
+        "Categories in dollars: Electronics 64.99 from Vine for 1 item, Tools 41.04 + 21.06 = 62.10 for 4, Toys & Games 48.60 for 3, Office 5.40 for 1. Pets (4 items), Home & Kitchen (2) and Books (1) were paid in pounds, so 0.",
+        "Top by money: Electronics, 64.99. By items, Tools and Pets tie at 4. The money decides: Tools has 62.10 and Pets 0."
+      ],
+      "expect": {
+        "currency": "USD",
+        "items": 16,
+        "orders": 7,
+        "packages": 7,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0192,
+        "paidBefore": 116.10,
+        "refunds": 16.20,
+        "paid": 99.90,
+        "vineItems": 1,
+        "vineValue": 64.99,
+        "vineShare": 6,
+        "vineReportTotal": 64.99,
+        "haul": 164.89,
+        "priciest": { "name": "Cordless Screwdriver, 4V", "price": 41.04 },
+        "cheapest": { "name": "Index Cards, 300 Pack", "price": 5.40 },
+        "topVine": { "name": "Bluetooth Speaker, Teal", "value": 64.99 },
+        "unhinged": { "day": "2025-07-06", "items": 5, "orders": 2, "paid": 62.10, "vine": 64.99 },
+        "categories": {
+          "Electronics": { "items": 1, "paid": 0.00, "vine": 64.99 },
+          "Tools": { "items": 4, "paid": 62.10, "vine": 0.00 },
+          "Toys & Games": { "items": 3, "paid": 48.60, "vine": 0.00 },
+          "Office": { "items": 1, "paid": 5.40, "vine": 0.00 },
+          "Pets": { "items": 4, "paid": 0.00, "vine": 0.00 },
+          "Home & Kitchen": { "items": 2, "paid": 0.00, "vine": 0.00 },
+          "Books": { "items": 1, "paid": 0.00, "vine": 0.00 }
+        },
+        "topByDollars": "Electronics",
+        "topByItems": "Tools"
+      }
+    },
+    {
+      "title": "2024, no currency picked",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2024 },
+      "why": [
+        "All 3 orders of 2024 used dollars, so 2024 starts with dollars. Each year decides for itself.",
+        "721, 722 and 723 have 1 item each: 3 items, 3 orders, 3 boxes. 723 was placed at 11:30 pm on December 31 in London, still 2024. 3 / 366 = 0.0082.",
+        "Paid before refunds: 19.44 + 23.76 + 14.04 = 57.24.",
+        "The refund file has no refund for an order from 2024, so 0.00 was taken off. Paid: 57.24.",
+        "The Vine report is for 2025, so 2024 has no Vine numbers."
+      ],
+      "expect": {
+        "currency": "USD",
+        "items": 3,
+        "orders": 3,
+        "packages": 3,
+        "about": false,
+        "days": 366,
+        "perDay": 0.0082,
+        "paidBefore": 57.24,
+        "refunds": 0.00,
+        "paid": 57.24,
+        "vineItems": null,
+        "vineValue": null,
+        "vineShare": null,
+        "vineReportTotal": null,
+        "haul": null
+      }
+    }
+  ]
+}

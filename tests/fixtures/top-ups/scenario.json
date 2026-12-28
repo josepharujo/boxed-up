@@ -1,0 +1,71 @@
+{
+  "about": "Topping up your own Amazon balance counts nowhere, while gift cards and things that only sound like a top-up count as usual.",
+  "timeZone": "America/Chicago",
+  "made": "2026-01-08T15:00:00Z",
+  "cases": [
+    {
+      "title": "opens on 2025",
+      "add": ["orders.csv", "refunds.csv"],
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. All times are Chicago time.",
+        "Top-ups: orders 1 and 2 and one line of order 9 (Amazon Reload), order 3 (Amazon.com Reload), order 4 (reload with gift card and balance) and order 5 (reload with balance). They count nowhere, although order 4 also says Gift Card.",
+        "Order 1 is all there is in 2023, so 2023 can't be picked.",
+        "Order 6 (Feb 12) is a gift card sent by email within a minute: an item, an order and money, but no package.",
+        "Order 7 (Apr 8), box 1: a gift card and a plush fox. Reloadable isn't the word reload, so the card isn't a top-up.",
+        "Order 8 (Jun 3), box 2: a Raclette Reload Kit. There is no balance and no gift card in its name, so it's an ordinary thing. Order 10 (Oct 7), box 4: a balance bike without the word reload.",
+        "Order 9 (Aug 19), box 3: only the sticky notes count.",
+        "Items: 1 + 2 + 1 + 1 + 1 = 6 in 5 orders. Packages: boxes 1 to 4 = 4, all with a tracking number, so no about. 4 / 365 = 0.0110.",
+        "Paid: 30.00 + 56.20 + 24.00 + 10.80 + 75.60 = 196.60. The bike was sent back for 75.60, so 121.00 is left. The 50.00 for order 3 isn't taken off, because a top-up never added any money.",
+        "Gift cards: orders 6 and 7, 30.00 + 40.00 = 70.00.",
+        "Priciest: the bike, 75.60. The top-up of 100.00 is no item. Most reordered is skipped: Amazon Reload came three times, but nothing that counts was ordered twice.",
+        "Late night: none. Only the top-ups came at 3:00 am.",
+        "Longest stretch: the days after order 10, October 8 to December 31, 24 + 30 + 31 = 85. The top-up on November 1 doesn't break it. June 4 to August 18 is 76 days."
+      ],
+      "expect": {
+        "years": [2025],
+        "year": 2025,
+        "scope": "regular",
+        "items": 6,
+        "orders": 5,
+        "packages": 4,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0110,
+        "months": [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0],
+        "paidBefore": 196.60,
+        "refunds": 75.60,
+        "paid": 121.00,
+        "giftCards": { "items": 2, "money": 70.00 },
+        "priciest": { "name": "Balance Bike, Red, 12 Inch", "price": 75.60 },
+        "reordered": null,
+        "lateNight": 0,
+        "gap": { "days": 85, "from": "2025-10-08", "to": "2025-12-31" }
+      }
+    },
+    {
+      "title": "gift cards left out as well",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025, "giftCards": false },
+      "why": [
+        "Without the gift cards of orders 6 and 7, the plush fox, the raclette kit, the sticky notes and the bike are left: 4 items in 4 orders.",
+        "Packages: still 4, because box 1 also held the plush fox. 4 / 365 = 0.0110.",
+        "Paid: 196.60 - 70.00 = 126.60. The refund for the bike still counts: 126.60 - 75.60 = 51.00.",
+        "The review screen still shows 2 gift cards for 70.00. The top-ups aren't part of that, because the name is checked for a top-up first."
+      ],
+      "expect": {
+        "scope": "regular",
+        "items": 4,
+        "orders": 4,
+        "packages": 4,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0110,
+        "months": [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0],
+        "paidBefore": 126.60,
+        "refunds": 75.60,
+        "paid": 51.00,
+        "giftCards": { "items": 2, "money": 70.00 }
+      }
+    }
+  ]
+}

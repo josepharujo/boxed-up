@@ -1,0 +1,116 @@
+{
+  "about": "The regular orders and the Vine report stop on different days, once this way round and once the other, and once exactly six and seven days apart.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-12T15:00:00Z",
+  "files": {
+    "orders-november.csv": { "made": "2025-11-21T02:30:00Z" },
+    "refunds.csv": { "made": "2025-11-21T02:30:00Z" },
+    "vine-2025.csv": { "as": "xlsx", "made": "2026-01-10T15:00:00Z" },
+    "vine-2025-november.csv": { "as": "xlsx", "made": "2025-11-21T02:30:00Z" }
+  },
+  "cases": [
+    {
+      "title": "the regular orders stop on November 20",
+      "add": ["orders-november.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The regular orders were made on Nov 20, 2025, at 9:30 pm in New York. In UTC it was the 21st. The Vine report was made in January 2026, so it covers all of 2025.",
+        "New York days: order 1 Thu Jan 16. Vine order 101 Thu Feb 20, 8 pm. Order 2 Fri Mar 28. Order 3 Fri May 2. Order 4 Wed Jun 4. Order 5 Wed Jul 9. Vine order 102 Wed Jul 30. Order 6 Wed Sep 3. Order 7 Wed Oct 8. Vine order 103 Wed Dec 10, only in the Vine report.",
+        "Items: 8 bought (order 7 has 2) + 3 Vine = 11. Orders: 7 + 3 = 10. Packages: 9 with tracking numbers + order 103 without = about 10.",
+        "The later file counts for the days: 365. 10 / 365 = 0.0274.",
+        "Paid: 12.00 + 9.50 + 45.00 + 52.00 + 11.00 + 38.00 + 24.00 = 191.50. Refund: 38.00 for order 6. 191.50 - 38.00 = 153.50.",
+        "Vine value: 40.00 + 25.50 + 18.00 = 83.50. Haul: 153.50 + 83.50 = 237.00. Share: 3 of 11 items = 27%.",
+        "Packages by month: Jan 1, Feb 1, Mar 1, Apr 0, May 1, Jun 1, Jul 2, Aug 0, Sep 1, Oct 1, Nov 0, Dec 1. The Vine report covers November and December, so they aren't left out.",
+        "Quietest: April and August. November has 0 as well, but the regular orders don't cover all of it, so it can't win.",
+        "Longest gap: Oct 9 to Nov 20 = 23 + 20 = 43. The days from Nov 21 to Dec 9 don't count, because regular orders from those days would be missing. All other gaps are 35 days or less.",
+        "Longest wait: Vine order 101, Feb 20 to Feb 22 = 2 days. With the report's own date, 02/21, it would be 1, like all the others.",
+        "The regular orders stop 41 days before December 31."
+      ],
+      "expect": {
+        "years": [2025], "scope": "both",
+        "items": 11, "orders": 10, "packages": 10, "about": true, "days": 365, "perDay": 0.0274,
+        "paidBefore": 191.50, "refunds": 38.00, "paid": 153.50,
+        "vineItems": 3, "vineValue": 83.50, "vineShare": 27, "vineReportTotal": 83.50, "haul": 237.00,
+        "months": [1, 1, 1, 0, 1, 1, 2, 0, 1, 1, 0, 1], "busiest": 7, "quietest": [4, 8],
+        "unhinged": { "day": "2025-10-08", "items": 2, "orders": 1, "paid": 24.00, "vine": 0.00 },
+        "vineDay": { "day": "2025-02-20", "items": 1, "value": 40.00 },
+        "priciest": { "name": "Croquet Set, 6 Players", "price": 52.00 },
+        "weekday": { "day": "Wednesday", "orders": 6 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 43, "from": "2025-10-09", "to": "2025-11-20" },
+        "longestWait": { "name": "Fondue Set, Enamel, Serves 6", "days": 2 },
+        "shortFile": "regular", "lateDecember": true, "freeWaiting": 0, "questions": []
+      }
+    },
+    {
+      "title": "the Vine report stops on November 20",
+      "add": ["orders-january.csv", "refunds.csv", "vine-2025-november.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Now the regular orders cover all of 2025 and the Vine report stops on Nov 20. The regular orders add order 8 (Wed Dec 3, 60.00) and order 103 (Wed Dec 10, 0.00).",
+        "Nobody says that order 103 is Vine, so it's an ordinary free item. It has shipped, so it isn't waiting either.",
+        "Items: 9 bought + 1 free + 2 Vine = 12. Orders: 8 + 1 + 2 = 11. All 11 packages have tracking numbers. 11 / 365 = 0.0301.",
+        "Paid: 191.50 + 60.00 = 251.50. 251.50 - 38.00 = 213.50.",
+        "Vine value: 40.00 + 25.50 = 65.50. Haul: 213.50 + 65.50 = 279.00. Share: 2 of 12 = 17%.",
+        "Packages by month: like before, but December has 2.",
+        "Busiest: July and December both have 2 packages and 2 items, so the earlier one wins.",
+        "Quietest: April, August and now November, because the regular orders cover all of it.",
+        "Longest gap: Oct 9 to Dec 2 = 23 + 30 + 2 = 55. The regular orders cover every one of these days.",
+        "Cheapest is the bike bell. The free candle holders can't win."
+      ],
+      "expect": {
+        "years": [2025], "scope": "both",
+        "items": 12, "orders": 11, "packages": 11, "about": false, "days": 365, "perDay": 0.0301,
+        "paidBefore": 251.50, "refunds": 38.00, "paid": 213.50,
+        "vineItems": 2, "vineValue": 65.50, "vineShare": 17, "vineReportTotal": 65.50, "haul": 279.00,
+        "months": [1, 1, 1, 0, 1, 1, 2, 0, 1, 1, 0, 2], "busiest": 7, "quietest": [4, 8, 11],
+        "unhinged": { "day": "2025-10-08", "items": 2, "orders": 1, "paid": 24.00, "vine": 0.00 },
+        "vineDay": { "day": "2025-02-20", "items": 1, "value": 40.00 },
+        "priciest": { "name": "Wooden Sled, Two Seats", "price": 60.00 },
+        "cheapest": { "name": "Bike Bell, Copper, Extra Loud", "price": 9.50 },
+        "weekday": { "day": "Wednesday", "orders": 7 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 55, "from": "2025-10-09", "to": "2025-12-02" },
+        "shortFile": "vine", "freeWaiting": 0, "questions": []
+      }
+    },
+    {
+      "title": "six days apart isn't a week",
+      "add": ["orders-january.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025, "until": { "regular": "2025-12-25" } },
+      "why": [
+        "The user sets the regular orders to Dec 25. The Vine report covers its own year up to Dec 31, although it was made on January 10. That's 6 days apart, less than a week.",
+        "All three Vine orders are matched: 9 bought + 3 Vine = 12 items in 11 orders and 11 packages.",
+        "The Vine report covers the whole year, so it's still 365 days. 11 / 365 = 0.0301.",
+        "Vine value: 83.50. Share: 3 of 12 = 25%. Haul: 213.50 + 83.50 = 297.00.",
+        "Quietest: April, August and November. The regular orders cover all of November, but not all of December.",
+        "Longest gap: Oct 9 to Dec 2 = 55."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 12, "orders": 11, "packages": 11, "about": false, "days": 365, "perDay": 0.0301,
+        "paidBefore": 251.50, "refunds": 38.00, "paid": 213.50,
+        "vineItems": 3, "vineValue": 83.50, "vineShare": 25, "vineReportTotal": 83.50, "haul": 297.00,
+        "months": [1, 1, 1, 0, 1, 1, 2, 0, 1, 1, 0, 2], "busiest": 7, "quietest": [4, 8, 11],
+        "gap": { "days": 55, "from": "2025-10-09", "to": "2025-12-02" },
+        "shortFile": null, "lateDecember": true
+      }
+    },
+    {
+      "title": "seven days apart is a week",
+      "add": ["orders-january.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025, "until": { "regular": "2025-12-24" } },
+      "why": [
+        "One day earlier: Dec 24 to Dec 31 is 7 days, a week. So the regular orders are the short file.",
+        "Everything else stays as it was: the last order is from Dec 10, and the Vine report still covers all 365 days."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 12, "orders": 11, "packages": 11, "about": false, "days": 365, "perDay": 0.0301,
+        "paidBefore": 251.50, "refunds": 38.00, "paid": 213.50,
+        "vineItems": 3, "vineValue": 83.50, "vineShare": 25, "vineReportTotal": 83.50, "haul": 297.00,
+        "months": [1, 1, 1, 0, 1, 1, 2, 0, 1, 1, 0, 2], "busiest": 7, "quietest": [4, 8, 11],
+        "gap": { "days": 55, "from": "2025-10-09", "to": "2025-12-02" },
+        "shortFile": "regular", "lateDecember": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+order id,to,order date,description,ASIN,quantity,order total,delivered
+000-0000005-0000005,DECOY PERSON,2025-12-20,"Wrapping Paper, Kraft, 100 Feet",B0FAKE0051,1,$12.50,no
+000-0000004-0000004,DECOY PERSON,2025-11-08,"Fleece Throw Blanket, Burnt Orange",B0FAKE0041,1,$30.00,yes
+000-0000004-0000004,DECOY PERSON,2025-11-08,"Cocoa Mugs, Set of 2",B0FAKE0042,1,$30.00,yes
+D00-0000001-0000001,DECOY PERSON,2025-10-10,Night Trains of Europe (Kindle Edition),B0FAKED001,1,$9.99,yes
+000-0000003-0000003,DECOY PERSON,2025-09-02,"Desk Organizer, Bamboo, 5 Slots",B0FAKE0031,1,$60.00,yes
+000-0000002-0000002,DECOY PERSON,2025-07-19,"Cooler Bag, Watermelon Print, Holds 24 Cans, with Shoulder Strap",B0FAKE0021,1,$45.00,yes
+000-0000002-0000002,DECOY PERSON,2025-07-19,"Reusable Ice Cubes, 30 Pack",B0FAKE0022,2,$45.00,yes
+000-0000001-0000001,DECOY PERSON,2025-06-05,"Tent Pegs, Glow in the Dark, 20 Pack",B0FAKE0011,1,$14.00,yes

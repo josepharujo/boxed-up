@@ -1,0 +1,43 @@
+{
+  "about": "When the very same line is printed twice, Amazon's price for the whole shipment decides whether it's one thing or two, if it can.",
+  "timeZone": "America/Chicago",
+  "made": "2026-01-10T16:00:00Z",
+  "cases": [
+    {
+      "title": "eight orders with repeated lines",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. All times are Chicago time. Unit price x quantity is compared with the shipment's subtotal, before tax and discounts.",
+        "Order 1 (Feb 11): 12.50 twice, subtotal 12.50. It only fits one copy, so it's one line printed twice: 1 item for 13.50.",
+        "Order 2 (Mar 18): 20.00 twice, subtotal 40.00. It fits both: 2 items, 2 x 19.60 = 39.20.",
+        "Order 3 (Apr 22): 9.00 twice, and the subtotal is missing. It can't be decided, so both count: 2 items, 2 x 9.72 = 19.44. It is listed.",
+        "Order 4 (May 6): hooks for 6.00 twice and a picture frame for 14.00, subtotal 20.00. 14.00 + 6.00 = 20.00, so the hooks count once: 2 items, 6.48 + 15.12 = 21.60.",
+        "Order 5 (Jun 10): 3 bars of soap for 4.00 each, twice, subtotal 12.00. 3 x 4.00 = 12.00 fits one copy: 3 items for 12.96.",
+        "Order 6 (Jul 15): the same item in boxes 6 and 7. The lines have different tracking numbers, so they aren't identical: 2 items, 2 packages, 21.60. Nothing to list.",
+        "Order 7 (Aug 19): 8.00 twice, subtotal 20.00. That is neither 8.00 nor 16.00, so it can't be decided: 2 items, 2 x 8.64 = 17.28. It is listed.",
+        "Order 8 (Sep 23): a free sample for 0.00 twice, subtotal 0.00. That fits one copy and both, so it can't be decided: 2 items for 0.00. It is listed.",
+        "Items: 1 + 2 + 2 + 2 + 3 + 2 + 2 + 2 = 16 in 8 orders. Packages: boxes 1 to 9 = 9, two of them in July. 9 / 365 = 0.0247.",
+        "Paid: 13.50 + 39.20 + 19.44 + 21.60 + 12.96 + 21.60 + 17.28 + 0.00 = 145.58. Order 1 was sent back for 13.50, so 132.08 is left.",
+        "Every line's own parts add up to its total, so no order repeats a total on all of its lines.",
+        "No item is in two separate orders, so most reordered is skipped."
+      ],
+      "expect": {
+        "scope": "regular",
+        "items": 16,
+        "orders": 8,
+        "packages": 9,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0247,
+        "months": [0, 1, 1, 1, 1, 1, 2, 1, 1, 0, 0, 0],
+        "paidBefore": 145.58,
+        "refunds": 13.50,
+        "paid": 132.08,
+        "identicalLines": ["000-0000003-0000003", "000-0000007-0000007", "000-0000008-0000008"],
+        "repeatedTotals": [],
+        "reordered": null
+      }
+    }
+  ]
+}

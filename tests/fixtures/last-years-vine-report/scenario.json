@@ -1,0 +1,117 @@
+{
+  "about": "A 2025 Vine report next to regular orders made in March 2026, with a Vine order from the evening of December 31, 2025, that the report dates January 1, 2026.",
+  "timeZone": "America/New_York",
+  "made": "2026-03-21T01:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx", "made": "2026-02-03T15:00:00Z" }
+  },
+  "cases": [
+    {
+      "title": "2026, which has no Vine report of its own",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": {},
+      "why": [
+        "The regular orders were made on Fri Mar 20, 2026, at 9 pm in New York. In UTC it was the 21st. 31 + 28 + 20 = 79 days, more than 60, so the app opens on 2026.",
+        "2026 has order 2 (Thu Jan 8), 104 (Thu Feb 12, free), 3 (Sat Feb 28, 8 pm) and 105 (Thu Mar 19, free, still waiting to ship).",
+        "Order 103 isn't in 2026. The report says 01/01/2026, but its exact time is Dec 31, 2025, 7:30 pm in New York.",
+        "4 items in 4 orders. Packages: 2, 104 and 3. Order 105 isn't one yet. 3 / 79 = 0.0380. Last year's report changes nothing about the days.",
+        "Paid: 27.00 + 14.00 = 41.00. Refund: 7.00 for order 2. 41.00 - 7.00 = 34.00.",
+        "There is no 2026 report, so orders 104 and 105 are ordinary free items, and everything about Vine is skipped, the haul included.",
+        "Packages by month: Jan 1, Feb 2, Mar 0. March isn't whole, so January is the quietest.",
+        "Longest gap: Jan 9 to Feb 11 = 23 + 11 = 34.",
+        "One free order is still waiting to ship: 105.",
+        "Longest wait: order 3, Sat Feb 28, 8 pm, to Mon Mar 2 = 2 days. In UTC it would be 1, like the others."
+      ],
+      "expect": {
+        "years": [2026, 2025], "year": 2026, "scope": "regular",
+        "items": 4, "orders": 4, "packages": 3, "about": false, "days": 79, "perDay": 0.0380,
+        "paidBefore": 41.00, "refunds": 7.00, "paid": 34.00,
+        "vineItems": null, "vineValue": null, "vineShare": null, "vineReportTotal": null, "haul": null, "vineDay": null, "topVine": null,
+        "months": [1, 2, 0, null, null, null, null, null, null, null, null, null], "busiest": 2, "quietest": [1],
+        "priciest": { "name": "Snow Shovel, Folding", "price": 27.00 },
+        "cheapest": { "name": "Egg Cups, Polka Dots, Set of 4", "price": 14.00 },
+        "weekday": { "day": "Thursday", "orders": 3 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 34, "from": "2026-01-09", "to": "2026-02-11" },
+        "longestWait": { "name": "Egg Cups, Polka Dots, Set of 4", "days": 2 },
+        "freeWaiting": 1, "questions": []
+      }
+    },
+    {
+      "title": "2025, with its own report",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "2025 has order 1 (Sat May 10), Vine order 101 (Tue Sep 16), order 102 (Tue Dec 30, free) and Vine order 103 (Wed Dec 31, 7:30 pm).",
+        "Order 102 shipped in 2026, so it isn't in the 2025 report. It counts as an ordinary free item.",
+        "4 items, 4 orders, 4 packages. 4 / 365 = 0.0110.",
+        "Paid 34.00. The refund is for an order from 2026, so nothing is taken off here.",
+        "Vine value: 29.99 + 19.50 = 49.49, 2 of 4 items = 50%. Haul: 34.00 + 49.49 = 83.49.",
+        "Packages by month: May 1, Sep 1, Dec 2.",
+        "One item on each of the four days. May 10 has the most money (34.00).",
+        "Biggest Vine day: 29.99 on Sep 16 beats 19.50 on Dec 31.",
+        "Streak: Dec 30 and 31. With the report's date it would be Dec 30 and Jan 1.",
+        "Longest gap: May 11 to Sep 15 = 21 + 30 + 31 + 31 + 15 = 128. Jan 1 to May 9 would be 129, but the days before the very first order don't count.",
+        "Longest wait: order 102, Dec 30 to Jan 2 = 3 days.",
+        "There is no 2026 report, so a few late-December orders may be missing. Order 102 is such a case.",
+        "Quietest: every month with 0 from June on. January to April were over before the very first order of May 10."
+      ],
+      "expect": {
+        "years": [2026, 2025], "scope": "both",
+        "items": 4, "orders": 4, "packages": 4, "about": false, "days": 365, "perDay": 0.0110,
+        "paidBefore": 34.00, "refunds": 0.00, "paid": 34.00,
+        "vineItems": 2, "vineValue": 49.49, "vineShare": 50, "vineReportTotal": 49.49, "haul": 83.49,
+        "months": [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2], "busiest": 12, "quietest": [6, 7, 8, 10, 11],
+        "unhinged": { "day": "2025-05-10", "items": 1, "orders": 1, "paid": 34.00, "vine": 0.00 },
+        "vineDay": { "day": "2025-09-16", "items": 1, "value": 29.99 },
+        "topVine": { "name": "Board Game, Penguin Traffic Jam", "value": 29.99 },
+        "cheapest": { "name": "Whistling Kettle, Cherry Red", "price": 34.00 },
+        "weekday": { "day": "Tuesday", "orders": 2 }, "lateNight": 0,
+        "streak": { "days": 2, "from": "2025-12-30", "to": "2025-12-31" },
+        "gap": { "days": 128, "from": "2025-05-11", "to": "2025-09-15" },
+        "longestWait": { "name": "Cat Bed, Croissant Shape", "days": 3 },
+        "freeWaiting": 0, "shortFile": null, "lateDecember": true, "questions": []
+      }
+    },
+    {
+      "title": "the Vine report alone",
+      "add": ["vine-2025.csv"],
+      "settings": {},
+      "why": [
+        "Without the regular orders the date is used as written, so order 103 is from Jan 1, 2026. That makes 2026 a year that can be picked.",
+        "The report covers 2025 only, so it covers 0 days of 2026. That's fewer than 60, and the app opens on 2025.",
+        "2025 has only order 101 from Tue Sep 16: 1 item, 1 order, about 1 package. 1 / 365 = 0.0027.",
+        "Vine value 29.99. The report's total is about the whole report: 29.99 + 19.50 = 49.49.",
+        "Quietest: October and November, but not December, because the next report isn't here. January to August were over before the very first order.",
+        "Longest gap: Sep 17 to Nov 30 = 14 + 31 + 30 = 75. A late-December order would be in the next report, and it isn't here, so December doesn't count."
+      ],
+      "expect": {
+        "years": [2026, 2025], "year": 2025, "scope": "vine",
+        "items": 1, "orders": 1, "packages": 1, "about": true, "days": 365, "perDay": 0.0027,
+        "paidBefore": null, "refunds": null, "paid": null, "haul": null,
+        "vineItems": 1, "vineValue": 29.99, "vineShare": null, "vineReportTotal": 49.49,
+        "months": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], "busiest": 9, "quietest": [10, 11],
+        "vineDay": { "day": "2025-09-16", "items": 1, "value": 29.99 },
+        "weekday": { "day": "Tuesday", "orders": 1 }, "lateNight": null, "streak": null,
+        "gap": { "days": 75, "from": "2025-09-17", "to": "2025-11-30" },
+        "lateDecember": true, "questions": []
+      }
+    },
+    {
+      "title": "the Vine report alone, 2026",
+      "add": ["vine-2025.csv"],
+      "settings": { "year": 2026 },
+      "why": [
+        "Order 103 is dated 01/01/2026, so 2026 has 1 item in 1 order. It has shipped, without a tracking number: about 1 package.",
+        "2026 has no report of its own. With only Vine reports, such a year is divided by all of its days: 1 / 365 = 0.0027.",
+        "A year gets Vine slides only with its own report. So the value of 19.50 isn't shown anywhere, and the report's total belongs to 2025."
+      ],
+      "expect": {
+        "years": [2026, 2025], "scope": "vine",
+        "items": 1, "orders": 1, "packages": 1, "about": true, "days": 365, "perDay": 0.0027,
+        "paidBefore": null, "refunds": null, "paid": null, "haul": null,
+        "vineItems": null, "vineValue": null, "vineShare": null, "vineReportTotal": null, "vineDay": null, "topVine": null,
+        "weekday": { "day": "Thursday", "orders": 1 }, "lateNight": null, "streak": null
+      }
+    }
+  ]
+}

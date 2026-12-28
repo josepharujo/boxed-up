@@ -1,0 +1,122 @@
+{
+  "about": "One browser extension's file three times, because the user has to say if its amount is for the whole order, for the line or for one item.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-10T15:00:00Z",
+  "files": {
+    "amount-order.csv": { "match": { "order": "Order No.", "date": "Placed On", "name": "Description", "item": "Item Code", "quantity": "Qty", "amount": "Total Amount", "amountIs": "order", "currency": "USD" } },
+    "amount-line.csv": { "match": { "order": "Order No.", "date": "Placed On", "name": "Description", "item": "Item Code", "quantity": "Qty", "amount": "Total Amount", "amountIs": "line", "currency": "USD" } },
+    "amount-item.csv": { "match": { "order": "Order No.", "date": "Placed On", "name": "Description", "item": "Item Code", "quantity": "Qty", "amount": "Total Amount", "amountIs": "item", "currency": "USD" } }
+  },
+  "cases": [
+    {
+      "title": "the amount is for the whole order",
+      "add": ["amount-order.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Items of 2025: 1101 has 1, 1102 has 3, 1103 has 2, 1104 has 1 and 1105 has 1 + 3. 1 + 3 + 2 + 1 + 4 = 11 items in 5 orders. The e-book has a digital order number (D00-), so it is left out. The last line has no order number, so it isn't an order.",
+        "Packages: nothing is known about shipping, so each order is one package and the count says 'about'. About 5.",
+        "Days: the file starts with an order from December 12, 2024 and was made on January 10, 2026, so all of 2025 is covered. 5 / 365 = 0.0137.",
+        "Paid: every order's total counts once. 64.80 (1101) + 86.40 (1102) + 30.24 (1103) + 12.96 (1104) + 10.80 (1105) = 205.20. There is no refund file.",
+        "Priciest: 1102 cost 86.40, but it has 3 items and nobody knows what each one cost. The drill was alone in its order: 64.80.",
+        "Cheapest: 1105 cost 10.80, but it has several items too. The sticky notes were alone in their order: 12.96.",
+        "Categories: Toys & Games has the 3 items of 1102 and Pets the 4 of 1105, but their money isn't in any category. Tools has the drill, 64.80. Office has the sticky notes, 12.96.",
+        "Top by money: Tools. Top by items: Pets, 4."
+      ],
+      "expect": {
+        "items": 11,
+        "orders": 5,
+        "packages": 5,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0137,
+        "currency": "USD",
+        "paidBefore": 205.20,
+        "refunds": null,
+        "paid": 205.20,
+        "haul": null,
+        "priciest": { "name": "Cordless Drill, 20V", "price": 64.80 },
+        "cheapest": { "name": "Sticky Notes, Yellow, 12 Pack", "price": 12.96 },
+        "categories": {
+          "Tools": { "items": 1, "paid": 64.80, "vine": 0.00 },
+          "Toys & Games": { "items": 3, "paid": 0.00, "vine": 0.00 },
+          "Pets": { "items": 4, "paid": 0.00, "vine": 0.00 },
+          "Office": { "items": 1, "paid": 12.96, "vine": 0.00 }
+        },
+        "topByDollars": "Tools",
+        "topByItems": "Pets"
+      }
+    },
+    {
+      "title": "the amount is for the line",
+      "add": ["amount-line.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The counts are the same: 11 items, 5 orders, about 5 packages.",
+        "Paid: every line's amount counts. 64.80 + 3 x 86.40 (1102) + 30.24 + 12.96 + 2 x 10.80 (1105) = 64.80 + 259.20 + 30.24 + 12.96 + 21.60 = 388.80.",
+        "Priciest: the puzzle, the card game and the board game tie at 86.40, in the same order. The first one in the alphabet wins: the board game.",
+        "Cheapest: 3 litter scoops for 10.80 are 3.60 each.",
+        "Categories: Toys & Games 259.20 for 3 items, Tools 64.80 for 1, Home & Kitchen 30.24 for 2 towels, Pets 21.60 for 4, Office 12.96 for 1.",
+        "Top by money: Toys & Games. Top by items: Pets, 4."
+      ],
+      "expect": {
+        "items": 11,
+        "orders": 5,
+        "packages": 5,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0137,
+        "paidBefore": 388.80,
+        "refunds": null,
+        "paid": 388.80,
+        "haul": null,
+        "priciest": { "name": "Board Game, Penguin Parade", "price": 86.40 },
+        "cheapest": { "name": "Cat Litter Scoop, Metal", "price": 3.60 },
+        "categories": {
+          "Toys & Games": { "items": 3, "paid": 259.20, "vine": 0.00 },
+          "Tools": { "items": 1, "paid": 64.80, "vine": 0.00 },
+          "Home & Kitchen": { "items": 2, "paid": 30.24, "vine": 0.00 },
+          "Pets": { "items": 4, "paid": 21.60, "vine": 0.00 },
+          "Office": { "items": 1, "paid": 12.96, "vine": 0.00 }
+        },
+        "topByDollars": "Toys & Games",
+        "topByItems": "Pets"
+      }
+    },
+    {
+      "title": "the amount is for one item",
+      "add": ["amount-item.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The counts are the same: 11 items, 5 orders, about 5 packages.",
+        "Paid: every amount times its quantity. 64.80 + 3 x 86.40 (1102) + 2 x 30.24 (1103) + 12.96 + 10.80 + 3 x 10.80 (1105) = 64.80 + 259.20 + 60.48 + 12.96 + 43.20 = 440.64.",
+        "Priciest: three things tie at 86.40 in the same order. The first one in the alphabet wins: the board game.",
+        "Cheapest: the leash and one litter scoop tie at 10.80 in the same order. The first one in the alphabet wins: the scoop.",
+        "Categories: Toys & Games 259.20 for 3 items, Tools 64.80 for 1, Home & Kitchen 60.48 for 2 towels, Pets 43.20 for 4, Office 12.96 for 1.",
+        "Top by money: Toys & Games. Top by items: Pets, 4."
+      ],
+      "expect": {
+        "items": 11,
+        "orders": 5,
+        "packages": 5,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0137,
+        "paidBefore": 440.64,
+        "refunds": null,
+        "paid": 440.64,
+        "haul": null,
+        "priciest": { "name": "Board Game, Penguin Parade", "price": 86.40 },
+        "cheapest": { "name": "Cat Litter Scoop, Metal", "price": 10.80 },
+        "categories": {
+          "Toys & Games": { "items": 3, "paid": 259.20, "vine": 0.00 },
+          "Tools": { "items": 1, "paid": 64.80, "vine": 0.00 },
+          "Home & Kitchen": { "items": 2, "paid": 60.48, "vine": 0.00 },
+          "Pets": { "items": 4, "paid": 43.20, "vine": 0.00 },
+          "Office": { "items": 1, "paid": 12.96, "vine": 0.00 }
+        },
+        "topByDollars": "Toys & Games",
+        "topByItems": "Pets"
+      }
+    }
+  ]
+}

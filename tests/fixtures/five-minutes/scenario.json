@@ -1,0 +1,101 @@
+{
+  "about": "Things without a tracking number that shipped 4:59, 5:00 and 5:01 minutes after the order, and a file that only has dates.",
+  "timeZone": "America/Los_Angeles",
+  "made": "2026-01-10T18:00:00Z",
+  "cases": [
+    {
+      "title": "exact times",
+      "add": ["orders.csv", "refunds.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. All times are Los Angeles time.",
+        "Order 1 (Feb 10) shipped 4:59 minutes after the order and has no tracking number: never a package.",
+        "Order 2 (Mar 12) shipped exactly 5:00 minutes after the order. That is still within 5 minutes, and USPS() is no tracking number: never a package.",
+        "Order 3 (Apr 16) shipped 5:01 minutes after the order. That is one second too late, so its ship day makes a package.",
+        "Order 4 (May 20) shipped after 40 seconds, but it has a tracking number, so it's a package.",
+        "Order 5 (Jun 18): the lesson shipped after 1 minute, so it's never a package. The juggling pins shipped 2 days later, so their ship day makes a package.",
+        "Order 6 was placed on July 8 at 11:58 pm and shipped at 12:01 am. That is another day, but only 3 minutes: never a package.",
+        "Packages: orders 3, 4 and 5 = 3, in April, May and June. Orders 3 and 5 needed the ship day, so the count says about. 3 / 365 = 0.0082.",
+        "All of them are items, orders and money: 5 orders with 1 item and 1 with 2 = 7 items in 6 orders.",
+        "Paid: 4.00 + 20.00 + 16.20 + 21.60 + 15.40 + 9.00 = 86.20. The umbrella was sent back for 21.60, so 64.60 is left. Its box still counts.",
+        "Longest wait: the juggling pins, 2 days. The recordings in order 6 aren't a package, so their 1 day doesn't count.",
+        "Late night: none. Order 6 was placed two minutes before midnight."
+      ],
+      "expect": {
+        "scope": "regular",
+        "items": 7,
+        "orders": 6,
+        "packages": 3,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0082,
+        "months": [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+        "paidBefore": 86.20,
+        "refunds": 21.60,
+        "paid": 64.60,
+        "longestWait": { "name": "Juggling Pins, Set of 3", "days": 2 },
+        "lateNight": 0
+      }
+    },
+    {
+      "title": "a file in which every time is midnight",
+      "add": ["dates-only.csv", "refunds-dates-only.csv"],
+      "why": [
+        "Every time in dates-only.csv is exactly midnight, so the file holds dates and no times. Dates never move, although Los Angeles is hours behind UTC.",
+        "So order 7 is from January 1, 2025, not from December 31, 2024, and 2025 is the only year. Order 8 is from March 1, not from February 28. Orders 9 and 10 are from Tuesday, May 6.",
+        "Orders 7, 8 and 9 shipped on the day of the order. Without times, nobody knows whether that was within 5 minutes, so they are ordinary packages, counted by their ship day. Order 10 has a tracking number.",
+        "Packages: January 1, March 1, May 2 = 4. The count says about. 4 / 365 = 0.0110. 4 items in 4 orders.",
+        "Paid: 13.50 + 32.40 + 16.20 + 10.80 = 72.90. The hat in order 9 was sent back for 16.20, so 56.70 is left.",
+        "Longest wait: the sand castle molds in order 10, May 6 to May 8, 2 days.",
+        "No order has a known time, so the late-night slide is skipped."
+      ],
+      "expect": {
+        "years": [2025],
+        "year": 2025,
+        "scope": "regular",
+        "items": 4,
+        "orders": 4,
+        "packages": 4,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0110,
+        "months": [1, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0],
+        "paidBefore": 72.90,
+        "refunds": 16.20,
+        "paid": 56.70,
+        "weekday": { "day": "Tuesday", "orders": 2 },
+        "longestWait": { "name": "Sand Castle Molds, 6 Pieces", "days": 2 },
+        "lateNight": null
+      }
+    },
+    {
+      "title": "both files together",
+      "add": ["orders.csv", "refunds.csv", "dates-only.csv", "refunds-dates-only.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The files hold different orders, so everything adds up. Each file is judged by itself: the exact times in orders.csv don't turn the dates in dates-only.csv into times.",
+        "Items: 7 + 4 = 11. Orders: 6 + 4 = 10. Packages: 3 + 4 = 7. 7 / 365 = 0.0192.",
+        "Months: January 1, March 1, April 1, May 1 + 2 = 3, June 1.",
+        "Paid: 86.20 + 72.90 = 159.10. Refunds: 21.60 + 16.20 = 37.80. That leaves 121.30.",
+        "Longest wait: the sand castle molds and the juggling pins both took 2 days. The sand castle molds were ordered first, on May 6.",
+        "Late night: only orders with a known time count, and none of those was placed between midnight and 5:00 am."
+      ],
+      "expect": {
+        "years": [2025],
+        "scope": "regular",
+        "items": 11,
+        "orders": 10,
+        "packages": 7,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0192,
+        "months": [1, 0, 1, 1, 3, 1, 0, 0, 0, 0, 0, 0],
+        "paidBefore": 159.10,
+        "refunds": 37.80,
+        "paid": 121.30,
+        "longestWait": { "name": "Sand Castle Molds, 6 Pieces", "days": 2 },
+        "lateNight": 0
+      }
+    }
+  ]
+}

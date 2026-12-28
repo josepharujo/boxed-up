@@ -1,0 +1,3 @@
+﻿Creation Date,Currency,Direct Debit Refund Amount,Disbursement Type,Order ID,Payment Status,Quantity,Refund Amount,Refund Date,Reversal Amount State,Reversal Reason,Reversal Status,Website
+2025-09-30T12:00:00Z,GBP,0,Refund,000-0000704-0000704,Completed,1,27,2025-10-04T12:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-12-04T18:00:00Z,USD,0,Refund,000-0000712-0000712,Completed,1,16.2,2025-12-09T18:00:00Z,Final,Customer Return,Completed,Amazon.com

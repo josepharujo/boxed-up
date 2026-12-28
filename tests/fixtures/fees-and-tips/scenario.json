@@ -1,0 +1,93 @@
+{
+  "about": "Bag fees, bottle deposits, a delivery fee and a tip count as money and as nothing else, while things that only sound like fees count as usual.",
+  "timeZone": "America/Los_Angeles",
+  "made": "2026-01-10T18:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "everything counts",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Order 1 means 000-0000001-0000001, and so on. All times are Los Angeles time.",
+        "Order 1 (Sat Mar 8), a grocery delivery in box 1: 2 packs of water and 1 jar of olives are 3 items. CRV, Bag Fee, Delivery Fee and Tip are only money: 1.20 + 0.10 + 9.95 + 5.00 = 16.25. The whole order is 11.00 + 4.50 + 16.25 = 31.75.",
+        "The tip has another ship day and no tracking number, but a tip is never a package. So order 1 is 1 package.",
+        "Order 2 (Tue Apr 15), box 2: markers, a toy car and coffee. Their whole names don't say fee, deposit or tip, so they are 3 ordinary items: 8.64 + 13.50 + 9.00 = 31.14.",
+        "Order 3 (Wed Apr 16): the ginger ale was cancelled. Only CRV Beverage Container is left, 0.60. That is money, but not an item, an order or a package.",
+        "Order 4 (Thu Jul 10), box 3: 1 pack of soda for 10.00. CRV CRV Container Fee (0.20) and Bottle Deposit (0.40) are only money.",
+        "Order 5 (Fri Sep 5), box 4: a picture book that starts with the word Fee. 1 item for 15.12. Order 6 (Mon Nov 17), box 5: 1 Vine item.",
+        "Items: 3 + 3 + 0 + 1 + 1 + 1 = 9. Orders: 5. Packages: 5, all with a tracking number, so no about. 5 / 365 = 0.0137.",
+        "Paid: 31.75 + 31.14 + 0.60 + 10.60 + 15.12 = 89.21. Refunds: the delivery fee of order 1, 9.95, and the book, 15.12 = 25.07. That leaves 64.14.",
+        "Vine: 1 of 9 items is 11%, worth 28.00. Total haul: 64.14 + 28.00 = 92.14.",
+        "Most unhinged day: March 8 and April 15 both have 3 items. Money breaks the tie, before refunds and with the fees: 31.75 against 31.14.",
+        "Cheapest: the olives, 4.50. A water pack is 5.50. Fees aren't items, so they can't win.",
+        "No two days in a row have an order, because order 3 isn't one. Longest stretch: April 15 to July 10. April 16 to July 9 is 15 + 31 + 30 + 9 = 85 days, and order 3 on April 16 doesn't break it.",
+        "Fees and tips go under Other, whatever their Department says: 16.25 + 0.60 + 0.60 = 17.45, with 0 items."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 9,
+        "orders": 5,
+        "packages": 5,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0137,
+        "months": [0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0],
+        "paidBefore": 89.21,
+        "refunds": 25.07,
+        "paid": 64.14,
+        "vineItems": 1,
+        "vineValue": 28.00,
+        "vineShare": 11,
+        "vineReportTotal": 28.00,
+        "haul": 92.14,
+        "unhinged": { "day": "2025-03-08", "items": 3, "orders": 1, "paid": 31.75, "vine": 0.00 },
+        "cheapest": { "name": "Olives, Green, 10 oz Jar", "price": 4.50 },
+        "streak": null,
+        "gap": { "days": 85, "from": "2025-04-16", "to": "2025-07-09" },
+        "categories": { "Other": { "items": 0, "paid": 17.45, "vine": 0.00 } },
+        "groceryOrders": 1
+      }
+    },
+    {
+      "title": "delivered groceries switched off",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025, "groceries": false },
+      "why": [
+        "Order 1 is a grocery delivery (panda01), so all of it is left out: its 3 items, its box, its 31.75 with the fees and the tip, and its refund of 9.95.",
+        "Items: 9 - 3 = 6. Orders: 4. Packages: 4. 4 / 365 = 0.0110.",
+        "Paid: 89.21 - 31.75 = 57.46. Only the refund for the book is left: 57.46 - 15.12 = 42.34. Total haul: 42.34 + 28.00 = 70.34.",
+        "1 Vine item of 6 is 17%.",
+        "Most unhinged day: April 15 with 3 items in 1 order for 31.14.",
+        "Cheapest: the markers, 8.64.",
+        "Other: the deposits of orders 3 and 4, 0.60 + 0.60 = 1.20."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 6,
+        "orders": 4,
+        "packages": 4,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0110,
+        "months": [0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0],
+        "paidBefore": 57.46,
+        "refunds": 15.12,
+        "paid": 42.34,
+        "vineItems": 1,
+        "vineValue": 28.00,
+        "vineShare": 17,
+        "vineReportTotal": 28.00,
+        "haul": 70.34,
+        "unhinged": { "day": "2025-04-15", "items": 3, "orders": 1, "paid": 31.14, "vine": 0.00 },
+        "cheapest": { "name": "Fine Tip Markers, 12 Colors", "price": 8.64 },
+        "streak": null,
+        "gap": { "days": 85, "from": "2025-04-16", "to": "2025-07-09" },
+        "categories": { "Other": { "items": 0, "paid": 1.20, "vine": 0.00 } },
+        "groceryOrders": 1
+      }
+    }
+  ]
+}

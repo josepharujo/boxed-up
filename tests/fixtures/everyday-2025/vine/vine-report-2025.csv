@@ -1,0 +1,14 @@
+Amazon Vine Itemized Report for 2025,,,,,,,
+,,,,,,,
+Order Number,ASIN,Product Name,Order Type,Order Date,Shipped Date,Cancelled Date,Estimated Tax Value
+000-0000101-0000101,B0FAKEV001,"Espresso Machine, 15 Bar",ORDER,02/14/2025,02/15/2025,,349.99
+000-0000102-0000102,B0FAKEV002,Cat Ear Headphones,ORDER,03/11/2025,03/12/2025,,45.50
+000-0000105-0000105,B0FAKEV005,Folding Patio Chair,ORDER,04/15/2025,,,115.00
+000-0000105-0000105,B0FAKEV005,Folding Patio Chair,CANCELLATION,04/15/2025,,04/16/2025,-115.00
+000-0000103-0000103,B0FAKEV003,Adjustable Phone Stand,ORDER,06/11/2025,06/12/2025,,0.00
+000-0000104-0000104,B0FAKEV004,Robot Vacuum with Self-Emptying Base and Suspiciously Friendly Voice,ORDER,09/01/2025,09/04/2025,,899.00
+000-0000106-0000106,B0FAKEV006,Bamboo Cutting Board,ORDER,12/05/2025,12/06/2025,,22.51
+000-0000106-0000106,B0FAKEV007,Piñata-Shaped Garlic Press,ORDER,12/05/2025,12/06/2025,,12.00
+,,,,,,,
+Important:,,,,,,,
+"These note lines are invented. The real report ends with a few lines of notes like this, 2025 included.",,,,,,,

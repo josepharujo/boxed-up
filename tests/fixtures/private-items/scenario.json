@@ -1,0 +1,180 @@
+{
+  "about": "Private items count in every total, but they are never named, and the next item takes their place.",
+  "timeZone": "America/Chicago",
+  "made": "2026-01-10T16:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "hidden",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025, "privateItems": "hidden" },
+      "why": [
+        "Private by their names: the pregnancy tests (901, 911, 912), the hemorrhoid creams (904, 913), 908 and 909. 908 has a harmless name in the regular orders, but the Vine report calls it Hemorrhoid Cream. 909 is the other way round. Every name counts, so that is 7 private items.",
+        "They count in every total: 14 items, 14 orders and 14 boxes with tracking numbers. 14 / 365 = 0.0384.",
+        "Paid: the private items 3 x 12.96 + 14.04 + 162.00 = 214.92, the others 8.64 + 19.44 + 10.80 + 2 x 4.32 + 108.00 = 155.52. Together 370.44. The 162.00 for 913 was refunded: 370.44 - 162.00 = 208.44.",
+        "Vine value: 15.00 + 9.00 + 22.00 = 46.00. Share: 3 of 14 is 21.4, so 21%. Haul: 208.44 + 46.00 = 254.44.",
+        "Months: Feb 1 (908), Apr 7, Jun 1 (909), Jul 1 (910), Aug 1 (911), Sep 1 (912), Oct 1 (913), Nov 1 (914).",
+        "Priciest: 913 cost 162.00 but is private, so the suitcase wins with 108.00. Cheapest: the flower seeds, 4.32.",
+        "Most valuable Vine item: 909 (22.00) and 908 (15.00) are private, so the kite wins with 9.00.",
+        "Most reordered: the pregnancy test is in 3 orders but private, so the flower seeds win with 2 orders (906, 910).",
+        "Longest title: 909 has 66 characters and 913 has 41, but both are private. The postcards win with 32.",
+        "Longest wait: 913 took 5 days (Oct 14 to 19) but is private. The suitcase took 3 (Nov 18 to 21).",
+        "Most unhinged day: Apr 12 with 7 items in 7 orders. Paid 12.96 + 8.64 + 19.44 + 14.04 + 10.80 + 4.32 = 70.20, plus 9.00 in Vine value. The private items are in there.",
+        "The receipt goes by time: 901 at 8:05, 902 at 9:10, 903 at 10:15, 904 at 11:20, 905 at 12:25, 906 at 1:30 and 907 at 2:35. Half of 7 is 3.5, rounded up 4. Without 901 and 904 the first four are the jump rope, the colander, the postcards and the flower seeds. That leaves 3 other items: 901, 904 and the kite."
+      ],
+      "expect": {
+        "scope": "both",
+        "years": [2025],
+        "items": 14,
+        "orders": 14,
+        "packages": 14,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0384,
+        "paidBefore": 370.44,
+        "refunds": 162.00,
+        "paid": 208.44,
+        "vineItems": 3,
+        "vineValue": 46.00,
+        "vineShare": 21,
+        "vineReportTotal": 46.00,
+        "haul": 254.44,
+        "months": [0, 1, 0, 7, 0, 1, 1, 1, 1, 1, 1, 0],
+        "unhinged": { "day": "2025-04-12", "items": 7, "orders": 7, "paid": 70.20, "vine": 9.00 },
+        "priciest": { "name": "Rolling Suitcase, 24 Inch", "price": 108.00 },
+        "cheapest": { "name": "Flower Seeds, Zinnia Mix", "price": 4.32 },
+        "topVine": { "name": "Kite, Purple Dragon", "value": 9.00 },
+        "reordered": { "name": "Flower Seeds, Zinnia Mix", "orders": 2, "items": 2 },
+        "longestTitle": { "name": "Postcards, Lighthouses, 50 Count", "characters": 32 },
+        "longestWait": { "name": "Rolling Suitcase, 24 Inch", "days": 3 },
+        "receipt": {
+          "names": ["Jump Rope, Neon Green", "Colander, Enamel, Tomato Red", "Postcards, Lighthouses, 50 Count", "Flower Seeds, Zinnia Mix"],
+          "others": 3
+        },
+        "privateItems": 7, "teased": null
+      }
+    },
+    {
+      "title": "tease",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025, "privateItems": "tease" },
+      "why": [
+        "Only full chaos names private items. So every total, every winner and the receipt are the same as when they are hidden."
+      ],
+      "expect": {
+        "items": 14,
+        "orders": 14,
+        "packages": 14,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0384,
+        "paidBefore": 370.44,
+        "refunds": 162.00,
+        "paid": 208.44,
+        "vineItems": 3,
+        "vineValue": 46.00,
+        "vineShare": 21,
+        "vineReportTotal": 46.00,
+        "haul": 254.44,
+        "unhinged": { "day": "2025-04-12", "items": 7, "orders": 7, "paid": 70.20, "vine": 9.00 },
+        "priciest": { "name": "Rolling Suitcase, 24 Inch", "price": 108.00 },
+        "cheapest": { "name": "Flower Seeds, Zinnia Mix", "price": 4.32 },
+        "topVine": { "name": "Kite, Purple Dragon", "value": 9.00 },
+        "reordered": { "name": "Flower Seeds, Zinnia Mix", "orders": 2, "items": 2 },
+        "longestTitle": { "name": "Postcards, Lighthouses, 50 Count", "characters": 32 },
+        "longestWait": { "name": "Rolling Suitcase, 24 Inch", "days": 3 },
+        "receipt": {
+          "names": ["Jump Rope, Neon Green", "Colander, Enamel, Tomato Red", "Postcards, Lighthouses, 50 Count", "Flower Seeds, Zinnia Mix"],
+          "others": 3
+        },
+        "privateItems": 7, "teased": 7
+      }
+    },
+    {
+      "title": "full chaos",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025, "privateItems": "chaos" },
+      "why": [
+        "Now private items can be named and can win. The totals don't change, and 7 items are still marked as private.",
+        "Priciest: the clinic supply 913, 162.00 before its refund. Longest wait: 913 as well, 5 days.",
+        "Most reordered: the pregnancy test, 3 orders with 1 each.",
+        "Longest title: 909 with 66 characters. The Vine report has a short name for it, but the name in the regular orders counts.",
+        "The receipt names all 7 items of Apr 12, in the order they were bought. Nothing is left over."
+      ],
+      "expect": {
+        "items": 14,
+        "orders": 14,
+        "packages": 14,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0384,
+        "paidBefore": 370.44,
+        "refunds": 162.00,
+        "paid": 208.44,
+        "vineItems": 3,
+        "vineValue": 46.00,
+        "vineShare": 21,
+        "vineReportTotal": 46.00,
+        "haul": 254.44,
+        "unhinged": { "day": "2025-04-12", "items": 7, "orders": 7, "paid": 70.20, "vine": 9.00 },
+        "priciest": { "name": "Hemorrhoid Cream, Clinic Supply, 48 Tubes", "price": 162.00 },
+        "cheapest": { "name": "Flower Seeds, Zinnia Mix", "price": 4.32 },
+        "reordered": { "name": "Pregnancy Test, 3 Pack", "orders": 3, "items": 3 },
+        "longestTitle": { "name": "Condoms, Assorted, 36 Count, Individually Wrapped, Plain Packaging", "characters": 66 },
+        "longestWait": { "name": "Hemorrhoid Cream, Clinic Supply, 48 Tubes", "days": 5 },
+        "receipt": {
+          "names": ["Pregnancy Test, 3 Pack", "Jump Rope, Neon Green", "Colander, Enamel, Tomato Red", "Hemorrhoid Cream, 2 Tubes", "Postcards, Lighthouses, 50 Count", "Flower Seeds, Zinnia Mix", "Kite, Purple Dragon"],
+          "others": 0
+        },
+        "privateItems": 7, "teased": null
+      }
+    },
+    {
+      "title": "hidden, with two items changed by hand",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": {
+        "year": 2025,
+        "privateItems": "hidden",
+        "fixes": { "B0FAKE0901": { "private": false }, "B0FAKE0914": { "private": true } }
+      },
+      "why": [
+        "The user says that the pregnancy test (B0FAKE0901) isn't private and that the suitcase (B0FAKE0914) is. Private now: 904, 908, 909, 913 and 914, so 5.",
+        "The totals don't change.",
+        "Priciest: 913 (162.00) and the suitcase (108.00) are both private, so the colander wins with 19.44.",
+        "Most reordered: the pregnancy test may win now, with 3 orders.",
+        "Longest title: the postcards again, 32 characters. The pregnancy test has 22.",
+        "Longest wait: 913 and the suitcase are out. The colander took 2 days (Apr 12 to 14), everything else 1.",
+        "The receipt starts with 901 now: pregnancy test, jump rope, colander and postcards are 4 of the 7. The other 3 are 904, 906 and 907."
+      ],
+      "expect": {
+        "items": 14,
+        "orders": 14,
+        "packages": 14,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0384,
+        "paidBefore": 370.44,
+        "refunds": 162.00,
+        "paid": 208.44,
+        "vineItems": 3,
+        "vineValue": 46.00,
+        "vineShare": 21,
+        "vineReportTotal": 46.00,
+        "haul": 254.44,
+        "priciest": { "name": "Colander, Enamel, Tomato Red", "price": 19.44 },
+        "cheapest": { "name": "Flower Seeds, Zinnia Mix", "price": 4.32 },
+        "topVine": { "name": "Kite, Purple Dragon", "value": 9.00 },
+        "reordered": { "name": "Pregnancy Test, 3 Pack", "orders": 3, "items": 3 },
+        "longestTitle": { "name": "Postcards, Lighthouses, 50 Count", "characters": 32 },
+        "longestWait": { "name": "Colander, Enamel, Tomato Red", "days": 2 },
+        "receipt": {
+          "names": ["Pregnancy Test, 3 Pack", "Jump Rope, Neon Green", "Colander, Enamel, Tomato Red", "Postcards, Lighthouses, 50 Count"],
+          "others": 3
+        },
+        "privateItems": 5
+      }
+    }
+  ]
+}

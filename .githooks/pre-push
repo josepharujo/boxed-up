@@ -1,0 +1,3 @@
+#!/bin/sh
+# Looks through everything ever committed before any of it leaves this computer.
+node "$(git rev-parse --show-toplevel)/scripts/check-private.mjs" --history --push

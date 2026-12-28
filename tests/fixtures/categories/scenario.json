@@ -1,0 +1,135 @@
+{
+  "about": "Amazon's Department decides the category when it says enough, the product name decides when it doesn't, and ties go by the other number and then by the alphabet.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-10T16:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "store departments",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "A clear Department beats the name. The dog-shaped cookie jar and the cookbook stand say Kitchen, the plush hammer and the toy kitchen say Toy, and the novel about the cat and the toaster is a Paperback.",
+        "The dog food says Misc. and the drill says Not Available. That says nothing, so their names decide: Pets and Tools.",
+        "The bag fee goes under Other, although its Department is Grocery. It is 0.10 of money and no item. It isn't the cheapest item either: that is the plush hammer, 8.64.",
+        "Items: 1001, 1002, 1003, 1004, 2 of 1005, 1006, 1007, 1008, 1009 and 1010 = 11, in 10 orders and 10 boxes with tracking numbers. 10 / 365 = 0.0274.",
+        "Paid: 21.60 + 16.20 + 12.96 + 8.64 + 54.00 + 10.80 + 86.40 + 0.10 + 54.00 = 264.70. One toy kitchen was refunded: 264.70 - 27.00 = 237.70.",
+        "Vine value: 32.40 + 0.00 = 32.40. Share: 2 of 11 is 18.2, so 18%. Haul: 237.70 + 32.40 = 270.10.",
+        "Home & Kitchen: 21.60 + 16.20 + 12.96 = 50.76 for 3 items. Toys & Games: 8.64 + 54.00 = 62.64 for 3 items, before the refund. Tools: the drill, 54.00 paid, and the wrench set, 32.40 in Vine value.",
+        "By dollars Pets (86.40) and Tools (54.00 + 32.40 = 86.40) tie. Tools has 2 items and Pets has 1, so Tools wins.",
+        "By items Home & Kitchen and Toys & Games tie at 3. Toys & Games has more dollars, 62.64 against 50.76, so it wins.",
+        "All categories together: 50.76 + 62.64 + 10.80 + 86.40 + 86.40 + 0.00 + 0.10 = 297.10, which is 264.70 paid plus 32.40 in Vine value.",
+        "Months: March to September 1 each, October 2 (1008, 1009), November 1."
+      ],
+      "expect": {
+        "scope": "both",
+        "years": [2025],
+        "items": 11,
+        "orders": 10,
+        "packages": 10,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0274,
+        "paidBefore": 264.70,
+        "refunds": 27.00,
+        "paid": 237.70,
+        "vineItems": 2,
+        "vineValue": 32.40,
+        "vineShare": 18,
+        "vineReportTotal": 32.40,
+        "haul": 270.10,
+        "months": [0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 1, 0],
+        "cheapest": { "name": "Plush Hammer, Extra Squeaky", "price": 8.64 },
+        "categories": {
+          "Home & Kitchen": { "items": 3, "paid": 50.76, "vine": 0.00 },
+          "Toys & Games": { "items": 3, "paid": 62.64, "vine": 0.00 },
+          "Books": { "items": 1, "paid": 10.80, "vine": 0.00 },
+          "Pets": { "items": 1, "paid": 86.40, "vine": 0.00 },
+          "Tools": { "items": 2, "paid": 54.00, "vine": 32.40 },
+          "Electronics": { "items": 1, "paid": 0.00, "vine": 0.00 },
+          "Other": { "items": 0, "paid": 0.10, "vine": 0.00 }
+        },
+        "topByDollars": "Tools",
+        "topByItems": "Toys & Games"
+      }
+    },
+    {
+      "title": "the speaker moved to Pets by hand",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025, "fixes": { "B0FAKEV110": { "category": "Pets" } } },
+      "why": [
+        "The speaker (1010) moves from Electronics to Pets. Its Vine value is 0.00, so Pets still has 86.40, but now with 2 items.",
+        "Tools has 86.40 and 2 items as well. Dollars and items both tie, so the first one in the alphabet wins: Pets.",
+        "By items nothing changes: Toys & Games and Home & Kitchen have 3, and Toys & Games has more dollars.",
+        "The totals don't change."
+      ],
+      "expect": {
+        "items": 11,
+        "orders": 10,
+        "packages": 10,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0274,
+        "paidBefore": 264.70,
+        "refunds": 27.00,
+        "paid": 237.70,
+        "vineItems": 2,
+        "vineValue": 32.40,
+        "vineShare": 18,
+        "vineReportTotal": 32.40,
+        "haul": 270.10,
+        "categories": {
+          "Pets": { "items": 2, "paid": 86.40, "vine": 0.00 },
+          "Tools": { "items": 2, "paid": 54.00, "vine": 32.40 }
+        },
+        "topByDollars": "Pets",
+        "topByItems": "Toys & Games"
+      }
+    },
+    {
+      "title": "a company's cost centers",
+      "add": ["orders-business.csv", "refunds-business.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Marketing 4410, Front Office and Facilities aren't departments of a store. They are the company's own cost centers, so the names decide for every line.",
+        "The pens and the stapler are Office. The coffee is Food & Drink, although its cost center is Front Office. The dog treats are Pets, and the drill is Tools.",
+        "The two Vine orders aren't in this file. They count from the report alone, without any Department: the wrench set is Tools and the speaker is Electronics.",
+        "Items: 5 bought + 2 Vine = 7, in 7 orders. Packages: 5 boxes, plus 1009 and 1010 by order number and day = 7, and the count says about. 7 / 365 = 0.0192.",
+        "Paid: 12.96 + 21.60 + 8.64 + 64.80 + 16.20 = 124.20. 124.20 - 4.80 refunded = 119.40.",
+        "Vine value: 32.40. Share: 2 of 7 is 28.6, so 29%. Haul: 119.40 + 32.40 = 151.80.",
+        "Office: 12.96 + 16.20 = 29.16. Tools: 64.80 + 32.40 = 97.20, before the refund.",
+        "By dollars Tools wins. By items Office and Tools tie at 2, and Tools has more dollars.",
+        "Months: Mar 1, May 1, Jun 1, Aug 1, Oct 2 (1025, 1009), Nov 1."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 7,
+        "orders": 7,
+        "packages": 7,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0192,
+        "paidBefore": 124.20,
+        "refunds": 4.80,
+        "paid": 119.40,
+        "vineItems": 2,
+        "vineValue": 32.40,
+        "vineShare": 29,
+        "vineReportTotal": 32.40,
+        "haul": 151.80,
+        "months": [0, 0, 1, 0, 1, 1, 0, 1, 0, 2, 1, 0],
+        "categories": {
+          "Office": { "items": 2, "paid": 29.16, "vine": 0.00 },
+          "Food & Drink": { "items": 1, "paid": 21.60, "vine": 0.00 },
+          "Pets": { "items": 1, "paid": 8.64, "vine": 0.00 },
+          "Tools": { "items": 2, "paid": 64.80, "vine": 32.40 },
+          "Electronics": { "items": 1, "paid": 0.00, "vine": 0.00 }
+        },
+        "topByDollars": "Tools",
+        "topByItems": "Tools"
+      }
+    }
+  ]
+}

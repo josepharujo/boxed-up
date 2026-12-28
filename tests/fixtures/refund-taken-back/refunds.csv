@@ -1,0 +1,18 @@
+﻿Creation Date,Currency,Direct Debit Refund Amount,Disbursement Type,Order ID,Payment Status,Quantity,Refund Amount,Refund Date,Reversal Amount State,Reversal Reason,Reversal Status,Website
+2025-03-12T15:00:00Z,USD,0,Refund,000-0000201-0000201,Completed,1,54,2025-03-14T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-03-12T15:00:00Z,USD,0,Refund,000-0000201-0000201,Completed,1,54,2025-05-12T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-05-08T15:00:00Z,USD,0,Refund,000-0000201-0000201,Completed,1,54,2025-03-14T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-05-08T15:00:00Z,USD,0,Refund,000-0000201-0000201,Completed,1,54,2025-05-12T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-04-17T15:00:00Z,USD,0,Refund,000-0000202-0000202,Completed,1,25.92,2025-04-20T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-04-17T15:00:00Z,USD,0,Refund,000-0000202-0000202,Completed,1,18.36,2025-04-28T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-04-25T15:00:00Z,USD,0,Refund,000-0000202-0000202,Completed,1,25.92,2025-04-20T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-04-25T15:00:00Z,USD,0,Refund,000-0000202-0000202,Completed,1,18.36,2025-04-28T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-06-20T15:00:00Z,USD,0,Refund,000-0000203-0000203,Completed,1,14.04,2025-06-30T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-06-26T15:00:00Z,USD,0,Refund,000-0000203-0000203,Completed,1,14.04,2025-06-30T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-08-13T15:00:00Z,USD,0,Refund,000-0000204-0000204,Completed,1,23.76,2025-08-15T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-09-08T15:00:00Z,USD,0,Refund,000-0000206-0000206,Completed,1,27,2025-09-10T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-09-08T15:00:00Z,USD,0,Refund,000-0000206-0000206,Completed,1,16.2,2025-09-12T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2025-09-08T15:00:00Z,USD,0,Refund,000-0000206-0000206,Completed,1,27,2025-11-14T16:00:00Z,Final,Customer Return,Completed,Amazon.com
+2024-10-16T15:00:00Z,USD,0,Refund,000-0000207-0000207,Completed,1,75.6,2024-10-20T15:00:00Z,Final,Customer Return,Completed,Amazon.com
+2024-10-18T15:00:00Z,USD,0,Refund,000-0000207-0000207,Completed,1,75.6,2024-10-20T15:00:00Z,Final,Item Not As Described,Completed,Amazon.com
+2024-11-25T16:00:00Z,USD,0,Refund,000-0000208-0000208,Completed,1,32.4,2024-11-29T16:00:00Z,Final,Customer Return,Completed,Amazon.com

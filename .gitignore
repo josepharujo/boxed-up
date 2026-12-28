@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------
+# REAL ORDER DATA. Nothing in this folder is ever committed.
+# ---------------------------------------------------------------
+/private-data*/
+
+# Working notes with links that should not be published
+/notes/
+
+# Safety net: no spreadsheet, export, report or archive is committed from
+# anywhere in the project, except the invented CSV files listed below.
+*.[cC][sS][vV]
+*.[tT][sS][vV]
+*.[xX][lL][sS]
+*.[xX][lL][sS][xXmMbB]
+*.[zZ][iI][pP]
+*.[pP][dD][fF]
+*.numbers
+*.ods
+*.gz
+*.7z
+*.rar
+/Your *
+/Retail.*
+/All Data Categories*
+!/tests/fixtures/**/*.csv
+!/tests/fixtures/**/*.tsv
+!/src/demo/**/*.csv
+
+# Tooling
+node_modules
+dist
+dist-one
+# The single file that `npm run one-file` makes
+/*.html
+!/index.html
+coverage/
+playwright-report/
+test-results/
+*.local
+*.log
+.env*
+.DS_Store
+._*

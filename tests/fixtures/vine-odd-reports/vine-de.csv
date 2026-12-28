@@ -1,0 +1,9 @@
+Order Number,ASIN,Product Name,Order Type,Order Date,Shipped Date,Cancelled Date,Consideration Amount
+000-0000801-0000801,B0FAKEV801,"Rowing Machine, Oak",ORDER,30/12/2024,02/01/2025,,"1.049,00"
+000-0000801-0000801,B0FAKEV802,"Fondue Forks, Set of 8",ORDER,30/12/2024,02/01/2025,,"19,90"
+000-0000802-0000802,B0FAKEV803,"Sled, Folding, for Two",ORDER,31/12/2024,03/01/2025,,"45,00"
+000-0000803-0000803,B0FAKEV804,"Bread Box, Crème, with Lid",ORDER,05/03/2025,06/03/2025,,"24,50"
+000-0000804-0000804,B0FAKEV805,"Espresso Cups, Set of 6",ORDER,04/11/2025,06/11/2025,,"31,00"
+,,,,,,,
+Important:,,,,,,,
+"These lines are invented, just like the ones from 2019.",,,,,,,

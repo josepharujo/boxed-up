@@ -1,0 +1,150 @@
+{
+  "about": "Two late-December orders and a late cancellation that only the next year's Vine report knows about.",
+  "timeZone": "America/New_York",
+  "made": "2026-12-01T03:00:00Z",
+  "files": {
+    "vine-2025.csv": { "as": "xlsx", "made": "2026-01-15T15:00:00Z" },
+    "vine-2026.csv": { "as": "xlsx" }
+  },
+  "cases": [
+    {
+      "title": "2025, with both reports",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv", "vine-2026.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "In New York 304 was ordered on Dec 29, 2025 at 8 pm and 305 on Dec 31, 2025 at 9:30 pm. Both are in the 2026 report, where the UTC days are Dec 30 and Jan 1, but they were placed in 2025 and count there.",
+        "303 is an order in the 2025 report and a cancellation in the 2026 report. With both reports it is cancelled.",
+        "Items: 301 bought, and 302, 304 and 305 from Vine: 4 items in 4 orders and 4 boxes with tracking numbers. 4 / 365 = 0.0110.",
+        "Paid: 43.20 - 10.80 refunded = 32.40.",
+        "Vine value: 80.00 + 120.00 + 25.00 = 225.00. Share: 3 of 4 is 75%. Haul: 32.40 + 225.00 = 257.40.",
+        "The 2025 report's own total is 80.00 + 55.00 = 135.00. 304 and 305 aren't in it, and the minus for 303 is in the other report.",
+        "Months: May 1, Aug 1, Dec 2.",
+        "Biggest Vine day: Aug 19, Dec 29 and Dec 31 have 1 item each, and 304 is worth the most. Its day is Dec 29, not the report's Dec 30.",
+        "The 2026 report is there, so no late-December orders are missing.",
+        "Quietest: every month with 0 from June on. January to April were over before the very first order of May 6."
+      ],
+      "expect": {
+        "scope": "both",
+        "years": [2026, 2025],
+        "items": 4,
+        "orders": 4,
+        "packages": 4,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0110,
+        "paidBefore": 43.20,
+        "refunds": 10.80,
+        "paid": 32.40,
+        "vineItems": 3,
+        "vineValue": 225.00,
+        "vineShare": 75,
+        "vineReportTotal": 135.00,
+        "haul": 257.40,
+        "months": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 2],
+        "busiest": 12,
+        "quietest": [6, 7, 9, 10, 11],
+        "vineDay": { "day": "2025-12-29", "items": 1, "value": 120.00 },
+        "topVine": { "name": "Ice Cream Maker, Retro Red", "value": 120.00 },
+        "lateDecember": false
+      }
+    },
+    {
+      "title": "2025, with only the 2025 report",
+      "add": ["orders.csv", "refunds.csv", "vine-2025.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The cancellation of 303 is in the report that isn't there, so 303 counts. 304 and 305 are in the regular orders at 0.00, and no report says they are Vine, so they count as ordinary free items.",
+        "Items: 301, 302, 303, 304 and 305: 5 items in 5 orders and 5 boxes. 5 / 365 = 0.0137. Months: May 1, Aug 1, Nov 1, Dec 2.",
+        "Vine items: 302 and 303. Vine value: 80.00 + 55.00 = 135.00, the same as the report's total. Share: 2 of 5 is 40%.",
+        "Paid: 43.20 - 10.80 = 32.40. Haul: 32.40 + 135.00 = 167.40.",
+        "Without the 2026 report the app has to say that a few late-December orders may be missing."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 5,
+        "orders": 5,
+        "packages": 5,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0137,
+        "paidBefore": 43.20,
+        "refunds": 10.80,
+        "paid": 32.40,
+        "vineItems": 2,
+        "vineValue": 135.00,
+        "vineShare": 40,
+        "vineReportTotal": 135.00,
+        "haul": 167.40,
+        "months": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 2],
+        "topVine": { "name": "Popcorn Maker, Stovetop, 6 Quart", "value": 80.00 },
+        "lateDecember": true
+      }
+    },
+    {
+      "title": "2025, with only the 2026 report",
+      "add": ["orders.csv", "refunds.csv", "vine-2026.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "2025 has no report of its own, so it gets no Vine numbers at all: no Vine items, no value, no share, no report total and no total haul.",
+        "304 and 305 still count as items. 302 is an ordinary free item, because its report isn't there.",
+        "The 2026 report says that 303 was cancelled. If either file says so, both copies are left out, so the copy in the regular orders doesn't count.",
+        "Items: 301, 302, 304 and 305: 4 items in 4 orders and 4 boxes. 4 / 365 = 0.0110. Months: May 1, Aug 1, Dec 2.",
+        "Paid: 43.20 - 10.80 = 32.40.",
+        "The report for the year after is there, so nothing is said about missing late-December orders."
+      ],
+      "expect": {
+        "items": 4,
+        "orders": 4,
+        "packages": 4,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0110,
+        "paidBefore": 43.20,
+        "refunds": 10.80,
+        "paid": 32.40,
+        "vineItems": null,
+        "vineValue": null,
+        "vineShare": null,
+        "vineReportTotal": null,
+        "vineDay": null,
+        "topVine": null,
+        "haul": null,
+        "months": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 2],
+        "lateDecember": false
+      }
+    },
+    {
+      "title": "2026, with only the 2026 report and no regular orders",
+      "add": ["vine-2026.csv"],
+      "settings": { "year": 2026 },
+      "why": [
+        "Without the regular orders the report's own dates count: 305 on Jan 1, 2026 and 306 on Feb 10, 2026. 304 is dated Dec 30, 2025, so it belongs to 2025.",
+        "The cancellation of 303 has no order line here. It isn't an item, and it doesn't lower the count. So 2 items, 2 orders and 2 packages, and the count says about.",
+        "The report was made on Nov 30 at 10 pm in New York, when it was already December in UTC. It covers Jan 1 to Nov 30 = 334 days: 2 / 334 = 0.0060. December isn't covered.",
+        "Vine value: 25.00 + 30.00 = 55.00. The report's total has every line: 120.00 + 25.00 - 55.00 + 30.00 = 120.00.",
+        "Months: Jan 1, Feb 1. Quietest: March to November tie at 0."
+      ],
+      "expect": {
+        "scope": "vine",
+        "years": [2026, 2025],
+        "items": 2,
+        "orders": 2,
+        "packages": 2,
+        "about": true,
+        "days": 334,
+        "perDay": 0.0060,
+        "paidBefore": null,
+        "refunds": null,
+        "paid": null,
+        "vineItems": 2,
+        "vineValue": 55.00,
+        "vineShare": null,
+        "vineReportTotal": 120.00,
+        "haul": null,
+        "months": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, null],
+        "quietest": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+        "topVine": { "name": "Snow Globe, Tiny Lighthouse", "value": 30.00 }
+      }
+    }
+  ]
+}

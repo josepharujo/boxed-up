@@ -1,0 +1,5 @@
+﻿"OrderID","ReversalID","RefundCompletionDate","Currency","AmountRefunded","Status","DisbursementType"
+"000-0000007-0000007","FAKEREVERSAL1","2025-06-25T16:00:00Z","USD","108","Completed","Refund"
+"000-0000008-0000008","FAKEREVERSAL2","2025-07-30T16:00:00Z","USD","30","Completed","Refund"
+"000-0000008-0000008","FAKEREVERSAL3","2025-08-05T16:00:00Z","USD","20","Completed","Refund"
+"000-0000009-0000009","FAKEREVERSAL4","N/A","USD","12","Cancelled","Refund"

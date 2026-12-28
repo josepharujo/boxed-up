@@ -1,0 +1,150 @@
+{
+  "about": "Two Vine reports for the same year: an older and a newer one, and then two that have no order in common.",
+  "timeZone": "America/Los_Angeles",
+  "made": "2026-01-21T18:00:00Z",
+  "files": {
+    "vine-2025-january.csv": { "as": "xlsx", "made": "2026-01-06T18:00:00Z" },
+    "vine-2025-july.csv": { "as": "xlsx", "made": "2026-01-20T18:00:00Z" },
+    "vine-2025-other.csv": { "as": "xlsx", "made": "2026-01-20T18:00:00Z" }
+  },
+  "cases": [
+    {
+      "title": "an older and a newer report",
+      "add": ["orders.csv", "refunds.csv", "vine-2025-july.csv", "vine-2025-january.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Both reports are for 2025, so they aren't added together and only the newer one is used. Newer means the latest date inside: Dec 3 in the January report, Jun 26 in the July report. The July report was saved again on Jan 20, so its file date is the later one, but that only decides a tie.",
+        "Vine items: 501, 502, 504 and 505 = 4. Vine value: 36.50 + 25.00 + 70.00 + 15.00 = 146.50, the same as the report's total. The older value of 501, 40.00, isn't used.",
+        "503 is only in the older report, so it counts as an ordinary free item, like 511 and 512, which are in neither of the two.",
+        "Items: 4 Vine + 3 free + the notebooks 506 = 8, in 8 orders and 8 boxes with tracking numbers. 8 / 365 = 0.0219.",
+        "Paid: 14.04 - 4.68 refunded = 9.36. Share: 4 of 8 is 50%. Haul: 9.36 + 146.50 = 155.86.",
+        "Months: Feb 501, Mar 511, Apr 506, May 503, Jun 502, Sep 504, Oct 512, Dec 505, 1 each. They tie in packages and in items, so the earliest wins: February.",
+        "The two reports share 501 and 502, so there is nothing to ask.",
+        "Quietest: July, August and November. January was over before the very first order of February 11."
+      ],
+      "expect": {
+        "scope": "both",
+        "years": [2025],
+        "items": 8,
+        "orders": 8,
+        "packages": 8,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0219,
+        "paidBefore": 14.04,
+        "refunds": 4.68,
+        "paid": 9.36,
+        "vineItems": 4,
+        "vineValue": 146.50,
+        "vineShare": 50,
+        "vineReportTotal": 146.50,
+        "haul": 155.86,
+        "months": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1],
+        "busiest": 2,
+        "quietest": [7, 8, 11],
+        "topVine": { "name": "Telescope, Beginner, 70 mm", "value": 70.00 },
+        "lateDecember": true,
+        "questions": []
+      }
+    },
+    {
+      "title": "an older and a newer report, without the regular orders",
+      "add": ["vine-2025-july.csv", "vine-2025-january.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "Only the January report is used: 501, 502, 504 and 505. 503 is only in the older one, so it isn't counted at all.",
+        "4 items, 4 orders and 4 packages, and the count says about. 4 / 365 = 0.0110.",
+        "Vine value and the report's total: 36.50 + 25.00 + 70.00 + 15.00 = 146.50.",
+        "Months: Feb, Jun, Sep and Dec, 1 each. All other months tie at 0.",
+        "Quietest: every month with 0 except January, which was over before the very first order."
+      ],
+      "expect": {
+        "scope": "vine",
+        "items": 4,
+        "orders": 4,
+        "packages": 4,
+        "about": true,
+        "days": 365,
+        "perDay": 0.0110,
+        "paidBefore": null,
+        "refunds": null,
+        "paid": null,
+        "vineItems": 4,
+        "vineValue": 146.50,
+        "vineShare": null,
+        "vineReportTotal": 146.50,
+        "haul": null,
+        "months": [0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1],
+        "quietest": [3, 4, 5, 7, 8, 10, 11],
+        "lateDecember": true,
+        "questions": []
+      }
+    },
+    {
+      "title": "two reports without a shared order, before the answer",
+      "add": ["orders.csv", "refunds.csv", "vine-2025-january.csv", "vine-2025-other.csv"],
+      "settings": { "year": 2025 },
+      "why": [
+        "The January report has 501, 502, 504 and 505. The other one has 511 and 512. They have no order in common, so they may be from two countries, and the app asks.",
+        "Until the user answers, only the newer report counts. That is the January one: its latest date is Dec 3, and the other one's is Oct 30.",
+        "So the Vine numbers are 4 items worth 36.50 + 25.00 + 70.00 + 15.00 = 146.50. 511, 512 and 503 are ordinary free items for now.",
+        "8 items, 8 orders and 8 boxes. 8 / 365 = 0.0219. Paid: 14.04 - 4.68 = 9.36. Share: 4 of 8 is 50%. Haul: 155.86."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 8,
+        "orders": 8,
+        "packages": 8,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0219,
+        "paidBefore": 14.04,
+        "refunds": 4.68,
+        "paid": 9.36,
+        "vineItems": 4,
+        "vineValue": 146.50,
+        "vineShare": 50,
+        "vineReportTotal": 146.50,
+        "haul": 155.86,
+        "topVine": { "name": "Telescope, Beginner, 70 mm", "value": 70.00 },
+        "questions": ["two-reports"]
+      }
+    },
+    {
+      "title": "two reports without a shared order, after the answer to count both",
+      "add": ["orders.csv", "refunds.csv", "vine-2025-january.csv", "vine-2025-other.csv"],
+      "settings": { "year": 2025, "answers": { "vine-2025-other.csv": { "keep": true } } },
+      "why": [
+        "The user said to count the other report too.",
+        "Vine items: 501, 502, 504, 505, 511 and 512 = 6. Vine value: 146.50 + 82.00 + 9.50 = 238.00.",
+        "Items, orders and packages stay at 8, because 511 and 512 are in the regular orders anyway. Only 503 is still an ordinary free item.",
+        "Share: 6 of 8 is 75%. Haul: 9.36 + 238.00 = 247.36.",
+        "The kite is now the most valuable Vine item: 82.00 against 70.00 for the telescope."
+      ],
+      "expect": {
+        "scope": "both",
+        "items": 8,
+        "orders": 8,
+        "packages": 8,
+        "about": false,
+        "days": 365,
+        "perDay": 0.0219,
+        "paidBefore": 14.04,
+        "refunds": 4.68,
+        "paid": 9.36,
+        "vineItems": 6,
+        "vineValue": 238.00,
+        "vineShare": 75,
+        "haul": 247.36,
+        "topVine": { "name": "Kite, Octopus, 6 Tails", "value": 82.00 }
+      }
+    },
+    {
+      "title": "two reports without a shared order, after the answer to count only the first",
+      "add": ["orders.csv", "refunds.csv", "vine-2025-january.csv", "vine-2025-other.csv"],
+      "settings": { "year": 2025, "answers": { "vine-2025-other.csv": { "keep": false } } },
+      "why": ["The same as before the answer, but there is nothing left to ask."],
+      "expect": { "items": 8, "vineItems": 4, "questions": [] }
+    }
+  ]
+}

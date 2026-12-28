@@ -1,0 +1,117 @@
+{
+  "about": "An older and a newer export of one account never add up: each order and its refunds are read from one file, and an order that only one file has still counts.",
+  "timeZone": "America/New_York",
+  "made": "2026-01-10T15:00:00Z",
+  "files": {
+    "older-orders.csv": { "made": "2025-07-02T15:00:00Z" },
+    "older-refunds.csv": { "made": "2025-07-02T15:00:00Z" },
+    "zip-older-layout.csv": { "as": "both-layouts.zip" },
+    "zip-older-refunds.csv": { "as": "both-layouts.zip" },
+    "zip-newer-layout.csv": { "as": "both-layouts.zip" },
+    "zip-newer-refunds.csv": { "as": "both-layouts.zip" }
+  },
+  "cases": [
+    {
+      "title": "the older export alone",
+      "add": ["older-orders.csv", "older-refunds.csv"],
+      "settings": {},
+      "why": [
+        "Made on Wed Jul 2, 2025, at 11 am in New York: 181 days up to the end of June + 2 = 183.",
+        "Orders: 1 Mon Mar 3. 5 Tue Apr 8. 2 Tue May 20. 3 Sat Jun 28 (popcorn bowls and a projector screen). 4 Tue Jul 1.",
+        "6 items in 5 orders. The screen and order 4 are still waiting to ship, so there are 4 packages: 1, 5, 2 and 3. 4 / 183 = 0.0219.",
+        "Paid: 28.00 + 33.00 + 20.00 + 18.00 + 75.00 + 26.00 = 200.00. Things that wait already count as money.",
+        "Refunds: 5.00 (order 2) + 8.00 (order 5) = 13.00. 200.00 - 13.00 = 187.00.",
+        "Packages by month: Mar 1, Apr 1, May 1, Jun 1, Jul 0. August to December aren't covered. June has the most items (2).",
+        "Quietest: March to June have 1 each. January and February were over before the very first order of March 3, and July isn't whole.",
+        "Longest gap: Apr 9 to May 19 = 22 + 19 = 41."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular",
+        "items": 6, "orders": 5, "packages": 4, "about": false, "days": 183, "perDay": 0.0219,
+        "paidBefore": 200.00, "refunds": 13.00, "paid": 187.00,
+        "months": [0, 0, 1, 1, 1, 1, 0, null, null, null, null, null], "busiest": 6, "quietest": [3, 4, 5, 6],
+        "priciest": { "name": "Projector Screen, 100 Inch", "price": 75.00 },
+        "weekday": { "day": "Tuesday", "orders": 3 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 41, "from": "2025-04-09", "to": "2025-05-19" }
+      }
+    },
+    {
+      "title": "the newer export alone",
+      "add": ["newer-orders.csv", "newer-refunds.csv"],
+      "settings": {},
+      "why": [
+        "Orders: 1 Mon Mar 3. 2 Tue May 20, now 21.60. 3 Sat Jun 28, only the bowls, because the screen was cancelled. 4 Tue Jul 1, now shipped. 6 Tue Sep 9 and 7 Tue Dec 2 are new. Order 5 isn't in this file.",
+        "6 items, 6 orders, 6 packages. 6 / 365 = 0.0164.",
+        "Paid: 28.00 + 21.60 + 18.00 + 26.00 + 89.00 + 5.00 = 187.60.",
+        "Refunds: order 2 has two, 5.00 and 6.60. Each is printed twice, once per return request. The 75.00 for order 3 is exactly the cancelled screen, whose money was never added, so it isn't taken off. 5.00 + 6.60 = 11.60. 187.60 - 11.60 = 176.00.",
+        "Packages by month: Mar 1, May 1, Jun 1, Jul 1, Sep 1, Dec 1. All with one item, so the earliest is the busiest.",
+        "Longest gap: Sep 10 to Dec 1 = 21 + 31 + 30 + 1 = 83.",
+        "Longest wait: order 4, Jul 1 to Jul 4 = 3 days.",
+        "Quietest: April, August, October and November. January and February were over before the very first order."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular",
+        "items": 6, "orders": 6, "packages": 6, "about": false, "days": 365, "perDay": 0.0164,
+        "paidBefore": 187.60, "refunds": 11.60, "paid": 176.00,
+        "months": [0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1], "busiest": 3, "quietest": [4, 8, 10, 11],
+        "priciest": { "name": "Rain Barrel, 50 Gallon", "price": 89.00 },
+        "weekday": { "day": "Tuesday", "orders": 4 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 83, "from": "2025-09-10", "to": "2025-12-01" },
+        "longestWait": { "name": "Camping Lantern, Rechargeable", "days": 3 }
+      }
+    },
+    {
+      "title": "both exports",
+      "add": ["older-orders.csv", "older-refunds.csv", "newer-orders.csv", "newer-refunds.csv"],
+      "settings": {},
+      "why": [
+        "Orders 1, 2, 3 and 4 are in both files. The newer file is used for them: 21.60 for order 2, no screen in order 3, and a package for order 4.",
+        "Order 5 from Tue Apr 8 is only in the older file, so it's read from there: 33.00.",
+        "Items: 6 + 1 = 7. Orders: 7. Packages: 7. 7 / 365 = 0.0192.",
+        "Paid: 187.60 + 33.00 = 220.60.",
+        "Refunds: order 2 is in both refund files, so only the newer one counts: 5.00 + 6.60 = 11.60. Order 5 has 8.00 in the older one. 11.60 + 8.00 = 19.60. 220.60 - 19.60 = 201.00.",
+        "Packages by month: Mar, Apr, May, Jun, Jul, Sep and Dec have 1 each.",
+        "Weekdays: Tuesday has orders 5, 2, 4, 6 and 7.",
+        "Longest gap: still Sep 10 to Dec 1 = 83. The newer file covers all of 2025.",
+        "Quietest: August, October and November. January and February were over before the very first order."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular",
+        "items": 7, "orders": 7, "packages": 7, "about": false, "days": 365, "perDay": 0.0192,
+        "paidBefore": 220.60, "refunds": 19.60, "paid": 201.00, "refundsWithoutOrder": [],
+        "months": [0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1], "busiest": 3, "quietest": [8, 10, 11],
+        "priciest": { "name": "Rain Barrel, 50 Gallon", "price": 89.00 },
+        "weekday": { "day": "Tuesday", "orders": 5 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 83, "from": "2025-09-10", "to": "2025-12-01" },
+        "longestWait": { "name": "Camping Lantern, Rechargeable", "days": 3 }
+      }
+    },
+    {
+      "title": "one ZIP with both layouts",
+      "add": ["zip-older-layout.csv", "zip-older-refunds.csv", "zip-newer-layout.csv", "zip-newer-refunds.csv"],
+      "settings": {},
+      "why": [
+        "Orders 11 (Wed Feb 5) and 12 (Thu Aug 7, 9:30 pm) are in both layouts and count once. Order 13 (Mon Apr 14) is only in the older layout, order 14 (Fri Mar 21) only in the newer one. Both count.",
+        "4 items, 4 orders, 4 packages. 4 / 365 = 0.0110.",
+        "Paid: 22.00 + 95.00 + 7.00 + 9.00 = 133.00.",
+        "Refunds: 15.00 for order 12 is in both refund files and counts once. 4.00 for order 11 is only in the older one. 133.00 - 19.00 = 114.00.",
+        "The two order files tie: the same latest date (Aug 9), the same moment, three lines each. So the newer layout wins, and order 12 is called Telescope, 70 mm, with Tripod.",
+        "That name has 29 characters, so the longest title is the paper clips with 30. The telescope's name in the older layout has 53.",
+        "Weekdays: four days tie with one order and one item each. The first order was on a Wednesday.",
+        "Longest gap: Aug 8 to Dec 31 = 24 + 30 + 31 + 30 + 31 = 146.",
+        "Longest wait: order 12, Aug 7 to Aug 9 = 2 days.",
+        "Quietest: every month with 0 except January, which was over before the very first order of February 5."
+      ],
+      "expect": {
+        "years": [2025], "year": 2025, "scope": "regular",
+        "items": 4, "orders": 4, "packages": 4, "about": false, "days": 365, "perDay": 0.0110,
+        "paidBefore": 133.00, "refunds": 19.00, "paid": 114.00, "refundsWithoutOrder": [],
+        "months": [0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0], "busiest": 2, "quietest": [5, 6, 7, 9, 10, 11, 12],
+        "longestTitle": { "name": "Paper Clips, Rainbow, 500 Pack", "characters": 30 },
+        "longestWait": { "name": "Telescope, 70 mm, with Tripod", "days": 2 },
+        "weekday": { "day": "Wednesday", "orders": 1 }, "lateNight": 0, "streak": null,
+        "gap": { "days": 146, "from": "2025-08-08", "to": "2025-12-31" }
+      }
+    }
+  ]
+}
